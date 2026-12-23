@@ -7,7 +7,7 @@
 // - "Halal only" toggle (settings.halalOnly); when the filter hides matches, one line names them
 //   with the reason and offers "Show hidden" (meeting 002, A19 step 5).
 // - The sheet stays open for the next food. Quick add: name and kcal, macros optional.
-// - Own foods (Sprint 4, §15): "New food from a label" at the bottom saves one for good; with an
+// - Own foods (Sprint 4, §16): "New food from a label" at the bottom saves one for good; with an
 //   empty search they are listed under "My foods".
 import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl } from './icons.js';
@@ -438,7 +438,7 @@ export function createAddSheet(props) {
     quick.setName(q);
   }
 
-  /** Every own food (§15), closed until tapped, so the recents stay first. */
+  /** Every own food (§16), closed until tapped, so the recents stay first. */
   function myFoodsGroup() {
     const foods = [...store.myFoods()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
     if (!foods.length) return null;

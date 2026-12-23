@@ -1216,7 +1216,7 @@ export function createStore({
     },
     chai: () => recipesList().find((r) => r.kind === 'chai') ?? null,
     savedMeals: () => data().savedMeals ?? [],
-    /** The person's own foods, typed in from labels (§15). */
+    /** The person's own foods, typed in from labels (§16). */
     myFoods: () => (data().customFoods ?? []).filter((f) => index().get(f?.id) === f),
     /** Where an own food is an ingredient or part of a saved meal: names, for the delete dialog. */
     myFoodUses(id) {
@@ -1552,7 +1552,7 @@ export function createStore({
       commit(withDays({ [toDate]: copied }), `Copied ${fromDate}`);
     },
 
-    // actions: own foods (§15)
+    // actions: own foods (§16)
     /**
      * Saves a new own food, or an edited one when `id` is given. Problems stop it; warnings stop it
      * until the person accepts them (`accept: true`). Days that use an edited food change with it.

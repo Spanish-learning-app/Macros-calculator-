@@ -29,8 +29,24 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     `team/briefs/s3-variety.md`. (M-11)
 11. **Answer a Boss message first, before restarting the team.** (M-13)
 12. **Never claim a feature in a report before tapping it in the running app.** (M-14)
+13. **Measure what people look for, not only what we made.** The coverage list
+    (`research/everyday/coverage.mjs`) must pass; add a line whenever a search disappoints. (M-18)
+14. **Run `npm run check` after every commit, tooling included,** and run a command from a clean
+    checkout before telling the Boss it works. (M-19)
 
 ## Log
+
+### M-19 · 2026-12-23 (found by Omar, cross-test) · Omar · Red checks and a broken command after the offline copy
+- **What happened:** on 20 Oct I committed `dist/katori.html` without running `npm run check`; it failed prettier from then on. I also told the Boss that `npm run build:single` works, but it needed a package I had installed by hand, so a clean checkout failed.
+- **Root cause:** I treated "one small file after delivery" as outside the normal gate.
+- **Fix:** the build fetches a pinned esbuild itself; `dist/` is out of prettier; publishing refuses when the offline copy is older than the app. (Commit cab1018 calls this M-18.)
+- **Rule:** standing rule 14.
+
+### M-18 · 2026-12-23 (found by Omar, cross-test) · Omar, Ayesha · 201 of 295 everyday searches found nothing
+- **What happened:** we delivered with 351 checked foods, but no strawberries, chocolate, crisps, plain tea, lamb chops or sushi. The Boss's own words ("croissants, local things") were covered; ordinary food was not. `customFoods` also sat in the stored data since Sprint 1 with no screen to make one (M-01 again).
+- **Root cause:** every check asked "is each food right?" and none asked "can people find what they eat?". The testers followed scripts built around foods we had.
+- **Fix:** Sprint 4 adds the missing foods, own foods from a label, and a coverage test.
+- **Rule:** standing rule 13.
 
 ### M-17 · 2026-10-16 (found by Bilal, Review 3) · Yusuf, Omar · `timeNote` written for 10 recipes, shown nowhere (M-01 again)
 - **What happened:**

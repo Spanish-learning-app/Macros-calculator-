@@ -1,4 +1,4 @@
-// The person's own foods (ARCHITECTURE §15): label maths, typing slips, and the store actions.
+// The person's own foods (ARCHITECTURE §16): label maths, typing slips, and the store actions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { labelNumber, myFoodFrom, myFoodInput } from '../../../app/core/my-foods.js';

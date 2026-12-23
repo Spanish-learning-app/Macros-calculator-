@@ -1,4 +1,4 @@
-// The person's own foods, typed in from a packet label (Sprint 4). Pure. Contract: ARCHITECTURE §15.
+// The person's own foods, typed in from a packet label (Sprint 4). Pure. Contract: ARCHITECTURE §16.
 // A food is stored in UserData.customFoods as an ordinary food record, so search, portions, recipes,
 // export and import treat it like any other. `userFood: true` marks it as the person's.
 

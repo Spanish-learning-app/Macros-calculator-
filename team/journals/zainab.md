@@ -38,3 +38,4 @@
   night chaat step is `later` (+ laterNote); #23 the kachumber/raita step is `later` (+ laterNote); #35 "200 g: a
   quarter of the 800 g jar" (was "half a 400 g tin"; the list buys the jar). The build now also adds "(about N cups)" to
   ml of water/stock/milk and to yogurt grams in every method (no jug or scale assumed).
+- 2026-12-23 22:11 UTC — S4 coverage (brief A): 49 records in research/everyday/spec-zainab.mjs -> app/data/foods-pk-everyday.js; ZAINAB coverage list (48 + 12 lines) passes; check-foods 475/475, 0 warnings. Weak spots for Ayesha: proxies (tinda=lauki, methi leaves=spinach, khoya=milk powder, gur=brown sugar, paya=shank+gelatine), assumed fried-oil uptake and piece/plate weights.

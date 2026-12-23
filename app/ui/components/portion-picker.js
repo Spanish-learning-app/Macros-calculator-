@@ -180,7 +180,7 @@ export function openPortionPicker(props) {
     h('span', null, 'Source and details'),
   );
 
-  // The person's own food (§15): correct its label, or delete it.
+  // The person's own food (§16): correct its label, or delete it.
   const editFoodBtn = h(
     'button',
     {

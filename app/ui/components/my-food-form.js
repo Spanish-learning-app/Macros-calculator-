@@ -1,4 +1,4 @@
-// "New food from a label" and editing one (Sprint 4, ARCHITECTURE §15). The rules live in
+// "New food from a label" and editing one (Sprint 4, ARCHITECTURE §16). The rules live in
 // core/my-foods.js; this is the form. Problems sit under their field; a warning ("these numbers
 // don't add up") is shown once, and the button then says "Save anyway".
 import { h, setText, uid } from '../dom.js';

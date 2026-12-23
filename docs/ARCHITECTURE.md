@@ -191,7 +191,7 @@ UserData = {
     weekStartsOn: 0|1|6, theme: 'system'|'light'|'dark', hideCalories: boolean,
   },
   days: { [date]: Day },                   // days with no entries may be absent
-  customFoods: Food[],                     // empty in Sprint 1
+  customFoods: Food[],                     // the person's own foods (§16)
   recents: { [foodId]: { servingId, qty, count, lastUsed, slots: { [slot]: count } } },
   recipes: [],                             // reserved for Sprint 2 (§13); always [] in Sprint 1
   batches: [],                             // reserved for Sprint 2 (§13); always [] in Sprint 1
@@ -908,3 +908,29 @@ seafood tag is outside the choice shows `check` with `RULES.vocab.halalRules.sea
   are a little different?" (two offset selects, shown while no every-day time is typed), and the folded
   "Day-by-day times" table (today marked, own times in the accent colour, a pencil per row opens a
   one-day editor with Save, "Use the usual times" and Cancel).
+
+## 16. Sprint 4: own foods, kitchen timers, backup (owner: Omar)
+
+- **Own foods.** `customFoods` holds ordinary food records with `userFood: true`, `group: 'own'`,
+  `entered: '100g' | 'serving'` (how the label was typed) and ids `my-food-…`.
+  - **Core `app/core/my-foods.js`:** `labelNumber`, `myFoodFrom(input, { id, date, others })` →
+    `{ food, problems, warnings }`, `myFoodInput(food)`. Problems block the save (kJ typed as kcal,
+    over 900 kcal per 100 g, macros over 100 g, same name twice). Warnings show once and can be accepted.
+  - **Store:** `myFoods()`, `myFoodUses(id)`, `saveMyFood(input, { id, accept })`, `deleteMyFood(id)`
+    (Undo; refused while a recipe or saved meal uses the food; days keep its numbers).
+  - Days show live values, so correcting a label corrects the days that used it. An edit that drops
+    the serving keeps it on the record for those days.
+  - A bad own food in an imported backup is left out of the index; it never stops the app.
+  - **UI:** "New food from a label" in the add sheet, "My foods (n)" under the recents, "Edit or delete
+    this food" in the portion picker. An unmarked food is `check`, never `halal`.
+- **Kitchen timers** (`app/ui/components/cook-timers.js`): module state, not saved. One strip shows
+  them in the step-by-step or floating over the page; it rings, vibrates and says "Time's up". Steps
+  over 3 h have no timer. A locked phone cannot ring, and the strip says so.
+- **Backup:** `app/ui/save-file.js` `fileSaver()` returns a save function or null (inside an artifact
+  only the `downloads` capability saves files; without it the page offers Copy). `app/core/backup.js`
+  `backupReminder` decides when Day reminds: 10 logged days, then every 30 days; "Not now" waits 14.
+  Stored as optional `settings.backup = { last?, later? }`.
+- **Offline copy:** `npm run build:single` writes `dist/katori.html` with a fingerprint of `app/`;
+  `npm run publish:files` refuses to publish while that copy is out of date.
+- **Coverage gate:** `research/everyday/coverage.mjs` lists what people search for and the food that must
+  be in the top 3 (`tests/data/coverage.test.js`). Add a line whenever a search disappoints.
