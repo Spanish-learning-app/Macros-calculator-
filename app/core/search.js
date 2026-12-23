@@ -93,12 +93,13 @@ export function buildSearchIndex(foods) {
 }
 
 /**
- * What a food is, for ranking (Review 2): 'own' (the person's recipe or chai, `userRecipe`),
+ * What a food is, for ranking (Review 2): 'own' (the person's recipe or chai, `userRecipe`, or a
+ * food they typed in from a label, `userFood`),
  * 'prep' (a Lab meal-prep box, jar or portion: group `lunchbox`) or 'single' (everything else).
  * @param {Food} food @returns {'own'|'single'|'prep'}
  */
 export function foodKind(food) {
-  if (food?.userRecipe === true) return 'own';
+  if (food?.userRecipe === true || food?.userFood === true) return 'own';
   return food?.group === 'lunchbox' ? 'prep' : 'single';
 }
 

@@ -33,6 +33,7 @@ const PATHS = {
   chevronRight: ['M9 5l7 7-7 7'],
   chevronDown: ['M6 9l6 6 6-6'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
+  label: ['M4 4h8l8 8-8 8-8-8z', 'M8.5 8.5v.01'], // a food typed in from its label
   search: ['M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M20 20l-4.8-4.8'],
   copy: ['M8 8h11v11H8z', 'M5 16V5h11'],
   trash: ['M4 7h16', 'M9 7V4h6v3', 'M6 7l1 13h10l1-13'],

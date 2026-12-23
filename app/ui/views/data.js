@@ -1,5 +1,5 @@
 // Your data (route `data`). Owner: Priya.
-// Export: a read-only textarea and a Copy button (downloads do nothing inside an Artifact).
+// Export: "Save as a file" where the page may save files (save-file.js), else Copy the text.
 // Import: paste or choose a file, then a summary, then Replace or Merge in a <dialog>; undoable.
 // Reset: with Undo. Storage status in plain words. Nothing ever leaves the device.
 import { h, mountChildren, setText, uid } from '../dom.js';
@@ -7,6 +7,7 @@ import { iconEl } from '../components/icons.js';
 import { openDialog } from '../components/dialog.js';
 import { createUndoToast } from '../components/toast.js';
 import { fmtDateShort } from '../components/format.js';
+import { fileSaver } from '../save-file.js';
 
 const STATUS_TEXT = {
   ok: 'Saved on this device. Nothing is sent anywhere.',
@@ -85,6 +86,8 @@ export function mount(container, ctx) {
         ok = false;
       }
     }
+    if (ok) store.markBackup('last');
+    renderLast();
     setText(
       copyStatus,
       ok
@@ -92,6 +95,61 @@ export function mount(container, ctx) {
         : 'Could not copy by itself. The text is selected: copy it with your phone’s Copy.',
     );
   }
+
+  // "Save as a file": only where the page may save files (asked once; the answer can take a while).
+  let saver = null;
+  let gone = false;
+  const lastBackup = h('p', { class: 'field-help', 'data-testid': 'last-backup' });
+  function renderLast() {
+    const { last } = store.backup();
+    setText(
+      lastBackup,
+      last
+        ? `Last backup: ${fmtDateShort(last)}.`
+        : 'No backup yet. Everything is only in this browser, and clearing the browser deletes it.',
+    );
+  }
+  const saveBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'btn btn-primary',
+      hidden: true,
+      'data-testid': 'save-backup',
+      onclick: async () => {
+        try {
+          await saver(`katori-backup-${store.today()}.json`, exportValue());
+        } catch (error) {
+          setText(
+            copyStatus,
+            error?.code === 'declined'
+              ? 'Not saved.'
+              : 'This app cannot save files here. Use Copy instead.',
+          );
+          return;
+        }
+        store.markBackup('last');
+        renderLast();
+        setText(
+          copyStatus,
+          'Saved. Keep the file somewhere safe, for example in your cloud drive.',
+        );
+      },
+    },
+    h('span', null, 'Save as a file'),
+  );
+  const copyBtn = h(
+    'button',
+    { type: 'button', class: 'btn btn-primary', onclick: copyExport },
+    iconEl('copy', 18),
+    h('span', null, 'Copy'),
+  );
+  fileSaver().then((fn) => {
+    if (gone || !fn) return;
+    saver = fn;
+    saveBtn.hidden = false;
+    copyBtn.classList.replace('btn-primary', 'btn-secondary'); // one main action
+  });
 
   // ------------------------------------------------------------------ import
   const importId = uid('import');
@@ -225,6 +283,7 @@ export function mount(container, ctx) {
   // ------------------------------------------------------------------ page
   function render() {
     renderStatus();
+    renderLast();
     exportArea.value = exportValue();
     mountChildren(
       root,
@@ -247,22 +306,14 @@ export function mount(container, ctx) {
           'section',
           { class: 'card', 'aria-labelledby': 'export-h' },
           h('h3', { class: 'card-title', id: 'export-h' }, 'Back up'),
+          lastBackup,
           h(
             'label',
             { class: 'field-label', for: exportId },
             'Your backup (all your data as text)',
           ),
           exportArea,
-          h(
-            'div',
-            { class: 'form-actions form-actions--row' },
-            h(
-              'button',
-              { type: 'button', class: 'btn btn-primary', onclick: copyExport },
-              iconEl('copy', 18),
-              h('span', null, 'Copy'),
-            ),
-          ),
+          h('div', { class: 'form-actions form-actions--row' }, saveBtn, copyBtn),
           copyStatus,
         ),
         h(
@@ -328,6 +379,7 @@ export function mount(container, ctx) {
       render();
     },
     unmount() {
+      gone = true;
       unsubscribe();
       toast.destroy();
       container.replaceChildren();

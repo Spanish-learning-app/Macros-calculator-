@@ -1293,3 +1293,77 @@ details[open] > .cook-method-summary::before {
   color: var(--accent);
   overflow-wrap: anywhere;
 }
+
+/* ------------------------------------------------------------------ kitchen timers (Sprint 4) */
+
+.step-timer {
+  align-self: center;
+  font-size: var(--text-md);
+}
+
+.cook-timers {
+  margin-top: var(--space-3);
+}
+
+.cook-timers--floating {
+  position: fixed;
+  z-index: 30;
+  right: var(--gutter);
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + var(--space-3));
+  left: var(--gutter);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+.cook-timer-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.cook-timer--done {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.cook-timer-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.cook-timer-clock {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.cook-timer-what {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cook-timer-note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

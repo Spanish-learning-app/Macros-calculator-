@@ -819,9 +819,10 @@ export default {
       },
       {
         id: 'sweet-dessert',
-        label: 'Desi sweets and desserts',
-        examples: 'kheer, gulab jamun, jalebi, halwa, barfi, ras malai, custard, ice cream',
-        kcalPer100g: { min: 90, max: 500 },
+        label: 'Sweets, desserts and chocolate',
+        examples:
+          'kheer, gulab jamun, jalebi, halwa, barfi, ras malai, custard, ice cream, chocolate, turrón',
+        kcalPer100g: { min: 90, max: 600 }, // 600 for chocolate and turrón (550-590 in USDA)
         fiberZero: false,
         servingGrams: { min: 10, max: 300 },
       },

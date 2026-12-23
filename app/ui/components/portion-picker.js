@@ -10,6 +10,7 @@ import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl, measureDrawing } from './icons.js';
 import { halalChip, estimateBadge, urduName, kamTelLine } from './food-bits.js';
 import { openFoodDetails } from './food-details.js';
+import { openMyFoodForm } from './my-food-form.js';
 import {
   fmtKcal,
   fmtGrams,
@@ -179,6 +180,23 @@ export function openPortionPicker(props) {
     h('span', null, 'Source and details'),
   );
 
+  // The person's own food (§15): correct its label, or delete it.
+  const editFoodBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'btn btn-quiet btn-source',
+      'data-testid': 'edit-my-food',
+      onclick: () => {
+        const own = food;
+        close();
+        openMyFoodForm({ store, food: own });
+      },
+    },
+    iconEl('edit', 18),
+    h('span', null, 'Edit or delete this food'),
+  );
+
   const form = h(
     'form',
     {
@@ -223,6 +241,7 @@ export function openPortionPicker(props) {
           )
         : null,
       food ? detailsBtn : null,
+      food?.userFood ? editFoodBtn : null,
     ),
     h(
       'footer',

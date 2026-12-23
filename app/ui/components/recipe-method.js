@@ -5,6 +5,7 @@
 // Written for a beginner at the stove: one action per step, a heat chip and a time chip, and a
 // step-by-step mode with big text and big Next/Back buttons for cooking with messy hands.
 import { h, mountChildren, setText, uid } from '../dom.js';
+import { canTime, onTimersChange, startTimer, timerFor } from './cook-timers.js';
 import { iconEl } from './icons.js';
 import { openDialog } from './dialog.js';
 
@@ -192,7 +193,7 @@ export function cleanMyMethod(value) {
 // ------------------------------------------------------------------ DOM
 
 /** The small chips under a step: heat (flame) and time (clock). */
-export function stepChips(step, big = false) {
+export function stepChips(step, big = false, timer = null) {
   const size = big ? 20 : 16;
   const heat = heatLabel(step.heat);
   const time = minutesText(step.minutes);
@@ -220,6 +221,7 @@ export function stepChips(step, big = false) {
           time,
         )
       : null,
+    timer,
   );
 }
 
@@ -476,11 +478,40 @@ export function openStepMode({ title, method, note = null, key = null }) {
         h('div', { class: 'stepper-count-row' }, count, restart),
         h('span', { class: 'stepper-bar', 'aria-hidden': 'true' }, bar),
         amounts,
+        h('div', { 'data-timer-slot': true }),
       ),
       body,
       h('footer', { class: 'stepper-actions' }, back, next),
     ),
   );
+
+  // Kitchen timer (Sprint 4): one tap times the step on screen. The button stays the same element
+  // while its words change, so it keeps the focus.
+  const timerText = h('span', null);
+  const timerBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'btn btn-secondary step-timer',
+      'data-testid': 'step-timer',
+      onclick: () => {
+        const s = screens[at];
+        startTimer({ title, label: `Step ${s.i + 1}`, minutes: s.step.minutes });
+      },
+    },
+    timerText,
+  );
+  function renderTimer() {
+    const s = screens[at];
+    if (s.kind !== 'step' || !canTime(s.step.minutes)) return;
+    const running = timerFor(title, `Step ${s.i + 1}`);
+    setText(timerText, running && !running.done ? 'Start again' : 'Start timer');
+    timerBtn.setAttribute(
+      'aria-label',
+      `${timerText.textContent}: ${minutesText(s.step.minutes)} for step ${s.i + 1}`,
+    );
+  }
+  const stopListening = onTimersChange(renderTimer);
 
   /** Spoken first inside the live body; the visible count says the same. */
   const said = (text) => h('span', { class: 'sr-only' }, `${text}. `);
@@ -520,7 +551,7 @@ export function openStepMode({ title, method, note = null, key = null }) {
         body,
         said(label),
         h('p', { class: 'stepper-step' }, s.step.text),
-        stepChips(s.step, true),
+        stepChips(s.step, true, canTime(s.step.minutes) ? timerBtn : null),
         method.doneWhen && refersToDone(s.step.text)
           ? h(
               'div',
@@ -562,6 +593,7 @@ export function openStepMode({ title, method, note = null, key = null }) {
       );
     }
     dialog.dataset.step = String(at);
+    renderTimer();
   }
 
   function go(dir) {
@@ -602,6 +634,7 @@ export function openStepMode({ title, method, note = null, key = null }) {
   function close() {
     if (closed) return;
     closed = true;
+    stopListening();
     if (finished || at === 0) stepPlaces.delete(place);
     else stepPlaces.set(place, at);
     try {

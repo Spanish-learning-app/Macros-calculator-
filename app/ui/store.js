@@ -11,7 +11,15 @@ import {
   isISODate,
 } from '../core/dates.js';
 import { fmtDateShort } from './components/format.js';
-import { buildFoodIndex, defaultServing, findServing, variantsOf } from '../core/foods.js';
+import {
+  buildFoodIndex,
+  defaultServing,
+  findServing,
+  validateFood,
+  variantsOf,
+} from '../core/foods.js';
+import { MY_FOOD_PREFIX, myFoodFrom } from '../core/my-foods.js';
+import { backupReminder } from '../core/backup.js';
 import {
   RECIPE_PREFIX,
   foodFromRecipe,
@@ -1208,6 +1216,15 @@ export function createStore({
     },
     chai: () => recipesList().find((r) => r.kind === 'chai') ?? null,
     savedMeals: () => data().savedMeals ?? [],
+    /** The person's own foods, typed in from labels (§15). */
+    myFoods: () => (data().customFoods ?? []).filter((f) => index().get(f?.id) === f),
+    /** Where an own food is an ingredient or part of a saved meal: names, for the delete dialog. */
+    myFoodUses(id) {
+      return [
+        ...recipesList().filter((r) => r.ingredients?.some((i) => i.foodId === id)),
+        ...(data().savedMeals ?? []).filter((m) => m.items?.some((i) => i.foodId === id)),
+      ].map((x) => x.name);
+    },
     /**
      * Swap in the Lab's library recipes and weekly plans once they have loaded (STATUS O16), and
      * tell the views. @param {{ library?: object[], plans?: object|null }} lab
@@ -1323,6 +1340,13 @@ export function createStore({
     tipsOn: () => tipsOn(settings().nudges, activeFlags(), rules),
 
     exportText: () => serializeExport(data(), localDateTime(now())),
+    /** { due, last }: whether to remind the person to save a backup, and the last one's date. */
+    backup: () =>
+      backupReminder({
+        backup: settings().backup,
+        loggedDays: Object.values(data().days ?? {}).filter((d) => d.entries.length).length,
+        today: today(),
+      }),
     previewImport: (text) => parseImport(text),
 
     // actions: profile, targets, settings
@@ -1361,6 +1385,16 @@ export function createStore({
     },
     updateSettings(patch) {
       commit({ ...data(), settings: { ...(data().settings ?? {}), ...patch } });
+    },
+    /** A backup was copied or saved today ('last'), or "Not now" was tapped ('later'). */
+    markBackup(what) {
+      commitQuiet({
+        ...data(),
+        settings: {
+          ...(data().settings ?? {}),
+          backup: { ...(settings().backup ?? {}), [what]: today() },
+        },
+      });
     },
     /**
      * settings.ramadanMode = { on, startDate, fajr?, maghrib? } (DECISIONS 2026-10-15). The start
@@ -1516,6 +1550,49 @@ export function createStore({
         status: status ?? statusForCopy(toDate),
       });
       commit(withDays({ [toDate]: copied }), `Copied ${fromDate}`);
+    },
+
+    // actions: own foods (§15)
+    /**
+     * Saves a new own food, or an edited one when `id` is given. Problems stop it; warnings stop it
+     * until the person accepts them (`accept: true`). Days that use an edited food change with it.
+     * @returns {{ ok: boolean, id: string|null, problems: object, warnings: string[] }}
+     */
+    saveMyFood(input, { id = null, accept = false } = {}) {
+      const list = data().customFoods ?? [];
+      const foodId = id ?? `${MY_FOOD_PREFIX}${makeId()}`;
+      const built = myFoodFrom(input, { id: foodId, date: today(), others: list });
+      const { problems, warnings } = built;
+      if (!built.food || (warnings.length && !accept)) {
+        return { ok: false, id: null, problems, warnings };
+      }
+      commit({
+        ...data(),
+        customFoods: list.some((f) => f.id === foodId)
+          ? list.map((f) => (f.id === foodId ? built.food : f))
+          : [...list, built.food],
+      });
+      return { ok: true, id: foodId, problems, warnings };
+    },
+    /** Deletes an own food; days keep its numbers. False when a recipe or saved meal still uses it. */
+    deleteMyFood(id) {
+      const f = (data().customFoods ?? []).find((x) => x.id === id);
+      if (!f || api.myFoodUses(id).length) return false;
+      const idx = index();
+      const days = { ...(data().days ?? {}) };
+      for (const [date, d] of Object.entries(days)) {
+        for (const e of d.entries) {
+          // The entry's stored numbers may be older than the last edit: refresh them first.
+          if (e.foodId === id) days[date] = updateEntry(days[date], e.id, { qty: e.qty }, idx);
+        }
+      }
+      const recents = { ...(data().recents ?? {}) };
+      delete recents[id];
+      commit(
+        { ...data(), days, recents, customFoods: data().customFoods.filter((x) => x.id !== id) },
+        `Deleted ${f.name}`,
+      );
+      return true;
     },
 
     // actions: recipes and meal prep (§13)
@@ -1992,14 +2069,15 @@ function loadSafely(persistence) {
   }
 }
 
-/** A duplicate id between the Lab's foods and user foods must not take the app down. */
+/** One bad or duplicate user food (a hand-edited backup) is left out; it must not take the app down. */
 function buildIndexSafely(foods, customFoods) {
-  try {
-    return buildFoodIndex(foods, customFoods);
-  } catch (error) {
-    console.error('Katori: food index problem; user foods ignored.', error);
-    return buildFoodIndex(foods);
+  const index = buildFoodIndex(foods);
+  for (const food of customFoods) {
+    if (index.has(food?.id) || validateFood(food).length) {
+      console.warn(`Katori: own food ${food?.id} cannot be used.`);
+    } else index.set(food.id, food);
   }
+  return index;
 }
 
 /** Caches the last result per argument identity (a store selector is called many times per render). */

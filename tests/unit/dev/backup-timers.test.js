@@ -1,0 +1,38 @@
+// Backup reminder rule and the kitchen timer's clock (Sprint 4).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { backupReminder } from '../../../app/core/backup.js';
+import { canTime, clockText } from '../../../app/ui/components/cook-timers.js';
+
+const today = '2026-12-23';
+const due = (loggedDays, backup) => backupReminder({ backup, loggedDays, today }).due;
+
+test('backup: asks after 10 logged days, then monthly, and waits two weeks after "Not now"', () => {
+  assert.equal(due(9, null), false);
+  assert.equal(due(10, null), true);
+  assert.equal(due(40, { last: '2026-11-24' }), false, '29 days ago');
+  assert.equal(due(40, { last: '2026-11-23' }), true, '30 days ago');
+  assert.equal(due(40, { later: '2026-12-10' }), false, '13 days ago');
+  assert.equal(due(40, { later: '2026-12-09' }), true);
+  assert.equal(due(40, { last: '2026-12-20', later: '2026-10-01' }), false);
+});
+
+test('backup: a damaged setting never throws', () => {
+  for (const bad of [undefined, 'x', { last: 'yesterday' }, { last: 5, later: null }]) {
+    assert.deepEqual(backupReminder({ backup: bad, loggedDays: 10, today }), {
+      due: true,
+      last: null,
+    });
+  }
+});
+
+test('timer: clock text and which steps can be timed', () => {
+  assert.deepEqual([0, 0.4, 59.2, 65, 3725].map(clockText), [
+    '0:00',
+    '0:01',
+    '1:00',
+    '1:05',
+    '1:02:05',
+  ]);
+  assert.deepEqual([null, 0, 0.5, 180, 480].map(canTime), [false, false, true, true, false]);
+});

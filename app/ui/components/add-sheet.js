@@ -7,6 +7,8 @@
 // - "Halal only" toggle (settings.halalOnly); when the filter hides matches, one line names them
 //   with the reason and offers "Show hidden" (meeting 002, A19 step 5).
 // - The sheet stays open for the next food. Quick add: name and kcal, macros optional.
+// - Own foods (Sprint 4, §15): "New food from a label" at the bottom saves one for good; with an
+//   empty search they are listed under "My foods".
 import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl } from './icons.js';
 import {
@@ -19,6 +21,7 @@ import {
   serveChip,
 } from './food-bits.js';
 import { openPortionPicker } from './portion-picker.js';
+import { openMyFoodForm } from './my-food-form.js';
 import { boxWord } from './prep-bits.js';
 import { normalize, foodKind } from '../../core/search.js';
 import { searchNoteText } from './search-notes.js';
@@ -391,6 +394,7 @@ export function createAddSheet(props) {
                 ),
               ),
             ),
+        myFoodsGroup(),
       );
       quick.setName('');
       return;
@@ -426,7 +430,7 @@ export function createAddSheet(props) {
           : h(
               'p',
               { class: 'empty-note' },
-              `Nothing found for “${q}”. Try another spelling, or use Quick add below.`,
+              `Nothing found for “${q}”. Try another spelling, or add it yourself below.`,
             ),
     );
     // mountChildren drops null; replaceChildren(list, null) printed the text "null" (Review 1).
@@ -434,9 +438,49 @@ export function createAddSheet(props) {
     quick.setName(q);
   }
 
-  /** "Prep" on a Lab meal-prep box, "My recipe" on the person's own (Review 2); chai has neither. */
+  /** Every own food (§15), closed until tapped, so the recents stay first. */
+  function myFoodsGroup() {
+    const foods = [...store.myFoods()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    if (!foods.length) return null;
+    return h(
+      'details',
+      { class: 'result-group my-foods', 'data-testid': 'my-foods' },
+      h('summary', { class: 'group-title' }, `My foods (${foods.length})`),
+      h(
+        'ul',
+        { class: 'food-list', role: 'list' },
+        foods.map((food) => foodRow(food, store.portionFor(food.id))),
+      ),
+    );
+  }
+
+  /** The label form; saving adds one serving to this meal, or only saves the food. */
+  function newMyFood(name) {
+    openMyFoodForm({
+      store,
+      name,
+      addLabel: `Save and add to ${store.slotLabel(slot)}`,
+      onSaved: (id, { add }) => {
+        const food = store.food(id);
+        if (add) addNow(food);
+        else setText(status, `Saved ${food.name}. Find it by name from now on.`);
+        input.value = add ? '' : food.name;
+        query = input.value;
+        clearBtn.hidden = query === '';
+        renderResults();
+      },
+    });
+  }
+
+  /**
+   * "Prep" on a Lab meal-prep box, "My recipe" on the person's own (Review 2), "My food" on one
+   * typed in from a label; chai has none.
+   */
   function kindTag(food) {
     const kind = foodKind(food);
+    if (food.userFood) {
+      return h('span', { class: 'tag-style tag-own', 'data-testid': 'own-tag' }, 'My food');
+    }
     if (kind === 'prep') {
       return h('span', { class: 'tag-style tag-prep', 'data-testid': 'prep-tag' }, 'Prep');
     }
@@ -711,8 +755,27 @@ export function createAddSheet(props) {
     const el = h(
       'section',
       { class: 'quick-add', 'aria-label': 'Quick add' },
-      h('p', { class: 'quick-hint' }, 'Can’t find it? Add a name and kcal.'),
-      toggle,
+      h(
+        'p',
+        { class: 'quick-hint' },
+        'Can’t find it? Quick add counts it once. A food from a label is saved for next time.',
+      ),
+      h(
+        'div',
+        { class: 'quick-buttons' },
+        toggle,
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-quiet quick-toggle',
+            'data-testid': 'new-my-food',
+            onclick: () => newMyFood(query.trim()),
+          },
+          iconEl('label', 18),
+          h('span', null, 'New food from a label'),
+        ),
+      ),
       form,
     );
     return {
@@ -738,10 +801,15 @@ export function createAddSheet(props) {
   }
 
   let lastHalal = store.settings().halalOnly;
+  let lastFoods = store.myFoods();
   const unsubscribe = store.subscribe(() => {
     const halal = store.settings().halalOnly;
+    const foods = store.myFoods();
     renderHead();
-    if (halal !== lastHalal) {
+    // An own food was edited or deleted (or the delete undone): its rows must follow.
+    const changed = foods.length !== lastFoods.length || foods.some((f, i) => f !== lastFoods[i]);
+    lastFoods = foods;
+    if (halal !== lastHalal || changed) {
       lastHalal = halal;
       renderResults();
     }

@@ -72,6 +72,7 @@ export function mount(container, ctx) {
   );
   const totals = createTotalsBar({ store, router, rules });
   const slotsBox = h('div', { class: 'slots' });
+  const backupBox = h('div', { class: 'day-backup' }); // "save a copy", below the meals (Sprint 4)
   const tipBox = h('div', { class: 'day-tips' }); // the Ramadan line and today's protein tip
   const prepBox = h('div', { class: 'day-prep' });
   const copyYesterdayBtn = h(
@@ -159,7 +160,7 @@ export function mount(container, ctx) {
         tools,
         h('div', { class: 'fab-bar' }, fab),
       ),
-      h('div', { class: 'day-main' }, tipBox, prepBox, emptyCard, slotsBox),
+      h('div', { class: 'day-main' }, tipBox, prepBox, emptyCard, slotsBox, backupBox),
     ),
     toast.el,
   );
@@ -586,9 +587,52 @@ export function mount(container, ctx) {
       if (at) at.before(tonight);
       else prepBox.append(tonight);
     }
+    renderBackup(date === today && store.backup().due);
     if (focusKey && !document.querySelector('dialog[open]')) {
       container.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus();
     }
+  }
+
+  /** Once a month at most, under today's meals: the diary is only in this browser. */
+  function renderBackup(due) {
+    if (backupBox.hasChildNodes() === due) return;
+    mountChildren(
+      backupBox,
+      due
+        ? h(
+            'section',
+            { class: 'card backup-card', 'data-testid': 'backup-reminder', 'aria-label': 'Backup' },
+            h('p', { class: 'tip-title' }, 'Save a copy of your diary'),
+            h(
+              'p',
+              { class: 'tip-body' },
+              'It is only in this browser. If the browser is cleared, or you change phones, a backup brings it back.',
+            ),
+            h(
+              'div',
+              { class: 'form-actions form-actions--row' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'btn btn-secondary',
+                  onclick: () => router.go({ name: 'data', params: {} }),
+                },
+                'Back up',
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'btn btn-quiet',
+                  onclick: () => store.markBackup('later'),
+                },
+                'Not now',
+              ),
+            ),
+          )
+        : null,
+    );
   }
 
   // ------------------------------------------------------------------ tips and Ramadan (Sprint 3)
