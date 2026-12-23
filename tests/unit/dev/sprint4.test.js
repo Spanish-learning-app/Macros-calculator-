@@ -1,7 +1,9 @@
-// Backup reminder rule and the kitchen timer's clock (Sprint 4).
+// Sprint 4: the backup reminder rule, the kitchen timer clock, cooked before raw in search.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { backupReminder } from '../../../app/core/backup.js';
+import { FOODS } from '../../../app/data/index.js';
+import { buildSearchIndex, isUncooked, searchFoods } from '../../../app/core/search.js';
 import { canTime, clockText } from '../../../app/ui/components/cook-timers.js';
 
 const today = '2026-12-23';
@@ -35,4 +37,22 @@ test('timer: clock text and which steps can be timed', () => {
     '1:02:05',
   ]);
   assert.deepEqual([null, 0, 0.5, 180, 480].map(canTime), [false, false, true, true, false]);
+});
+
+test('search: a cooked food comes before its raw or dry record', () => {
+  const index = buildSearchIndex(FOODS);
+  for (const q of [
+    'quinoa',
+    'chicken breast',
+    'chicken thigh',
+    'prawns',
+    'squid',
+    'noodles',
+    'rice',
+  ]) {
+    const [first] = searchFoods(index, q).hits;
+    assert.equal(isUncooked(first.food), false, `${q} -> ${first.food.id}`);
+  }
+  assert.equal(searchFoods(index, 'chicken breast raw').hits[0].food.id, 'intl-chicken-breast-raw');
+  assert.equal(searchFoods(index, 'quinoa dry').hits[0].food.id, 'intl-quinoa-dry');
 });

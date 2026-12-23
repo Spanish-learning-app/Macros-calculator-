@@ -87,6 +87,7 @@ import {
   defaultStartDate,
 } from '../core/ramadan.js';
 import { proteinTip, sehriTip, tipIdeas, tipsOn } from '../core/nudges.js';
+import { excludedTopic } from './components/search-notes.js';
 
 /** Slot presets whose names can be chosen on their own (Sprint 3, meeting 005). */
 const MEAL_NAME_SETS = ['default', 'spain'];
@@ -906,6 +907,8 @@ export function createStore({
         boosts: recencyBoosts(data().recents ?? {}, today()),
         hints: slot ? slotHintsOf(idx, slot) : [],
         halalOnly: settings().halalOnly,
+        // "cerveza" is not a typo of "cereza": a pork or alcohol word never lists a look-alike.
+        fuzzy: !['pork', 'alcohol'].includes(excludedTopic(query)?.topic),
       });
       // "Set my chai once": the person's own chai leads its tier (Sprint 2).
       const chaiId = recipesList().find((r) => r.kind === 'chai')?.id;

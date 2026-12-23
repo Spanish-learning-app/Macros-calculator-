@@ -103,6 +103,21 @@ export function foodKind(food) {
   return food?.group === 'lunchbox' ? 'prep' : 'single';
 }
 
+const COOKED_GROUPS = new Set(['meat-fish', 'dry-staple']); // eaten cooked, sold raw or dry
+const UNCOOKED_STATE = /\b(raw|dry|uncooked|before cooking)\b/i;
+const NOT_UNCOOKED = /\b(cooked|dry heat|dry packet|ready to eat|no cooking)\b/i;
+
+/**
+ * True for a raw or dry record of a food people eat cooked (Sprint 4): dry quinoa, raw prawns. A
+ * plate logged as "quinoa, dry" counts three times too much, so these rank below the cooked record.
+ * @param {Food} food @returns {boolean}
+ */
+export function isUncooked(food) {
+  if (!COOKED_GROUPS.has(food?.group) || food.userFood === true) return false;
+  const text = `${food.state ?? ''} ${food.name ?? ''}`.replace(/\buncooked\b/gi, 'raw');
+  return UNCOOKED_STATE.test(text) && !NOT_UNCOOKED.test(text);
+}
+
 /**
  * English and Spanish plurals to the singular, one normalized word at a time (Review 2: "potatoes",
  * "onions", "eggs", "patatas"). Words under 4 letters and -ss/-us/-is words stay as they are.
@@ -123,6 +138,7 @@ export function singularWord(word) {
  */
 function natural(a, b) {
   return (
+    a.uncooked - b.uncooked ||
     a.hit.matched.length - b.hit.matched.length ||
     a.style - b.style ||
     a.nameLead - b.nameLead ||
@@ -243,7 +259,8 @@ function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
  *              Bilal R3: nor gulab jamun, and "pulpo" no longer lists pulao).
  * A plural query also matches the singular (singularWord: "potatoes" finds "potato", as a whole word).
  * A Lab prep (foodKind 'prep') matches one tier lower (exact counts as prefix, and so on), so
- * "roti" lists rotis before roti boxes (Review 2).
+ * "roti" lists rotis before roti boxes (Review 2). So does a raw or dry food people eat cooked
+ * (isUncooked), and it comes after the cooked ones of the same score (Sprint 4).
  * score = TIERS[tier] + BOOST_WEIGHT * clamp(boosts[id] ?? 0, 0, 1). Sort: the person's own
  * recipes first (foodKind 'own', any tier but fuzzy: the only case where a lower score comes
  * first); then score desc, then single foods before preps, then shorter `matched`, then style (everyday or home first, then home-light, restaurant, dhaba,
@@ -255,14 +272,14 @@ function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
  * "1 hidden: not halal" and show the reason. 'check' foods stay in hits. `limit` applies to hits.
  * @param {object} index @param {string} query
  * @param {{ limit?: number, boosts?: Record<string, number>, halalOnly?: boolean,
- *   hints?: Iterable<string> }} [options]
+ *   hints?: Iterable<string>, fuzzy?: boolean }} [options] `fuzzy: false` turns typo matches off
  * @returns {{ hits: SearchHit[], hidden: SearchHit[] }}
  *   SearchHit = { food: Food, score: number, tier: keyof TIERS, matched: string }
  */
 export function searchFoods(
   index,
   query,
-  { limit = 20, boosts = {}, halalOnly = true, hints = [] } = {},
+  { limit = 20, boosts = {}, halalOnly = true, hints = [], fuzzy = true } = {},
 ) {
   if (!Array.isArray(index?.entries)) throw new TypeError('index must come from buildSearchIndex');
   if (!(limit === Infinity || (Number.isInteger(limit) && limit >= 0))) {
@@ -286,7 +303,9 @@ export function searchFoods(
       const exact = best.tier === 'exact';
       const own = kind === 'own' && best.tier !== 'fuzzy' ? 0 : 1;
       // A Lab prep's match counts one tier lower ("roti" lists rotis before roti boxes).
-      if (kind === 'prep') best.tier = TIER_BELOW[best.tier] ?? best.tier;
+      // So does a raw or dry one ("quinoa" lists the cooked record before the dry one).
+      const uncooked = isUncooked(entry.food);
+      if (kind === 'prep' || uncooked) best.tier = TIER_BELOW[best.tier] ?? best.tier;
       const boost = clamp01(boosts?.[entry.food.id] ?? 0);
       out.push({
         hit: { food: entry.food, score: TIERS[best.tier] + BOOST_WEIGHT * boost, ...best },
@@ -295,6 +314,7 @@ export function searchFoods(
         kind: KIND_RANK[kind],
         sortName: entry.sortName,
         style: styleRank(entry.food),
+        uncooked: uncooked ? 1 : 0,
         hint: hinted.has(entry.food.id) ? 0 : 1,
         nameLead:
           entry.nameNorm.startsWith(q) || (alt !== null && entry.nameNorm.startsWith(alt.q))
@@ -307,7 +327,7 @@ export function searchFoods(
   let matches = collect(false);
   // Fuzzy fills in for a typo only: a query that is some food's exact name or alias is not a typo
   // (Bilal R3: "kela" no longer brings gulab jamun via "kala jamun", "pulpo" no longer pulao).
-  if (matches.length < FUZZY_FILL_BELOW && !matches.some((m) => m.exact)) {
+  if (fuzzy && matches.length < FUZZY_FILL_BELOW && !matches.some((m) => m.exact)) {
     matches = collect(true);
   }
   // Style variants of one dish (same family, same score) stay together, in style order (home,

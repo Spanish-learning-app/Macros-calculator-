@@ -365,7 +365,8 @@ export function openIngredientSheet({ store, rules, date, onPick, onClose = null
       );
       return;
     }
-    const found = store.search(q, { limit: 30 });
+    // Search puts cooked foods first; the picker wants raw ones, so it ranks the whole list itself.
+    const found = store.search(q, { limit: Infinity });
     const spice = isNotCounted(q);
     // Salt, spices, water: only a food named exactly that (none today), never "salted butter".
     const keep = (x) => !spice || x.tier === 'exact';

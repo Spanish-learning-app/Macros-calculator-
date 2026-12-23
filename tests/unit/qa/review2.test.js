@@ -537,8 +537,13 @@ test('A5: pork and alcohol words get the calm line when nothing is found', () =>
 });
 
 test('A5: chorizo and cerveza really find nothing in the real data (so the note is the answer)', () => {
+  // the store turns typo matches off for these words ("cerveza" is one letter from "cereza")
   for (const q of ['chorizo', 'cerveza']) {
-    assert.deepEqual(searchFoods(REAL, q, { limit: Infinity }), { hits: [], hidden: [] }, q);
+    assert.deepEqual(
+      searchFoods(REAL, q, { limit: Infinity, fuzzy: false }),
+      { hits: [], hidden: [] },
+      q,
+    );
     assert.equal(excludedTopic(q)?.topic, q === 'chorizo' ? 'pork' : 'alcohol');
   }
 });

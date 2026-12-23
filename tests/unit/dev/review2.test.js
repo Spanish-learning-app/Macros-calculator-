@@ -218,7 +218,7 @@ test('real data: the recipe picker offers raw ingredients first (Bilal #3)', () 
   const store = makeStore({ now: new Date(2026, 9, 18, 18) });
   const picker = (text) => {
     const { amount, query } = parseQuickAmount(text);
-    const found = store.search(query, { limit: 30 });
+    const found = store.search(query, { limit: Infinity });
     const ok = rankIngredients(
       found.hits.map((h) => h.food).filter((f) => !f.userRecipe && f.halal?.status !== 'not-halal'),
     );
@@ -273,6 +273,10 @@ test('real data: chorizo and cerveza find nothing; gambas and calamares find sea
   const store = makeStore({ now: new Date(2026, 9, 19, 13) });
   assert.equal(store.search('chorizo').hits.length, 0);
   assert.equal(store.search('cerveza').hits.length, 0);
+  for (const q of ['beer', 'wine', 'rum', 'ron', 'vino', 'sidra', 'cervez', 'jamon', 'bacon']) {
+    const tiers = store.search(q).hits.map((x) => x.tier);
+    assert.ok(!tiers.includes('fuzzy'), `${q} lists a look-alike`);
+  }
   for (const q of ['gambas', 'prawns', 'calamares', 'pulpo', 'mejillones']) {
     const hits = store.search(q).hits;
     assert.ok(

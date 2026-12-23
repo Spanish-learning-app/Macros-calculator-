@@ -83,6 +83,7 @@ const CONTRACT = {
   },
   search: {
     functions: {
+      isUncooked: 1,
       normalize: 1,
       buildSearchIndex: 1,
       searchFoods: 2,
@@ -181,6 +182,15 @@ const CONTRACT = {
       tipIdeas: 3,
     },
     constants: [],
+  },
+  // Sprint 4, ARCHITECTURE §16: own foods from a label, and the backup reminder.
+  'my-foods': {
+    functions: { labelNumber: 1, myFoodFrom: 2, myFoodInput: 1 },
+    constants: ['MY_FOOD_PREFIX'],
+  },
+  backup: {
+    functions: { backupReminder: 1 },
+    constants: ['BACKUP_MIN_DAYS', 'BACKUP_EVERY_DAYS', 'BACKUP_LATER_DAYS'],
   },
 };
 
