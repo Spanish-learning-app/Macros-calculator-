@@ -9,6 +9,8 @@ team/
 dashboard/
 # The Manager's publish tooling (a page fragment for the Artifact wrapper, kept as written).
 tools/
+# The built single-file app (npm run build:single).
+dist/
 research/
 node_modules/
 test-results/

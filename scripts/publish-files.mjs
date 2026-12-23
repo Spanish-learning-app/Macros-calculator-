@@ -4,9 +4,11 @@
 // The page is app/index.html; every other file under app/ is published at the same relative path,
 // except the UI harness (app/ui/dev/). Also checks that every static relative import and every
 // <link>/<script> in index.html resolves to a published file and that none uses an absolute path.
+// The offline copy (dist/katori.html) must be built from the same app: run `npm run build:single` first.
 // Exit code 1 when a check fails.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, posix } from 'node:path';
+import { appFingerprint } from '../tools/app-fingerprint.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const APP = join(ROOT, 'app');
@@ -45,6 +47,15 @@ for (const file of published.filter((p) => p.endsWith('.js'))) {
 }
 const html = readFileSync(join(APP, 'index.html'), 'utf8');
 for (const [, spec] of html.matchAll(/(?:src|href)="([^"]+)"/g)) check('index.html', spec);
+
+let offline = '';
+try {
+  offline = readFileSync(join(ROOT, 'dist', 'katori.html'), 'utf8');
+} catch {
+  // reported just below as an old copy
+}
+if (!offline.includes(`katori-app:${appFingerprint(APP)}`))
+  problems.push('dist/katori.html is not built from this app: run `npm run build:single`');
 
 const manifest = {
   page: 'app/index.html',
