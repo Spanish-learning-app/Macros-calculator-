@@ -262,12 +262,10 @@
   color: var(--text-muted);
 }
 
+/* "66 g over" wraps with very large phone text; cutting it hid the word that matters. */
 .strip-value {
-  overflow: hidden;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .strip-cell .meter {
@@ -2428,4 +2426,16 @@
   .guide-section > summary::after {
     transition: none;
   }
+}
+
+/* Undo inside the add sheet, for a deleted own food (the toast is behind the sheet). */
+.sheet-undo {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

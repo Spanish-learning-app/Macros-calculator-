@@ -7,6 +7,7 @@ import { openDialog } from './dialog.js';
 import { fmtGrams, fmtKcal } from './format.js';
 import { labelNumber, myFoodInput } from '../../core/my-foods.js';
 
+// The two words first, then every number.
 const FIELDS = ['name', 'servingLabel', 'servingGrams', 'kcal', 'protein', 'carbs', 'fat', 'fiber'];
 const HALAL_CHOICES = [
   ['check', 'Not sure yet'],
@@ -49,7 +50,8 @@ export function openMyFoodForm({
       'data-testid': `my-food-${key}`,
       'aria-describedby': `${id}-err`,
       oninput: () => {
-        showProblem(key, null);
+        // One wrong number often sits in another field than the message, so all of them start over.
+        for (const k of numeric ? FIELDS.slice(2) : [key]) showProblem(k, null);
         refresh();
       },
     });
@@ -128,7 +130,7 @@ export function openMyFoodForm({
     { class: 'my-food-grid' },
     field('servingLabel', 'One serving is', {
       numeric: false,
-      placeholder: '1 bar, 1 pot, 1 slice',
+      placeholder: '1 bar',
     }),
     field('servingGrams', 'It weighs (g)', { placeholder: '40' }),
   );

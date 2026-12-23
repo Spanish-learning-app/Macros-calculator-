@@ -96,7 +96,7 @@ export default [
     shortName: 'Rooh Afza sharbat',
     nameUr: 'روح افزا شربت',
     nameRoman: 'rooh afza',
-    aliases: uniq(['rooh afza', 'roohafza', 'ruh afza', 'rooh afzah', 'sharbat', 'lal sharbat', 'rose sharbat', 'rooh afza sharbat', 'روح افزا', 'شربت']),
+    aliases: uniq(['rooh afza', 'roohafza', 'roh afza', 'rohafza', 'ruh afza', 'rooh afzah', 'sharbat', 'lal sharbat', 'rose sharbat', 'rooh afza sharbat', 'روح افزا', 'شربت']),
     group: 'drink-other',
     state: 'as served: 30 ml (2 tbsp) syrup + 220 ml water per 250 ml glass',
     servings: ({ res }) => [

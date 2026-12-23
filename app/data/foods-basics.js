@@ -365,7 +365,7 @@ export default [
     name: 'Egg, fried in oil',
     nameUr: 'فرائی انڈا',
     nameRoman: 'anda fry',
-    aliases: ['fried egg', 'anda fry', 'fry anda', 'anday fry', 'anda', 'anday', 'ande', 'aanda', 'egg', 'eggs', 'huevo frito', 'ou ferrat'],
+    aliases: ['fried egg', 'anda fry', 'fry anda', 'anday fry', 'tala anda', 'tala hua anda', 'anda', 'anday', 'ande', 'aanda', 'egg', 'eggs', 'huevo frito', 'ou ferrat'],
     group: 'egg',
     state: 'fried in vegetable oil, oil absorbed included',
     per100g: { kcal: 192, protein: 11.6, carbs: 0.9, fat: 15.8, fiber: 0, sugars: 0.2, satFat: 3.9, sodium: 228 },

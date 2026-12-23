@@ -495,17 +495,29 @@ export function openStepMode({ title, method, note = null, key = null }) {
       class: 'btn btn-secondary step-timer',
       'data-testid': 'step-timer',
       onclick: () => {
-        const s = screens[at];
-        startTimer({ title, label: `Step ${s.i + 1}`, minutes: s.step.minutes });
+        const { i, step } = screens[at];
+        const label = `Step ${i + 1}`;
+        const running = timerFor(title, label);
+        // Never restarts a running timer by a stray tap: Stop is in the strip above.
+        if (running && !running.done) return;
+        startTimer({ title, label, what: step.text, minutes: step.minutes });
       },
     },
     timerText,
+  );
+  const timerNote = h(
+    'p',
+    { class: 'stepper-small', hidden: true },
+    'Keep the screen on: a locked phone cannot ring.',
   );
   function renderTimer() {
     const s = screens[at];
     if (s.kind !== 'step' || !canTime(s.step.minutes)) return;
     const running = timerFor(title, `Step ${s.i + 1}`);
-    setText(timerText, running && !running.done ? 'Start again' : 'Start timer');
+    const on = Boolean(running && !running.done);
+    setText(timerText, on ? 'Timer is on' : 'Start timer');
+    timerNote.hidden = !on;
+    timerBtn.setAttribute('aria-disabled', String(on));
     timerBtn.setAttribute(
       'aria-label',
       `${timerText.textContent}: ${minutesText(s.step.minutes)} for step ${s.i + 1}`,
@@ -552,6 +564,7 @@ export function openStepMode({ title, method, note = null, key = null }) {
         said(label),
         h('p', { class: 'stepper-step' }, s.step.text),
         stepChips(s.step, true, canTime(s.step.minutes) ? timerBtn : null),
+        canTime(s.step.minutes) ? timerNote : null,
         method.doneWhen && refersToDone(s.step.text)
           ? h(
               'div',

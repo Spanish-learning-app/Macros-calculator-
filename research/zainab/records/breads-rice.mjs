@@ -215,7 +215,7 @@ export default [
     shortName: 'Plain rice',
     nameUr: 'سادہ چاول',
     nameRoman: 'saada chawal',
-    aliases: uniq(SP.chawal, ['saada chawal', 'sada chawal', 'plain rice', 'boiled rice', 'ublay chawal', 'ubly chawal', 'white rice', 'basmati', 'basmati rice', 'steamed rice', 'چاول']),
+    aliases: uniq(SP.chawal, ['saada chawal', 'sada chawal', 'safaid chawal', 'sufaid chawal', 'safed chawal', 'plain rice', 'boiled rice', 'ublay chawal', 'ubly chawal', 'white rice', 'basmati', 'basmati rice', 'steamed rice', 'چاول']),
     group: 'grain-cooked',
     state: 'boiled in unsalted water, drained',
     servings: ({ katoriSet }) => {

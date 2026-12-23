@@ -58,7 +58,7 @@ export function myFoodFrom(input, { id, date, others = [] }) {
     problems.servingGrams = 'Type the weight as a number of grams, for example 40.';
   else if (servingGrams === null && per === 'serving')
     problems.servingGrams =
-      'Type what one serving weighs. It is on the packet; a good guess is fine.';
+      'Type what one serving weighs. Not on the packet? A guess is fine: 1 serving keeps the kcal you typed.';
   else if (servingGrams === null && servingLabel)
     problems.servingGrams = `Type what “${servingLabel}” weighs, or leave both empty.`;
   else if (servingGrams > 2000) problems.servingGrams = 'That is over 2 kg. Check the weight.';

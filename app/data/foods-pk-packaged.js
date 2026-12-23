@@ -195,7 +195,7 @@ export default [
     shortName: 'Rooh Afza syrup',
     nameUr: 'روح افزا',
     nameRoman: 'rooh afza',
-    aliases: ['rooh afza', 'roohafza', 'ruh afza', 'rooh afza syrup', 'sharbat', 'sherbet', 'hamdard', 'jam-e-shirin'],
+    aliases: ['rooh afza', 'roohafza', 'roh afza', 'rohafza', 'ruh afza', 'rooh afza syrup', 'sharbat', 'sherbet', 'hamdard', 'jam-e-shirin'],
     group: 'sugar-sweetener',
     state: 'undiluted syrup, as sold (for the made drink see the sharbat record)',
     per100g: { kcal: 300, protein: 0.1, carbs: 77, fat: 0, fiber: 0, sugars: 77 },

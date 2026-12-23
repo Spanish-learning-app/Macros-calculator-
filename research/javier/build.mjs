@@ -261,7 +261,7 @@ const basics = [
   },
   {
     id: 'intl-egg-fried', name: 'Egg, fried in oil', nameUr: 'فرائی انڈا', nameRoman: 'anda fry',
-    aliases: ['fried egg', 'anda fry', 'fry anda', 'anday fry', 'anda', 'anday', 'ande', 'aanda', 'egg', 'eggs', 'huevo frito', 'ou ferrat'],
+    aliases: ['fried egg', 'anda fry', 'fry anda', 'anday fry', 'tala anda', 'tala hua anda', 'anda', 'anday', 'ande', 'aanda', 'egg', 'eggs', 'huevo frito', 'ou ferrat'],
     group: 'egg', state: 'fried in vegetable oil, oil absorbed included',
     ...fromUsda(2707158, 'B', 'FNDDS values are calculated (egg plus absorbed oil). Serving: RULES.referenceWeightsG egg-fried 55 g (FNDDS 2707158 "1 egg").'),
     servings: [sv('egg', '1 fried egg', 55, true, '1 انڈا')],
@@ -1005,7 +1005,7 @@ const pk = [
   },
   {
     id: 'pk-rooh-afza-syrup', name: 'Rooh Afza syrup (concentrate)', nameUr: 'روح افزا', nameRoman: 'rooh afza',
-    aliases: ['rooh afza', 'roohafza', 'ruh afza', 'rooh afza syrup', 'sharbat', 'sherbet', 'hamdard', 'jam-e-shirin'],
+    aliases: ['rooh afza', 'roohafza', 'roh afza', 'rohafza', 'ruh afza', 'rooh afza syrup', 'sharbat', 'sherbet', 'hamdard', 'jam-e-shirin'],
     group: 'sugar-sweetener', state: 'undiluted syrup, as sold (for the made drink see the sharbat record)',
     per100g: { kcal: 300, protein: 0.1, carbs: 77, fat: 0, fiber: 0, sugars: 77 },
     servings: [sv('tbsp', '1 tablespoon (15 ml)', r1(15 * ROOH_AFZA_DENSITY), true, 'بڑا چمچ'), sv('tsp', '1 teaspoon (5 ml)', r1(5 * ROOH_AFZA_DENSITY), false, 'چھوٹا چمچ')],

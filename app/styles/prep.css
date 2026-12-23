@@ -1319,8 +1319,41 @@ details[open] > .cook-method-summary::before {
   box-shadow: var(--shadow-2);
 }
 
+/* Phones: Day has its Add food bar above the navigation; the timers sit above both. */
+@media (max-width: 899px) {
+  body:has(.fab-bar) .cook-timers--floating {
+    bottom: calc(
+      var(--nav-height) + env(safe-area-inset-bottom, 0px) + var(--tap-lg) + 3 * var(--space-2)
+    );
+  }
+}
+
+/* In the step-by-step each timer is one line, so the step keeps the screen (big text too). */
+.cook-timers:not(.cook-timers--floating) .cook-timer-text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.cook-timers:not(.cook-timers--floating) .cook-timer-note {
+  display: none;
+}
+
+.stepper-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.step-timer[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .cook-timer-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long step words are cut, never the Stop button */
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -1350,6 +1383,7 @@ details[open] > .cook-method-summary::before {
 }
 
 .cook-timer-clock {
+  flex: none;
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;

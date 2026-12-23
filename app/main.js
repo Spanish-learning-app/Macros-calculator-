@@ -7,6 +7,7 @@ import { createStore } from './ui/store.js';
 import { createPersistence } from './core/storage.js';
 import { localDateTime } from './core/dates.js';
 import { tabIcon, katoriMark } from './ui/components/icons.js';
+import { restoreTimers } from './ui/components/cook-timers.js';
 
 const NAV = [
   { name: 'day', label: 'Day' },
@@ -345,6 +346,7 @@ async function boot() {
 
   router.subscribe(route);
   await route(router.current());
+  restoreTimers();
   if (!lab.started) warmLabWhenIdle();
 }
 

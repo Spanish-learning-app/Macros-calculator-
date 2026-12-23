@@ -462,14 +462,38 @@ export function createAddSheet(props) {
       addLabel: `Save and add to ${store.slotLabel(slot)}`,
       onSaved: (id, { add }) => {
         const food = store.food(id);
-        if (add) addNow(food);
+        // Without a serving there is no usual amount to add: ask for it.
+        const ask = add && !food.servings.some((s) => s.id === 'serving');
+        if (add && !ask) addNow(food);
         else setText(status, `Saved ${food.name}. Find it by name from now on.`);
         input.value = add ? '' : food.name;
         query = input.value;
         clearBtn.hidden = query === '';
         renderResults();
+        if (ask) pick(food, store.portionFor(id));
       },
     });
+  }
+
+  /** The Undo toast is behind this sheet, so a deleted own food offers its Undo here. */
+  function showDeleted(name) {
+    status.replaceChildren(
+      h('span', null, `Deleted ${name}.`),
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'link-btn sheet-undo',
+          'data-testid': 'sheet-undo',
+          onclick: () => {
+            store.undo();
+            setText(status, `${name} is back.`);
+            input.focus();
+          },
+        },
+        'Undo',
+      ),
+    );
   }
 
   /**
@@ -808,6 +832,9 @@ export function createAddSheet(props) {
     renderHead();
     // An own food was edited or deleted (or the delete undone): its rows must follow.
     const changed = foods.length !== lastFoods.length || foods.some((f, i) => f !== lastFoods[i]);
+    const gone = lastFoods.find((f) => !foods.some((other) => other.id === f.id));
+    if (gone && store.getState().undo) showDeleted(gone.name);
+    else if (!store.getState().undo) status.querySelector('.sheet-undo')?.remove();
     lastFoods = foods;
     if (halal !== lastHalal || changed) {
       lastHalal = halal;

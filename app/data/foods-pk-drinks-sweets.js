@@ -299,6 +299,8 @@ export default [
     aliases: [
       'rooh afza',
       'roohafza',
+      'roh afza',
+      'rohafza',
       'ruh afza',
       'rooh afzah',
       'sharbat',

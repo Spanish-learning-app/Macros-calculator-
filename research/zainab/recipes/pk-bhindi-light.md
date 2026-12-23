@@ -37,7 +37,7 @@ Record id: `pk-bhindi-light` · sheet: `research/zainab/recipes/kam-tel.mjs` (sh
 
 ## Added fat
 
-Derived from the home sheet `bhindi-home`. Home added fat: 52 g per pot (TfT ¼ cup (54.5 g) and F&S "a little less than ¼ cup" (taken as 3.5 tbsp = 48 g) per lb of okra → 52 g. Masala TV (Shireen Anwar) uses ½ cup per 250 g, so 52 g per lb is the low end of Pakistani recipes). Kam-tel rule (RULES.kamTel, rules 1.7.2, NUTRITION.md §6.1): every added-fat line (oil and ghee, bhunai and tarka) × 0.5; same ingredients, water and yield; tarka at most 1 g per 100 g served; added fat at least 2 g per 100 g. Here: 52 g × 0.5 = 26 g per pot (26 g less). No separate tarka in this dish: all the fat goes into the bhunai. Bhindi: okra stir-fried with half the oil (non-stick pan).
+Derived from the home sheet `bhindi-home`. Home added fat: 52 g per pot (TfT ¼ cup (54.5 g) and F&S "a little less than ¼ cup" (taken as 3.5 tbsp = 48 g) per lb of okra → 52 g. Masala TV (Shireen Anwar) uses ½ cup per 250 g, so 52 g per lb is the low end of Pakistani recipes). Kam-tel rule (RULES.kamTel, rules 1.7.3, NUTRITION.md §6.1): every added-fat line (oil and ghee, bhunai and tarka) × 0.5; same ingredients, water and yield; tarka at most 1 g per 100 g served; added fat at least 2 g per 100 g. Here: 52 g × 0.5 = 26 g per pot (26 g less). No separate tarka in this dish: all the fat goes into the bhunai. Bhindi: okra stir-fried with half the oil (non-stick pan).
 
 Added fat in the served dish: **5.2 g per 100 g** (oil-cooking).
 

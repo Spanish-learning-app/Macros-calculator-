@@ -136,6 +136,7 @@ export function foodKind(food) {
 }
 
 const COOKED_GROUPS = new Set(['meat-fish', 'dry-staple']); // eaten cooked, sold raw or dry
+const COOKED_VEG = /\b(potato|broccoli|courgette|cassava|frozen)\b/i; // the rest are salad too
 const UNCOOKED_STATE = /\b(raw|dry|uncooked|before cooking)\b/i;
 const NOT_UNCOOKED = /\b(cooked|dry heat|dry packet|ready to eat|no cooking)\b/i;
 
@@ -145,8 +146,10 @@ const NOT_UNCOOKED = /\b(cooked|dry heat|dry packet|ready to eat|no cooking)\b/i
  * @param {Food} food @returns {boolean}
  */
 export function isUncooked(food) {
-  if (!COOKED_GROUPS.has(food?.group) || food.userFood === true) return false;
+  if (!food || food.userFood === true) return false;
   const text = `${food.state ?? ''} ${food.name ?? ''}`.replace(/\buncooked\b/gi, 'raw');
+  if (food.group === 'vegetable') return COOKED_VEG.test(food.name) && UNCOOKED_STATE.test(text);
+  if (!COOKED_GROUPS.has(food.group)) return false;
   return UNCOOKED_STATE.test(text) && !NOT_UNCOOKED.test(text);
 }
 
@@ -164,7 +167,8 @@ export function singularWord(word) {
 }
 
 /**
- * Shorter `matched`, then style, then a food whose own name starts with the query (Bilal R3:
+ * Shorter `matched`, then style, then plain food before a packet (home rice before the microwave cup),
+ * then a food whose own name starts with the query (Bilal R3:
  * "salad" lists Salad leaves before a dish that only has "salad" as an alias), then the slot's
  * hints, then name and id (Review 1 order).
  */
@@ -174,6 +178,7 @@ function natural(a, b) {
     a.part - b.part ||
     a.hit.matched.length - b.hit.matched.length ||
     a.style - b.style ||
+    a.packed - b.packed ||
     a.nameLead - b.nameLead ||
     a.hint - b.hint ||
     COLLATOR.compare(a.sortName, b.sortName) ||
@@ -356,7 +361,9 @@ export function searchFoods(
       // A Lab prep's match counts one tier lower ("roti" lists rotis before roti boxes).
       // So does a raw or dry one ("quinoa" lists the cooked record before the dry one).
       const uncooked = isUncooked(entry.food);
-      if (kind === 'prep' || uncooked) best.tier = TIER_BELOW[best.tier] ?? best.tier;
+      // A raw potato only comes last among its equals: potatoes are bought raw and searched for.
+      const lower = uncooked && entry.food.group !== 'vegetable';
+      if (kind === 'prep' || lower) best.tier = TIER_BELOW[best.tier] ?? best.tier;
       const boost = clamp01(boosts?.[entry.food.id] ?? 0);
       const { tier, matched } = best;
       out.push({
@@ -368,6 +375,7 @@ export function searchFoods(
         sortName: entry.sortName,
         style: styleRank(entry.food),
         uncooked: uncooked ? 1 : 0,
+        packed: entry.food.tags?.includes?.('packaged') ? 1 : 0,
         hint: hinted.has(entry.food.id) ? 0 : 1,
         nameLead:
           entry.nameNorm.startsWith(q) || (alt !== null && entry.nameNorm.startsWith(alt.q))

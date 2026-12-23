@@ -8,8 +8,11 @@ import { iconEl } from './icons.js';
 const TICK_MS = 500;
 /** Longer waits (a marinade, an overnight chill) are not something to stand by the phone for. */
 export const MAX_TIMER_MIN = 180;
+// A phone may reload the page while the pot is on, so running timers are kept on the device.
+const STORE_KEY = 'katori.timers';
+const FORGET_MS = 60 * 60000; // a timer that ended over an hour ago is old news
 
-let timers = []; // { id, title, label, endsAt, done }
+let timers = []; // { id, title, label, what, endsAt, done }
 let nextId = 1;
 let ticking = null;
 let audio = null;
@@ -41,11 +44,63 @@ export function onTimersChange(fn) {
   return () => listeners.delete(fn);
 }
 
-/** Starts (or restarts) the timer of one step. Call it from a tap: browsers allow sound only then. */
-export function startTimer({ title, label, minutes }) {
+function remember() {
+  try {
+    if (!timers.length) localStorage.removeItem(STORE_KEY);
+    else {
+      const kept = timers.map(({ title, label, what, endsAt }) => ({ title, label, what, endsAt }));
+      localStorage.setItem(STORE_KEY, JSON.stringify(kept));
+    }
+  } catch {
+    // no storage: the timers last as long as the page
+  }
+}
+
+/** Once at start: brings back the timers that were running when the page went away. */
+export function restoreTimers() {
+  if (timers.length) return;
+  try {
+    const kept = JSON.parse(localStorage.getItem(STORE_KEY) ?? '[]');
+    timers = (Array.isArray(kept) ? kept : [])
+      .filter(
+        (t) =>
+          typeof t?.title === 'string' &&
+          typeof t.label === 'string' &&
+          Number.isFinite(t.endsAt) &&
+          t.endsAt > Date.now() - FORGET_MS &&
+          t.endsAt <= Date.now() + MAX_TIMER_MIN * 60000,
+      )
+      .map(({ title, label, what, endsAt }) => ({
+        id: nextId++,
+        title,
+        label,
+        what: typeof what === 'string' ? what : title,
+        endsAt,
+        done: false,
+      }));
+  } catch {
+    timers = [];
+  }
+  if (!timers.length) return;
+  ticking ??= setInterval(tick, TICK_MS);
+  changed();
+}
+
+/**
+ * Starts the timer of one step; `what` says which job it is ("Bake for 20 minutes…"). Call it from
+ * a tap: browsers allow sound only then.
+ */
+export function startTimer({ title, label, what = title, minutes }) {
   if (!canTime(minutes)) return;
   timers = timers.filter((t) => !(t.title === title && t.label === label));
-  timers.push({ id: nextId++, title, label, endsAt: Date.now() + minutes * 60000, done: false });
+  timers.push({
+    id: nextId++,
+    title,
+    label,
+    what,
+    endsAt: Date.now() + minutes * 60000,
+    done: false,
+  });
   try {
     audio ??= new (window.AudioContext ?? window.webkitAudioContext)();
     audio.resume?.()?.catch?.(() => {});
@@ -66,6 +121,7 @@ function changed() {
     clearInterval(ticking);
     ticking = null;
   }
+  remember();
   renderStrip();
   for (const fn of listeners) fn();
 }
@@ -138,7 +194,7 @@ function renderStrip() {
         'span',
         { class: 'cook-timer-text' },
         t.clock,
-        h('span', { class: 'cook-timer-what' }, `${t.label} · ${t.title}`),
+        h('span', { class: 'cook-timer-what' }, `${t.label}: ${t.what}`),
       ),
       h(
         'button',
