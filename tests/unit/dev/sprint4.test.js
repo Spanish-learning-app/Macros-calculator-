@@ -56,3 +56,21 @@ test('search: a cooked food comes before its raw or dry record', () => {
   assert.equal(searchFoods(index, 'chicken breast raw').hits[0].food.id, 'intl-chicken-breast-raw');
   assert.equal(searchFoods(index, 'quinoa dry').hits[0].food.id, 'intl-quinoa-dry');
 });
+
+test('search: whole words come before the start of a longer word; a category word lists its kind', () => {
+  const index = buildSearchIndex(FOODS);
+  const ids = (q, limit = 20) => searchFoods(index, q, { limit }).hits.map((x) => x.food.id);
+  assert.ok(!ids('pan', 5).includes('intl-water'), 'pan is bread before pani');
+  assert.ok(!ids('pasta', 3).includes('intl-carrot'), 'pasta before pastanaga');
+  for (const q of ['fish', 'pescado', 'machli', 'peix']) {
+    const found = ids(q);
+    for (const id of ['intl-salmon-fillet-cooked', 'es-merluza-cooked', 'intl-cod-cooked']) {
+      assert.ok(found.includes(id), `${q} lists ${id}`);
+    }
+    assert.ok(!found.includes('intl-chicken-breast-roasted'), `${q} is not meat`);
+  }
+  assert.ok(ids('fruta', Infinity).includes('intl-strawberries'));
+  assert.ok(ids('fruits', Infinity).includes('intl-peach'), 'plural');
+  assert.ok(ids('meat', Infinity).includes('intl-lamb-chop'));
+  assert.ok(!ids('meat', Infinity).includes('intl-cod-cooked'));
+});

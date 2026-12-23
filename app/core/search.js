@@ -29,6 +29,25 @@ const TIER_BELOW = {
   substring: 'fuzzy',
 };
 const KIND_RANK = { own: 0, single: 1, prep: 2 };
+// Words for a whole kind of food (Sprint 4): "fish" or "pescado" lists salmon, cod and hake too,
+// after the foods that carry the word in a name. Keys are food groups (or a seafood tag); words are normalized.
+const CATEGORY_WORDS = {
+  fruit: ['fruit', 'fruta', 'fruita', 'phal'],
+  vegetable: ['vegetable', 'veg', 'verdura', 'sabzi', 'sabji'],
+  'seafood-fish': ['fish', 'pescado', 'peix', 'machli', 'machhli'],
+  'meat-fish': ['meat', 'carne', 'carn', 'gosht'],
+  'nuts-seeds': ['nut', 'frutos secos', 'seed', 'semilla'],
+  'sweet-dessert': ['dessert', 'postre', 'sweet', 'dulce', 'mitha', 'mithai'],
+  'biscuit-bakery': ['bakery', 'pastry', 'bolleria', 'biscuit', 'galleta'],
+  bread: ['bread', 'pan'],
+  'drink-other': ['drink', 'bebida'],
+  'drink-milk': ['drink', 'bebida'],
+  'drink-tea-coffee': ['drink', 'bebida'],
+  'snack-packaged': ['snack'],
+  'snack-fried': ['snack'],
+  condiment: ['sauce', 'salsa'],
+  soup: ['soup', 'sopa'],
+};
 const RECENCY_DAYS = 30;
 const COUNT_FOR_FULL_BOOST = 10;
 const DEFAULT_RECENT_LIMIT = 12;
@@ -69,6 +88,13 @@ export function normalize(text) {
     .trim();
 }
 
+/** The category words of one food, from its group; plain fish counts as fish, not as meat. */
+function categoriesOf({ group, tags }) {
+  if (group !== 'meat-fish') return CATEGORY_WORDS[group] ?? [];
+  const seafood = Array.isArray(tags) ? tags.find((t) => String(t).startsWith('seafood-')) : null;
+  return CATEGORY_WORDS[seafood ?? group] ?? [];
+}
+
 /**
  * Searches name, shortName (Sprint 3: what rows show), nameRoman, nameUr and aliases.
  * @param {Food[]} foods @returns {object} opaque index
@@ -87,7 +113,13 @@ export function buildSearchIndex(foods) {
       if (norm !== '') names.push({ original, norm, words: norm.split(' ') });
     }
     const nameNorm = typeof food.name === 'string' ? normalize(food.name) : '';
-    entries.push({ food, names, sortName: String(food.name ?? ''), nameNorm });
+    entries.push({
+      food,
+      names,
+      sortName: String(food.name ?? ''),
+      nameNorm,
+      categories: categoriesOf(food),
+    });
   }
   return { entries };
 }
@@ -139,6 +171,7 @@ export function singularWord(word) {
 function natural(a, b) {
   return (
     a.uncooked - b.uncooked ||
+    a.part - b.part ||
     a.hit.matched.length - b.hit.matched.length ||
     a.style - b.style ||
     a.nameLead - b.nameLead ||
@@ -225,7 +258,14 @@ function singularTierOf(name, alt) {
   return ok ? 'wordPrefix' : null;
 }
 
-/** Best match of one food: highest tier, then the shortest original name. */
+/** True when every query word is a whole word of the name: "pan" is in "pan de molde", not "pani". */
+function wholeWords(name, qWords, alt) {
+  return qWords.every(
+    (w, i) => name.words.includes(w) || (alt && name.words.includes(alt.words[i])),
+  );
+}
+
+/** Best match of one food: highest tier, then whole words, then the shortest original name. */
 function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
   let best = null;
   for (const name of entry.names) {
@@ -234,11 +274,19 @@ function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
     if (plural && (!tier || TIERS[plural] > TIERS[tier])) tier = plural;
     if (tier === 'fuzzy' && !allowFuzzy) continue;
     if (!tier) continue;
+    const whole = wholeWords(name, qWords, alt);
     const better =
       !best ||
       TIERS[tier] > TIERS[best.tier] ||
-      (TIERS[tier] === TIERS[best.tier] && name.original.length < best.matched.length);
-    if (better) best = { tier, matched: name.original };
+      (tier === best.tier &&
+        (whole !== best.whole ? whole : name.original.length < best.matched.length));
+    if (better) best = { tier, matched: name.original, whole };
+  }
+  if (!best || best.tier === 'fuzzy') {
+    const word = alt ? alt.q : q;
+    if (entry.categories.includes(q) || entry.categories.includes(word)) {
+      return { tier: 'substring', matched: entry.sortName, whole: false };
+    }
   }
   return best;
 }
@@ -257,6 +305,9 @@ function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
  *              Fuzzy only fills in: it is used only when the other tiers match fewer than 3 foods
  *              and none of them exactly (Review 1: "kela" no longer brings kebab and corn flakes;
  *              Bilal R3: nor gulab jamun, and "pulpo" no longer lists pulao).
+ * Within one score, a whole-word match comes before the start of a longer word ("pan" lists breads
+ * before pani). A word for a kind of food (CATEGORY_WORDS: "fish", "fruta") also lists that kind, in
+ * the substring tier.
  * A plural query also matches the singular (singularWord: "potatoes" finds "potato", as a whole word).
  * A Lab prep (foodKind 'prep') matches one tier lower (exact counts as prefix, and so on), so
  * "roti" lists rotis before roti boxes (Review 2). So does a raw or dry food people eat cooked
@@ -307,8 +358,10 @@ export function searchFoods(
       const uncooked = isUncooked(entry.food);
       if (kind === 'prep' || uncooked) best.tier = TIER_BELOW[best.tier] ?? best.tier;
       const boost = clamp01(boosts?.[entry.food.id] ?? 0);
+      const { tier, matched } = best;
       out.push({
-        hit: { food: entry.food, score: TIERS[best.tier] + BOOST_WEIGHT * boost, ...best },
+        hit: { food: entry.food, score: TIERS[tier] + BOOST_WEIGHT * boost, tier, matched },
+        part: best.whole ? 0 : 1,
         own,
         exact,
         kind: KIND_RANK[kind],
