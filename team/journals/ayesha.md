@@ -244,3 +244,10 @@
      `if (!form.goal) problems.push('goal');`
      The existing focus line (`[data-field="goal"] input`) then works.
   - Also check: any e2e or unit test that submits the form without touching the goal will now fail on "Please choose..." (the welcome flow tests); that is Kenji's to update, not an app bug. The "Skip" path is unaffected (it uses reference targets, then defaultsWhenMissing).
+
+## 2026-12-23 — Sprint 4 review A: everyday foods (Javier 74, Zainab 49, + 11 cooked versions)
+- 22:26 UTC · All 134 reviewed and stamped. 78 passed unchanged, 45 changed, 0 removed, 11 added (cooked couscous, bulgur, brown rice, wholewheat pasta, rice noodles, broccoli, green beans, spinach, courgette, mushrooms, fried onion). Verdicts: `research/review/sprint4-a.md`.
+- Biggest finds: USDA survey "paneer" is evaporated milk (22.5 g carbs) and its palak paneer uses cottage cheese; paneer's default portion was 246 g; bihari kebab oil was above both references; drink labels stored per 100 g instead of per 100 ml; bun kebab, shahi tukray and reshmi kebab were too generous on halal.
+- Lesson for researchers: before using an FNDDS dish, read its ingredient list (`input_food.csv`). A matching name does not mean a matching food.
+- Assumptions still open: cooked weights and frying-oil uptake in the recipes; no table entry for trotters.
+- Yusuf's 101 records are not reviewed yet.

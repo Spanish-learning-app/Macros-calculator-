@@ -17,7 +17,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 1445 g. Weight as served: 800 g. Added fat: 60 g.
 - Per 100 g: 110 kcal, protein 2.2 g, carbs 6.9 g, fat 8.1 g, fibre 2.5 g.
-- Why this version: Oil 60 g per kg (2 to 3 tbsp in the bhujia, half a cup in the daal).
+- Why this version: Oil 60 g per kg of vegetable (Food Fusion: 6 to 8 tbsp for 1 kg turai plus 3 potatoes).
 
 ## References
 

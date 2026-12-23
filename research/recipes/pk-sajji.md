@@ -4,15 +4,15 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 | Ingredient | g | Food table |
 |---|---|---|
-| roast chicken with skin | 750 | USDA FDC SR Legacy 171450 (Chicken, broilers or fryers, meat and skin, cooked, roasted) |
-| butter or ghee | 30 | USDA FDC SR Legacy 173430 (Butter, without salt) |
+| one roast chicken with skin, no bone | 600 | USDA FDC SR Legacy 171450 (Chicken, broilers or fryers, meat and skin, cooked, roasted) |
+| butter or ghee that stays on | 40 | USDA FDC SR Legacy 173430 (Butter, without salt) |
 | lemon juice | 40 | USDA FDC SR Legacy 167747 (Lemon juice, raw) |
 | salt | 10 | USDA FDC SR Legacy 173468 (Salt, table) |
 | pepper and masala | 6 | USDA FDC SR Legacy 170931 (Spices, pepper, black) |
 
-- Raw total: 836 g. Weight as served: 780 g. Added fat: 30 g.
-- Per 100 g: 260 kcal, protein 26.4 g, carbs 0.6 g, fat 16.2 g, fibre 0.2 g.
-- Why this version: Whole chicken with skin, little added fat.
+- Raw total: 696 g. Weight as served: 640 g. Added fat: 40 g.
+- Per 100 g: 273 kcal, protein 25.8 g, carbs 0.8 g, fat 17.9 g, fibre 0.3 g.
+- Why this version: Whole chicken with skin. Food Fusion brushes on 5 to 6 tbsp butter; half is assumed to run off in the oven.
 
 ## References
 

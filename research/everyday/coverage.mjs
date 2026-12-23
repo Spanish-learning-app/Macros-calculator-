@@ -118,6 +118,24 @@ export const JAVIER = [
   ['flax seeds', 'intl-flax-seeds'],
   ['nachos', 'intl-tortilla-chips'],
   ['doritos', 'intl-doritos'],
+  // Cooked versions of foods we had only dry or raw (2026-12-23)
+  ['cuscús', 'med-couscous-cooked'],
+  ['trigo bulgur', 'med-bulgur-cooked'],
+  ['arroz integral', 'intl-rice-brown-cooked'],
+  ['wholewheat pasta', 'intl-pasta-wholewheat-cooked'],
+  ['pasta integral', 'intl-pasta-wholewheat-cooked'],
+  ['rice noodles', 'intl-noodles-rice-cooked'],
+  ['broccoli', 'intl-broccoli-boiled'],
+  ['brócoli', 'intl-broccoli-boiled'],
+  ['green beans', 'intl-green-beans-boiled'],
+  ['judías verdes', 'intl-green-beans-boiled'],
+  ['spinach', 'intl-spinach-boiled'],
+  ['espinacas', 'intl-spinach-boiled'],
+  ['courgette', 'intl-courgette-cooked'],
+  ['calabacín', 'intl-courgette-cooked'],
+  ['mushrooms', 'intl-mushrooms-cooked'],
+  ['champiñones', 'intl-mushrooms-cooked'],
+  ['fried onion', 'intl-onion-sauteed'],
 ];
 
 export const YUSUF = [

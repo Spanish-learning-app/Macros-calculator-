@@ -29,7 +29,7 @@ const F = {
   chickpea: 173757, chickpeaDry: 173756, rajma: 173744, lobia: 173758, moong: 174256,
   urad: 174259, yeast: 175043, bakingPowder: 172804, salt: 173468, sweetPotato: 168484,
   raisins: 168165, almonds: 170567, cashew: 170162, mayo: 171009, tamarind: 167763,
-  iceCream: 167575, cornstarch: 169698, cumin: 170923, corianderSeed: 170922, turmeric: 172231,
+  iceCream: 167575, quesoBlanco: 172224, cornstarch: 169698, cumin: 170923, corianderSeed: 170922, turmeric: 172231,
   chilliPowder: 170932, pepper: 170931, noodles: 169742,
 };
 const L = (rows) => rows.map(([k, g, what]) => [F[k], g, what]);
@@ -58,8 +58,9 @@ export default [
   // ---- Sabzi ----
   veg({
     id: 'pk-palak-paneer', name: 'Palak paneer', ur: 'پالک پنیر', roman: 'palak paneer', aliases: ['saag paneer', 'palak panir', 'spinach paneer'],
-    state: 'cooked, as served with gravy', usda: 2709631, grade: 'B', why: 'USDA survey recipe for the same dish.',
-    servings: K(1), servingNote: GRAVY, tags: VEG,
+    state: 'cooked, as served with gravy', servings: K(1), servingNote: GRAVY, tags: VEG,
+    recipe: rc([['spinach', 500, 'spinach'], ['quesoBlanco', 250, 'paneer (USDA queso blanco stands in: also a fresh cheese set with acid, almost the same as a paneer label)'], ['onion', 120, 'onion'], ['tomato', 150, 'tomato'], ['ghee', 45, 'ghee or oil, 3 tbsp'], ['cream', 75, 'cream, 5 tbsp'], ['ginger', 12, 'ginger garlic'], ...spices(6)], 1000, 45,
+      [sw('Palak paneer', 'palak-paneer-recipe-easy-paneer-recipes-step-by-step-pics'), ['RecipeTin Eats, Palak paneer', 'https://www.recipetineats.com/palak-paneer-indian-spinach-curry-with-cheese/']], 'Ghee and cream as Swasthi, scaled to 250 g paneer (RecipeTin Eats uses more of both). Weight as served is assumed. The USDA survey dish was not used: it is made with cottage cheese, not paneer.'),
   }),
   veg({
     id: 'pk-band-gobi', name: 'Band gobi (cabbage) sabzi', short: 'Band gobi sabzi', ur: 'بند گوبھی کی سبزی', roman: 'band gobi ki sabzi',
@@ -101,18 +102,20 @@ export default [
     aliases: ['tinda', 'tinday', 'tinde', 'round gourd', 'apple gourd'], tags: VEG, servings: K(1), servingNote: GRAVY,
     recipe: rc([['lauki', 1000, 'tinda (USDA has no tinda: bottle gourd stands in)'], ['onion', 150, 'onion'], ['tomato', 300, 'tomato'], ['yogurt', 240, 'dahi, 1 cup'], ['cream', 30, 'cream, 2 tbsp'], ['oil', 72, 'oil, a third of a cup'], ...spices(10, 8)], 1200, 72,
       [ff('Malai tinday ki sabzi', 'malai-tinday-ki-sabzi'), td('Tinda ki sabzi', 'masala-tinda-tinda-ki-sabzi-3873r')], 'Food Fusion version with yogurt and cream; drier home versions use less.'),
+    note: 'Tinda and bottle gourd are both watery gourds: the gourd gives about an eighth of the energy here, so the stand-in changes little.',
   }),
   veg({
     id: 'pk-turai', name: 'Turai (ridge gourd) sabzi', short: 'Turai sabzi', ur: 'توری کی سبزی', roman: 'turai ki sabzi',
     aliases: ['turai', 'tori', 'torai', 'turi', 'ridge gourd', 'sponge gourd'],
     recipe: rc([['turai', 1000, 'ridge gourd'], ['onion', 150, 'onion'], ['tomato', 200, 'tomato'], ['ginger', 10, 'ginger garlic'], ['oil', 60, 'oil'], ...spices(10, 6)], 800, 60,
-      [ff('Aloo turai bhujia (turai step)', 'aloo-turai-bhujia-and-arvi-bhujia'), ff('Turai chana daal', 'turai-chana-dal')], 'Oil 60 g per kg (2 to 3 tbsp in the bhujia, half a cup in the daal).'),
+      [ff('Aloo turai bhujia (turai step)', 'aloo-turai-bhujia-and-arvi-bhujia'), ff('Turai chana daal', 'turai-chana-dal')], 'Oil 60 g per kg of vegetable (Food Fusion: 6 to 8 tbsp for 1 kg turai plus 3 potatoes).'),
   }),
   veg({
     id: 'pk-aloo-methi', name: 'Aloo methi', ur: 'آلو میتھی', roman: 'aloo methi',
     aliases: ['methi', 'methi aloo', 'alu methi', 'fenugreek potato', 'methi ki sabzi'],
     recipe: rc([['potato', 700, 'potato'], ['spinach', 200, 'fresh methi leaves (USDA has none: raw spinach stands in)'], ['onion', 150, 'onion'], ['tomato', 90, 'tomato'], ['ginger', 15, 'ginger garlic'], ['oil', 63, 'oil, 4 to 5 tbsp'], ...spices(8)], 900, 63,
       [ff('Aloo methi ki sabzi', 'aloo-methi-ki-sabzi'), sw('Aloo methi', 'aloo-methi')], 'Oil as in Food Fusion (4 to 5 tbsp).'),
+    note: 'The leaves give about 4 % of the energy, so using spinach for methi changes little.',
   }),
   veg({
     id: 'pk-shalgam', name: 'Shalgam (turnip) sabzi', short: 'Shalgam sabzi', ur: 'شلجم کی سبزی', roman: 'shaljam ki sabzi',
@@ -195,13 +198,14 @@ export default [
     state: 'cooked, as served with shorba, bones removed', servings: K(1),
     recipe: rc([['lambShank', 250, 'mutton shank (bong)'], ['gelatin', 60, 'trotter skin and tendon collagen (USDA has no trotters: dry gelatine is the stand-in)'], ['oil', 80, 'oil'], ['onion', 150, 'onion'], ['yogurt', 100, 'dahi'], ['ginger', 25, 'ginger garlic'], ...spices(12, 8)], 1500, 80,
       [ff('Authentic mutton paya', 'authentic-mutton-paya'), ff('Lahori bong paye', 'lahori-bong-paye')], 'Trotters have no table entry, so this is a rough estimate; oil is between a quarter cup and a cup.'),
+    note: 'About half of the protein here is collagen from the trotters, which is a weaker protein than meat for building muscle. Fat from the trotters themselves is not counted.',
   }),
 
   // ---- Grill and BBQ ----
   {
     id: 'pk-reshmi-kebab', name: 'Reshmi kebab (chicken)', short: 'Reshmi kebab', ur: 'ریشمی کباب', roman: 'reshmi kabab', aliases: ['reshmi kebab', 'reshmi kabab', 'malai kabab', 'chicken reshmi kabab'],
-    group: 'grill-kebab', state: 'grilled or pan-fried, as served', tags: PK, slots: MAIN, halal: HALAL_MEAT,
-    servings: [['piece', '1 kebab', 45, 'ایک کباب'], ['plate-4', '1 plate (4 kebab)', 180, 'ایک پلیٹ']], servingNote: 'piece weight assumed (45 g cooked).',
+    group: 'grill-kebab', state: 'grilled or pan-fried, as served', tags: PK, slots: MAIN, halal: ['check', 'Assumes halal meat. It has a little cheese, which can be made with rennet (cuajo) of unstated origin; a cheese that says "cuajo microbiano" avoids the question.'],
+    servings: [['piece', '1 kebab', 37, 'ایک کباب'], ['plate-4', '1 plate (4 kebab)', 148, 'ایک پلیٹ']], servingNote: 'Food Fusion shapes 55 g of raw mix per kebab, about 37 g cooked; shop kebabs can be bigger.',
     recipe: rc([['breast', 250, 'chicken breast'], ['thigh', 250, 'chicken thigh'], ['cream', 60, 'cream'], ['cheese', 35, 'cheese'], ['butter', 28, 'butter'], ['oil', 20, 'oil'], ['onion', 100, 'onion'], ...spices(8)], 520, 48,
       [ff('Reshmi kabab', 'reshmi-kabab'), ff('Chicken reshmi kabab', 'chicken-reshmi-kabab-with-storage')], 'Cheese and cream as in both references, at the lower amount.'),
   },
@@ -216,8 +220,8 @@ export default [
     id: 'pk-bihari-kebab', name: 'Bihari kebab (beef)', short: 'Bihari kebab', ur: 'بہاری کباب', roman: 'bihari kabab', aliases: ['bihari kebab', 'bihari kabab', 'bihari boti', 'behari kabab'],
     group: 'grill-kebab', state: 'grilled or pan-cooked, as served', tags: PK, slots: MAIN, halal: HALAL_MEAT,
     servings: [['plate', '1 plate, assumed 150 g', 150, 'ایک پلیٹ']], servingNote: 'plate weight assumed (150 g).',
-    recipe: rc([['beef', 1000, 'beef strips'], ['oil', 150, 'oil that stays on the meat'], ['yogurt', 180, 'dahi'], ['onion', 100, 'fried onion'], ['ginger', 30, 'ginger garlic'], ...spices(14, 10)], 850, 150,
-      [ff('Bihari kabab without grill', 'bihari-kabab-without-grill'), ['Gulf News, Bihari kababs', 'https://gulfnews.com/food/smoky-spicy-bihari-kababs-bring-memories-of-street-side-eateries-weddings-and-home-for-pakistanis-1.1655367475751']], 'Food Fusion uses 1.5 cups oil, Gulf News 4 tbsp, so 150 g is between.'),
+    recipe: rc([['beef', 1000, 'beef strips'], ['oil', 95, 'oil that stays on the meat'], ['yogurt', 180, 'dahi'], ['onion', 100, 'fried onion'], ['ginger', 30, 'ginger garlic'], ...spices(14, 10)], 800, 95,
+      [ff('Bihari kabab without grill', 'bihari-kabab-without-grill'), ['Gulf News, Bihari kababs', 'https://gulfnews.com/food/smoky-spicy-bihari-kababs-bring-memories-of-street-side-eateries-weddings-and-home-for-pakistanis-1.1655367475751']], 'Oil is halfway between the two references: Gulf News 4 tbsp (54 g) and Food Fusion about half a cup plus 2 tbsp in the pan (137 g; the rest of its oil is drained off the onions).'),
   },
   {
     id: 'pk-broast', name: 'Chicken broast', ur: 'چکن بروسٹ', roman: 'chicken broast', aliases: ['broast', 'brost', 'chicken broast', 'broasted chicken'],
@@ -229,9 +233,9 @@ export default [
   {
     id: 'pk-sajji', name: 'Chicken sajji', ur: 'سجی', roman: 'sajji', aliases: ['sajji', 'saji', 'chicken sajji', 'balochi sajji'],
     group: 'grill-kebab', state: 'roasted, meat and skin, bone removed', tags: PK, slots: MAIN, halal: HALAL_MEAT,
-    servings: [['piece', '1 quarter sajji (meat and skin)', 200, 'چوتھائی سجی']], servingNote: 'quarter weight assumed (200 g edible).',
-    recipe: rc([['chickenRoast', 750, 'roast chicken with skin'], ['butter', 30, 'butter or ghee'], ['lemon', 40, 'lemon juice'], ['salt', 10, 'salt'], ['pepper', 6, 'pepper and masala']], 780, 30,
-      [ff('Restaurant style chicken sajji', 'restaurant-style-chicken-sajji'), ['Butter Over Bae, Balochi chicken sajji', 'https://butteroverbae.com/best-balochi-chicken-sajji/']], 'Whole chicken with skin, little added fat.'),
+    servings: [['piece', '1 quarter sajji (meat and skin)', 160, 'چوتھائی سجی']], servingNote: 'a quarter of the recipe; USDA SR 171450: half a roast chicken without bone = 299 g.',
+    recipe: rc([['chickenRoast', 600, 'one roast chicken with skin, no bone'], ['butter', 40, 'butter or ghee that stays on'], ['lemon', 40, 'lemon juice'], ['salt', 10, 'salt'], ['pepper', 6, 'pepper and masala']], 640, 40,
+      [ff('Restaurant style chicken sajji', 'restaurant-style-chicken-sajji'), ['Butter Over Bae, Balochi chicken sajji', 'https://butteroverbae.com/best-balochi-chicken-sajji/']], 'Whole chicken with skin. Food Fusion brushes on 5 to 6 tbsp butter; half is assumed to run off in the oven.'),
   },
 
   // ---- Street food and chaat ----
@@ -253,7 +257,7 @@ export default [
   {
     id: 'pk-gol-gappay', name: 'Gol gappay (pani puri)', short: 'Gol gappay', ur: 'گول گپے', roman: 'gol gappay', aliases: ['gol gappa', 'gol gappay', 'golgappay', 'pani puri', 'puchka'],
     group: 'chaat', state: 'filled puris with chickpeas, potato, chutney and khatta pani', tags: VGN, slots: ['evening', 'snacks'],
-    servings: [['plate-6', '1 plate (6 filled), assumed 25 g each', 150, 'ایک پلیٹ']], servingNote: 'recipe of about 40 puris: 25 g each filled.',
+    servings: [['plate-6', '1 plate (6 filled), assumed 25 g each', 150, 'ایک پلیٹ']], servingNote: 'recipe of about 40 puris: 25 g each filled. Recipes make 25 to 60 puris from one cup of semolina, so big puris count for more.',
     recipe: rc([['suji', 170, 'semolina puris'], ['maida', 15, 'flour'], ['oil', 40, 'oil absorbed in frying'], ['chickpea', 160, 'boiled chickpeas'], ['potato', 150, 'potato'], ['brownSugar', 60, 'gur chutney'], ['tamarind', 40, 'tamarind'], ['salt', 8, 'salt and masala']], 1040, 40,
       [ff('Street style gol gappay', 'street-style-gol-gappay'), ff('Pani puri gol gappay', 'pani-puri-gol-gappay')], 'Oil uptake of the puris assumed; the pani is counted in the weight.'),
   },
@@ -273,7 +277,7 @@ export default [
   },
   {
     id: 'pk-bun-kebab', name: 'Bun kebab', ur: 'بن کباب', roman: 'bun kabab', aliases: ['bun kebab', 'bun kabab', 'anday wala burger', 'karachi bun kabab'],
-    group: 'fastfood', state: 'as served, bun with daal-qeema patty, egg and chutney', tags: [...PK, 'contains-egg'], slots: ['lunch', 'evening', 'dinner'], halal: HALAL_MEAT,
+    group: 'fastfood', state: 'as served, bun with daal-qeema patty, egg and chutney', tags: [...PK, 'contains-egg'], slots: ['lunch', 'evening', 'dinner'], halal: ['check', 'Assumes halal meat. Soft buns in Spain usually list the emulsifiers E-471 and E-472e, which can be made from animal fat; read the label.'],
     servings: [['piece', '1 bun kebab', 190, 'ایک بن کباب']], servingNote: 'recipe total ÷ 8 buns.',
     recipe: rc([['bread', 480, '8 soft buns'], ['chickpeaDry', 100, 'chana daal, dry'], ['mince', 200, 'beef mince'], ['egg', 200, '4 eggs'], ['oil', 60, 'oil for frying'], ['onion', 100, 'onion'], ['yogurt', 80, 'chutney']], 1520, 60,
       [ff('Shami tikki bun kabab', 'shami-tikki-bun-kabab-with-chatkhara-chutney'), ff('Dhaga bun kabab', 'dhaga-bun-kabab')], 'Street bun kebab with an egg wash; the bun is soft white bread.'),
@@ -345,7 +349,7 @@ export default [
   },
   {
     id: 'pk-shahi-tukray', name: 'Shahi tukray', ur: 'شاہی ٹکڑے', roman: 'shahi tukray', aliases: ['shahi tukray', 'shahi tukda', 'double ka meetha', 'bread pudding'],
-    group: 'sweet-dessert', state: 'as served, fried bread in thickened milk', tags: VEG, slots: ['dinner', 'snacks'],
+    group: 'sweet-dessert', state: 'as served, fried bread in thickened milk', tags: VEG, slots: ['dinner', 'snacks'], halal: ['check', 'Sliced white bread in Spain usually lists the emulsifiers E-471 and E-472e, which can be made from animal fat; read the bread label.'],
     servings: [['piece', '1 piece with rabri', 125, 'ایک ٹکڑا']], servingNote: 'recipe of 6 pieces: weight ÷ 6.',
     recipe: rc([['bread', 180, '6 slices bread'], ['ghee', 45, 'ghee'], ['sugar', 115, 'sugar'], ['milk', 850, 'milk, reduced'], ['almonds', 30, 'nuts']], 750, 45,
       [sw('Shahi tukda', 'shahi-tukda'), ff('Caramel shahi tukray', 'caramel-shahi-tukray')], 'Shallow-fried bread; deep-fried versions are richer.'),
@@ -353,7 +357,7 @@ export default [
   {
     id: 'pk-cake-rusk', name: 'Cake rusk', ur: 'کیک رسک', roman: 'cake rusk', aliases: ['cake rusk', 'cake rus', 'cake papay'],
     group: 'biscuit-bakery', state: 'twice-baked, as eaten', tags: [...VEG, 'contains-egg'], slots: ['breakfast', 'evening'],
-    servings: [['piece', '1 cake rusk', 35, 'ایک کیک رسک']], servingNote: 'recipe cut into about 20 slices: baked weight ÷ 20.', halal: ['check', 'Bakery or packaged cake rusk may use emulsifiers such as E-471 of unstated origin; read the label.'],
+    servings: [['piece', '1 cake rusk', 38, 'ایک کیک رسک']], servingNote: 'recipe cut into about 20 slices: baked weight ÷ 20.', halal: ['check', 'Bakery or packaged cake rusk may use emulsifiers such as E-471 of unstated origin; read the label.'],
     recipe: rc([['maida', 250, 'maida'], ['egg', 300, '6 eggs'], ['butter', 210, 'butter'], ['sugar', 210, 'sugar'], ['bakingPowder', 10, 'baking powder']], 750, 170,
       [['Dawn, Food stories: cake rusk', 'https://www.dawn.com/news/1184342'], ff('Cake rusk', 'cake-rusk')], 'Baked, sliced and re-baked; baked weight assumed 750 g.'),
   },
@@ -369,13 +373,13 @@ export default [
     group: 'drink-other', state: 'as served, sweetened', tags: VGN, slots: ['lunch', 'snacks', 'evening'],
     servings: [['glass', '1 glass (250 ml)', 250, 'گلاس']], servingNote: '250 ml glass at about 1 g/ml.',
     recipe: rc([['lemon', 90, 'lemon juice'], ['sugar', 100, 'sugar'], ['salt', 3, 'salt']], 1000, 0,
-      [['BBC Good Food, Homemade lemonade', 'https://www.bbcgoodfood.com/recipes/homemade-lemonade'], ff('Ginger mint lemonade', 'ginger-mint-lemonade')], '1 litre with water; about 10 g sugar per 100 ml. A glass with 3 tsp sugar is close to this.'),
+      [['BBC Good Food, Homemade lemonade', 'https://www.bbcgoodfood.com/recipes/homemade-lemonade'], ff('Ginger mint lemonade', 'ginger-mint-lemonade')], '1 litre with water; about 10 g sugar per 100 ml, so a glass has about 25 g (6 tsp). If you stir in 3 tsp, count half a glass.'),
   },
   {
     id: 'pk-falooda', name: 'Falooda', ur: 'فالودہ', roman: 'falooda', aliases: ['falooda', 'faluda', 'rose falooda'],
     group: 'drink-milk', state: 'as served with ice cream, sev and basil seeds', tags: VEG, slots: ['dinner', 'evening', 'snacks'],
     halal: ['check', 'Falooda often has jelly (may contain gelatine) and ice cream with emulsifiers of unstated origin.'],
-    servings: [['portion', '1 falooda glass (tall), assumed 1/2 of the recipe', 400, 'گلاس']], servingNote: 'recipe makes 2 glasses.',
+    servings: [['portion', '1 falooda glass (tall), assumed 1/2 of the recipe', 400, 'گلاس']], servingNote: 'recipe makes 2 glasses.', note: 'A big glass with jelly and more syrup and ice cream can reach about 800 kcal (Swasthi).',
     recipe: rc([['milk', 400, 'milk'], ['sugar', 66, 'sugar and rose syrup'], ['noodles', 25, 'falooda sev, dry'], ['iceCream', 200, 'ice cream'], ['almonds', 20, 'nuts']], 820, 0,
       [sw('Falooda', 'falooda-recipe'), ff('Rabri falooda', 'rabri-falooda')], 'Two glasses; basil seeds are too small to count.'),
   },
@@ -383,7 +387,10 @@ export default [
   // ---- Dairy ----
   {
     id: 'pk-paneer', name: 'Paneer', ur: 'پنیر', roman: 'paneer', aliases: ['paneer', 'panir', 'indian cottage cheese'],
-    group: 'dairy', state: 'fresh, as sold', usda: 2705740, grade: 'B', why: 'USDA survey food for paneer.',
-    servings: [['cup', '1 cup, cubes', 246, 'ایک کپ'], ['portion', '1 portion (about 6 cubes)', 100, 'ایک حصہ']], servingNote: 'FNDDS 2705740: 1 cup = 246 g.', tags: VEG, slots: MAIN,
+    group: 'dairy', state: 'fresh, full fat, as sold',
+    label: { code: '8901262180016', name: 'Amul Malai Paneer', read: '2026-12-23', per100: { kcal: 314, protein: 20, carbs: 4.5, fat: 25, sugars: 4.5, satFat: 15, salt: 0.055 } },
+    servings: [['portion', '1 portion (about 6 cubes)', 100, 'ایک حصہ'], ['cup', '1 cup, cubes', 120, 'ایک کپ']], servingNote: '1 cup of cubes = 120 g (Swasthi, Palak paneer: 150 g = 1 1/4 cups); the portion is a Lab assumption.', tags: VEG, slots: MAIN,
+    halal: ['halal', 'Paneer is set with citric acid, lemon juice or vinegar, not rennet.'],
+    note: 'Other full-fat paneers print 250 to 325 kcal per 100 g (Open Food Facts 7613404145067, 7640101098396, 8906020580572; McCance and Widdowson 325); light paneer such as Arla 8 % fat is 168 kcal. The USDA survey paneer (FNDDS 2705740) was not used: it is boiled-down milk with all the milk sugar left in, 22.5 g carbs.',
   },
 ];

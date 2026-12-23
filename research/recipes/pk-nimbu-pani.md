@@ -10,7 +10,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 193 g. Weight as served: 1000 g. Added fat: 0 g.
 - Per 100 g: 41 kcal, protein 0 g, carbs 10.6 g, fat 0 g, fibre 0 g.
-- Why this version: 1 litre with water; about 10 g sugar per 100 ml. A glass with 3 tsp sugar is close to this.
+- Why this version: 1 litre with water; about 10 g sugar per 100 ml, so a glass has about 25 g (6 tsp). If you stir in 3 tsp, count half a glass.
 
 ## References
 
