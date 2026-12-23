@@ -207,6 +207,9 @@ export function mount(container, ctx) {
           ? ` on ${fmtDateShort(s.firstDate)}`
           : ` from ${fmtDateShort(s.firstDate)} to ${fmtDateShort(s.lastDate)}`
         : '';
+    const own = s.customFoods
+      ? ` And ${s.customFoods} of your own ${s.customFoods === 1 ? 'food' : 'foods'}.`
+      : '';
     const apply = (mode) => {
       handle.close('done');
       const result = store.importText(text, mode);
@@ -224,7 +227,7 @@ export function mount(container, ctx) {
         h(
           'p',
           { 'data-testid': 'import-summary' },
-          `It has ${s.entries} ${s.entries === 1 ? 'food' : 'foods'} on ${s.days} ${s.days === 1 ? 'day' : 'days'}${range}.`,
+          `It has ${s.entries} ${s.entries === 1 ? 'food' : 'foods'} on ${s.days} ${s.days === 1 ? 'day' : 'days'}${range}.${own}`,
         ),
         h(
           'p',
