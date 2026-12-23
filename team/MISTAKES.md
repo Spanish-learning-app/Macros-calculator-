@@ -36,6 +36,12 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 
 ## Log
 
+### M-20 · 2026-12-23 (found by Ayesha, review) · Javier, Zainab · A dish record that was not the dish it is named after
+- **What happened:** "paneer" came from a USDA survey row that is really boiled-down milk (22.5 g carbs; real paneer has about 4.5 g), and "palak paneer" from one made with cottage cheese (101 kcal instead of 168). 45 of the 123 records she read needed a correction.
+- **Root cause:** we matched the name of the survey dish and did not open its ingredient list.
+- **Fix:** both rebuilt from a label and a recipe. The second reviewer opened the ingredient list of every survey dish.
+- **Rule:** before using a composite dish from a table, read what it is made of. No new food is published before a reviewer has passed it (gate G19 = 0).
+
 ### M-19 · 2026-12-23 (found by Omar, cross-test) · Omar · Red checks and a broken command after the offline copy
 - **What happened:** on 20 Oct I committed `dist/katori.html` without running `npm run check`; it failed prettier from then on. I also told the Boss that `npm run build:single` works, but it needed a package I had installed by hand, so a clean checkout failed.
 - **Root cause:** I treated "one small file after delivery" as outside the normal gate.
@@ -153,6 +159,7 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 - **Repeat (2026-10-16 01:57 UTC):** I did it again an hour after writing this rule: I wrote "02:12" into the feed, state.json and STATUS when the clock said 01:57. I caught it myself and corrected it.
 - **Second repeat (2026-10-16 07:06 UTC):** a dashboard feed entry said 07:08, which was 2 minutes in the future. Dashboard writes go through a tool call, not a shell command, so the rule above did not cover them.
 - **Third repeat (2026-10-18, Kenji, caught by himself):** three journal timestamps were written ahead of the clock and corrected before the report. The rule applies to every member's journal, not only the dashboard.
+- **Fourth repeat (2026-12-23, Omar):** I typed two dashboard times by hand (22:24 and 21:30) after two months away. Corrected from the clock and the chat.
 - **Extra rule:** run `date -u` in the same command that writes the timestamp, never earlier. For dashboard writes, run `date -u` in a call **right before** the write and copy that exact time. Never round up.
 - **Rule:** see standing rule 5.
 

@@ -924,9 +924,11 @@ seafood tag is outside the choice shows `check` with `RULES.vocab.halalRules.sea
   - A bad own food in an imported backup is left out of the index; it never stops the app.
   - **UI:** "New food from a label" in the add sheet, "My foods (n)" under the recents, "Edit or delete
     this food" in the portion picker. An unmarked food is `check`, never `halal`.
-- **Kitchen timers** (`app/ui/components/cook-timers.js`): module state, not saved. One strip shows
-  them in the step-by-step or floating over the page; it rings, vibrates and says "Time's up". Steps
-  over 3 h have no timer. A locked phone cannot ring, and the strip says so.
+- **Kitchen timers** (`app/ui/components/cook-timers.js`): running timers are kept in
+  localStorage `katori.timers` (outside `mmc.v1`, never in a backup), so a reload brings them back
+  (`restoreTimers()` in `main.js`). One strip shows them: one line each in the step-by-step, or floating
+  above the Day page's Add food bar. It rings, vibrates and says "Time's up". Steps over 3 h have no
+  timer. A locked phone cannot ring, and the app says so.
 - **Backup:** `app/ui/save-file.js` `fileSaver()` returns a save function or null (inside an artifact
   only the `downloads` capability saves files; without it the page offers Copy). `app/core/backup.js`
   `backupReminder` decides when Day reminds: 10 logged days, then every 30 days; "Not now" waits 14.
@@ -934,6 +936,7 @@ seafood tag is outside the choice shows `check` with `RULES.vocab.halalRules.sea
 - **Offline copy:** `npm run build:single` writes `dist/katori.html` with a fingerprint of `app/`;
   `npm run publish:files` refuses to publish while that copy is out of date.
 - **Cooked before raw:** `isUncooked(food)` (search.js) marks raw or dry meat, fish and staples; search ranks
-  them one tier lower and after cooked records. The recipe picker asks for the whole list and puts raw first.
+  them one tier lower and after cooked records. Vegetables eaten cooked (raw potato, frozen spinach) only come
+  after their equals. Between equals, plain food comes before a packet (tag `packaged`). The recipe picker asks for the whole list and puts raw first.
 - **Coverage gate:** `research/everyday/coverage.mjs` lists what people search for and the food that must
   be in the top 3 (`tests/data/coverage.test.js`). Add a line whenever a search disappoints.
