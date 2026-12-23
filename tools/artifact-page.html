@@ -1,6 +1,31 @@
-<title>Katori</title>
-<meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="styles/tokens.css">
-<link rel="stylesheet" href="styles/base.css">
-<div id="app"><noscript>Katori needs JavaScript to run.</noscript></div>
-<script type="module" src="main.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Katori</title>
+    <meta
+      name="claude:search"
+      content="Katori is a daily meal, calorie and macro planner that knows Pakistani, Spanish and everyday food. Log meals from a searchable food list, see protein and calories left for the day, plan halal meal prep in boxes with step-by-step cooking, and follow the week. Similar to a food diary or macro tracker. Data stays in the browser."
+    />
+    <style>
+      /* The page is drawn under the phone app's bars: keep clear of them. */
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      [hidden]:not([hidden='until-found' i]) {
+        display: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+  </head>
+  <body>
+    <div id="app"><noscript>Katori needs JavaScript to run.</noscript></div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

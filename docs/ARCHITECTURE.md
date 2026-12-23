@@ -596,7 +596,8 @@ Bugs go to the owner. Nobody fixes another person's file.
 
 - **Manifest:** `npm run publish:files` prints `{ page, files }` for the Artifact `files` map and
   fails if any relative import or `<link>`/`<script>` would not resolve once published.
-- **Page:** `app/index.html`.
+- **Page:** `tools/artifact-page.html`, a complete document served as `index.html` (safe-area padding for
+  the phone app). `app/index.html` is the page for running from the repo.
 - **Files:** every other file under `app/`, at the same relative path, with no leading slash.
   `app/ui/dev/` (Priya's harness) is never published.
 - **URL:** always republish to the same URL (`team/state.json → app.url`), because localStorage
