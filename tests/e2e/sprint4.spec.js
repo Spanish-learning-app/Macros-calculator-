@@ -281,6 +281,7 @@ test('large phone text (24 px): the step keeps half the screen and the totals ar
   // Nor a food in the add sheet: there they are its last row, and every result can be reached.
   await page.locator('.fab').click();
   await page.getByTestId('add-sheet').getByRole('searchbox').fill('roti');
+  await expect(page.getByTestId('add-sheet').getByTestId('cook-timers')).toBeVisible();
   const list = await page.locator('.sheet-body').boundingBox();
   const foot = await page.getByTestId('cook-timers').boundingBox();
   expect(foot.y).toBeGreaterThanOrEqual(list.y + list.height - 1);
