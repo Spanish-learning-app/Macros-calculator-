@@ -51,6 +51,9 @@ for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/
 
 ## Orphan check (MISTAKES M-01): everything below is in the app
 
+**Sprint 4, checked 2026-12-24 10:50 UTC on the published version:** all 375 researched foods and all 64 cooking methods are in the app;
+the Big Mac and Whopper are out by decision. Of 40 searches the testers tried, 38 find the right food; "gelatina" and "egs" find nothing.
+
 Full audit on 2026-10-16 at about 01:55 UTC. Each item gets an owner and a plan, or a written decision to leave it
 out (DECISIONS 2026-10-16). When an item reaches the app, move it to "Done" with the commit.
 
