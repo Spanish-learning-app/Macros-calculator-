@@ -39,6 +39,13 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 
 ## Log
 
+### M-24 · 2026-12-24 (found by Omar, before sending) · Omar · A backup file that could not be restored
+
+- **What happened:** the source file for the Boss was made from a partial copy of the git history (this container clones only the
+  last commits). `git bundle verify` said "complete history", but cloning from the file failed. It was never sent.
+- **Root cause:** the container's repository is shallow, and the check used was not a real restore.
+- **Rule:** run `git fetch --unshallow origin <branch>` before `git bundle create`, and restore from the file in an empty folder before sending it.
+
 ### M-23 · 2026-12-24 (found by Omar, from his own test run) · Omar · A full test run on the wrong build
 - **What happened:** I froze a new copy of the app and ran all 684 browser tests. The old test server was still running on that port, so every test looked at the copy of an hour earlier. It showed only because four tests cover things the old copy does not have; without them I would have reported "all pass".
 - **Root cause:** I stopped the server by a saved process number that belonged to its parent, did not check that it was gone, and checked only that the port answered, not what it served.

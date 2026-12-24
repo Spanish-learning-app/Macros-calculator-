@@ -32,7 +32,9 @@ Report #4 (`team/reports/004-cross-test.md`) has the result; details are in the 
 
 **Open**
 
-1. **GitHub push** (above): only the Boss can reconnect it. The Boss has the whole history as a file (git bundle) from 2026-12-24.
+1. **GitHub push** (above): only the Boss can reconnect it. The Boss was sent the commits that
+   GitHub lacks as `katori-unpushed.bundle` (2026-12-24). To restore: clone the repository, then
+   `git fetch katori-unpushed.bundle ccr-247c106e-lzhd86 && git merge FETCH_HEAD` on this branch.
 2. Weak numbers to improve when a better source turns up: paella ración (793 kcal, from our recipe), sohan halwa, rabri and
    thai curry (no usable source), kunafa, zinger roll, Kabuli pulao (estimated weights).
 3. The testers have not scored version 6 itself.

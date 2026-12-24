@@ -43,9 +43,9 @@ On the exact commit that is live (`d697c2d`), 0 failures:
 - A diary made in version 5 opens in version 6 with the same entries and totals.
 - All 76 live files match the tested commit. We could not open the public link itself from here (it has a bot check).
 
-We also made mistakes tonight, now in `team/MISTAKES.md` (M-21 to M-23): among them, one full test run was on an old copy of the app.
+We also made mistakes tonight, now in `team/MISTAKES.md` (M-21 to M-24): among them, one full test run was on an old copy of the app.
 
 ## From you
 
-1. **Reconnect GitHub.** It refuses our uploads, so version 6's source is only in this session until then.
+1. **Reconnect GitHub.** It refuses our uploads, so version 6's source is only in this session and in the backup file we sent you.
 2. Tell us any food you search for and cannot find.
