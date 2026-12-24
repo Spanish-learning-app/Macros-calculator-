@@ -455,7 +455,7 @@ Each group has:
 | `drink-tea-coffee` | chai, tea, coffee | 0–160 | yes | 30–500 | |
 | `drink-milk` | milk and yogurt drinks: sweet and salted lassi, chaas, milkshake, doodh soda | 25–220 | | 100–600 | |
 | `drink-other` | juice, soft drinks, sharbat | 0–90 | | 30–750 | |
-| `sweet-dessert` | kheer, gulab jamun, jalebi, halwa | 90–500 | | 10–300 | |
+| `sweet-dessert` | kheer, gulab jamun, jalebi, halwa | 90–620 | | 10–300 | |
 | `biscuit-bakery` | biscuits, rusk, cake | 280–560 | | 5–150 | |
 | `snack-fried` | samosa, pakora, fries, falafel | 150–420 | | 10–400 | |
 | `snack-packaged` | crisps, nimko, crackers | 350–600 | | 5–150 | |
@@ -591,7 +591,7 @@ How the hours are stored and used:
 |---|---|---|
 | `halal` | Plant foods, dairy, eggs, fish. Meat **only** from a halal butcher or with halal certification. | (optional) |
 | `check` | Possible lard (pastries), gelatine, often cooked with wine, restaurant meat in Spain, imported product without a halal seal | "Cheap pastries may use lard (manteca). Ask the bakery." |
-| `check` (labels) | A packaged food whose label lists an ingredient that can be animal-derived and does not say its origin: rennet (*cuajo*) in cheese, emulsifiers E-471 / E-472 in bread and wraps, glycerine (*glicerina*, E-422) in tortillas and wraps, gelatine | "Made with rennet (cuajo) of unstated origin …" / "contains the emulsifier E-471 …". "Cuajo microbiano" or "E-471 de origen vegetal" on the label → `halal`. |
+| `check` (labels) | A packaged food whose label lists an ingredient that can be animal-derived and does not say its origin: rennet (*cuajo*) in cheese, emulsifiers E-471 / E-472 in bread and wraps, glycerine (*glicerina*, E-422) in tortillas and wraps, gelatine, whey (*suero de leche*) in sweets when the rennet is not stated | "Made with rennet (cuajo) of unstated origin …" / "contains the emulsifier E-471 …". "Cuajo microbiano" or "E-471 de origen vegetal" on the label → `halal`. |
 | `check` (fermentation) | A trace of alcohol from fermentation that the label does not state as an ingredient: brewed soy sauce | "Brewed soy sauce can contain a trace of alcohol from fermentation …" |
 | `not-halal` | **Only** non-meat foods whose standard recipe contains lard, **or** whose label or standard recipe lists an alcoholic ingredient (wine, mirin, sake, beer, spirits, cooking wine) | "Traditionally made with pork lard (saïm)." / "The label lists red wine (vino tinto) as an ingredient." |
 

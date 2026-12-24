@@ -822,7 +822,7 @@ export default {
         label: 'Sweets, desserts and chocolate',
         examples:
           'kheer, gulab jamun, jalebi, halwa, barfi, ras malai, custard, ice cream, chocolate, turrón',
-        kcalPer100g: { min: 90, max: 600 }, // 600 for chocolate and turrón (550-590 in USDA)
+        kcalPer100g: { min: 90, max: 620 }, // chocolate and turrón 535-590; hazelnut pralines (Ferrero Rocher label) 603
         fiberZero: false,
         servingGrams: { min: 10, max: 300 },
       },

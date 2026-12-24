@@ -55,7 +55,7 @@ export default {
   // Dairy
   'intl-milk-whole': 'leche, llet, milk',
   'intl-milk-lactose-free': 'leche sin lactosa, llet sense lactosa',
-  'intl-cream-cooking': 'heavy cream, nata para cocinar, sour cream, crème fraîche',
+  'intl-cream-cooking': 'heavy cream, nata para cocinar, crème fraîche',
   'intl-skyr': 'skyr natural',
   'intl-dahi': 'yogur natural, iogurt natural, plain yogurt, plain yoghurt',
   // Snacks, nuts, sweets
