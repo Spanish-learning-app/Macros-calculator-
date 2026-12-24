@@ -3,6 +3,7 @@
 // reference-values source below it come from RULES, and so does the halal shopping guide (O8).
 import { h, mountChildren } from '../dom.js';
 import { halalGuideBody } from '../components/halal-guide.js';
+import { VERSION, WHATS_NEW } from '../version.js';
 
 const SOURCES = [
   [
@@ -124,6 +125,22 @@ export function mount(container, ctx) {
             h('p', { class: 'field-help' }, rules.skipDefaults.source),
           )
         : null,
+      h(
+        'section',
+        { class: 'card', 'aria-labelledby': 'version-h', 'data-testid': 'about-version' },
+        h('h3', { class: 'card-title', id: 'version-h' }, `Version ${VERSION.number}`),
+        h(
+          'p',
+          { class: 'field-help' },
+          `${VERSION.date}. The online app updates by itself; a downloaded file stays as it is until you download it again. Each keeps its own diary on this device: move yours with a backup (Profile, Your data).`,
+        ),
+        h('h4', null, 'What’s new'),
+        h(
+          'ul',
+          { class: 'about-sources' },
+          WHATS_NEW.map((line) => h('li', null, line)),
+        ),
+      ),
     );
   }
 

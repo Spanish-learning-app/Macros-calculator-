@@ -938,6 +938,7 @@ seafood tag is outside the choice shows `check` with `RULES.vocab.halalRules.sea
   only the `downloads` capability saves files; without it the page offers Copy). `app/core/backup.js`
   `backupReminder` decides when Day reminds: 10 logged days, then every 30 days; "Not now" waits 14.
   Stored as optional `settings.backup = { last?, later? }`.
+- **Version:** `app/ui/version.js` holds the number, date and "What's new" lines that About shows. Change it before every publish.
 - **Offline copy:** `npm run build:single` writes `dist/katori.html` with a fingerprint of `app/`;
   `npm run publish:files` refuses to publish while that copy is out of date.
 - **Cooked before raw:** `isUncooked(food)` (search.js) marks raw or dry meat, fish and staples; search ranks

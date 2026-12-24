@@ -483,3 +483,10 @@ test('step mode on a small screen: long text scrolls from the keyboard, and the 
   await page.getByTestId('stepper-next').click();
   expect(await text.evaluate((el) => el.scrollTop)).toBe(0);
 });
+
+test('About says which version this is and what is new', async ({ page }) => {
+  await open(page, '#/about');
+  const card = page.getByTestId('about-version');
+  await expect(card.getByRole('heading', { level: 3 })).toHaveText(/^Version \d+$/);
+  await expect(card).toContainText('New food from a label');
+});
