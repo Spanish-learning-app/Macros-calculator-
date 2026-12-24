@@ -279,6 +279,11 @@ export const YUSUF = [
   ['creatine', null, 'a supplement with no calories or macros that count; nothing to log'],
   ['casein', 'intl-casein-powder'],
   ['protein powder', 'intl-whey-protein'],
+  // Chutneys
+  ['chutney', 'pk-green-chutney'],
+  ['chatni', 'pk-green-chutney'],
+  ['imli chutney', 'pk-imli-chutney'],
+  ['imli ki chatni', 'pk-imli-chutney'],
 ];
 
 export const ZAINAB = [
