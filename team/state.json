@@ -4,7 +4,7 @@
   "phase": "Sprint 4",
   "sprint": 4,
   "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-24T03:10:14Z",
+  "updatedAt": "2026-12-24T21:44:32Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
@@ -88,7 +88,7 @@
     "enabled": false
   },
   "appName": "Katori",
-  "next": "Nothing running. Boss feedback, or the GitHub push once access is back (team/STATUS.md, Open).",
+  "next": "Nothing running. Waiting for the Boss's feedback on version 6 (team/STATUS.md, Open).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",

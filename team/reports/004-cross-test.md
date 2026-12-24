@@ -47,5 +47,5 @@ We also made mistakes tonight, now in `team/MISTAKES.md` (M-21 to M-24): among t
 
 ## From you
 
-1. **Reconnect GitHub.** It refuses our uploads, so version 6's source is only in this session and in the backup file we sent you.
+1. ~~Reconnect GitHub.~~ Done by the Boss; everything is uploaded (2026-12-24 21:44 UTC).
 2. Tell us any food you search for and cannot find.

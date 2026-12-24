@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-24 03:10 UTC by Omar._
+_Last updated: 2026-12-24 21:44 UTC by Omar._
 
 ## Links
 
@@ -13,9 +13,7 @@ _Last updated: 2026-12-24 03:10 UTC by Omar._
 - **Team HQ dashboard:** https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq (the Boss's inbox is there)
 - **Branch:** `ccr-247c106e-lzhd86`.
 
-> **GitHub refuses pushes since 2026-12-23** (403: the Claude GitHub App has no access to this
-> repository). Reading works. The Boss has to reconnect it. Until then commits are only in this session's
-> container: retry the push at every step.
+GitHub: pushing works again since 2026-12-24 21:44 UTC (the Boss reconnected it). It was refused from 2026-12-23 with a 403.
 
 ## Where we are: Sprint 4 is delivered
 
@@ -32,9 +30,7 @@ Report #4 (`team/reports/004-cross-test.md`) has the result; details are in the 
 
 **Open**
 
-1. **GitHub push** (above): only the Boss can reconnect it. The Boss was sent the commits that
-   GitHub lacks as `katori-unpushed.bundle` (2026-12-24). To restore: clone the repository, then
-   `git fetch katori-unpushed.bundle ccr-247c106e-lzhd86 && git merge FETCH_HEAD` on this branch.
+1. Small search gaps for the next update: "gelatina" and the typo "egs" find nothing.
 2. Weak numbers to improve when a better source turns up: paella ración (793 kcal, from our recipe), sohan halwa, rabri and
    thai curry (no usable source), kunafa, zinger roll, Kabuli pulao (estimated weights).
 3. The testers have not scored version 6 itself.
