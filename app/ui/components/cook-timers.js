@@ -164,12 +164,17 @@ function ring() {
   }
 }
 
-/** The strip lives in the step-by-step's own place when it is open, else over the page. */
+/**
+ * The strip lives in the step-by-step's own place when it is open, at the foot of any other open
+ * card or sheet (in line, so it never covers the food list), else over the page.
+ */
 function place() {
-  const top = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body;
-  const slot = top.querySelector?.(':scope [data-timer-slot]') ?? top;
+  const top = [...document.querySelectorAll('dialog[open]')].at(-1);
+  const own = top?.querySelector('[data-timer-slot]');
+  const slot = own ?? top?.querySelector('.dlg-panel') ?? top ?? document.body;
   if (strip.parentNode !== slot) slot.append(strip);
-  strip.classList.toggle('cook-timers--floating', !slot.hasAttribute('data-timer-slot'));
+  strip.classList.toggle('cook-timers--floating', slot === document.body);
+  strip.classList.toggle('cook-timers--foot', !own && slot !== document.body);
 }
 
 function renderStrip() {

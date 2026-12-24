@@ -277,6 +277,15 @@ test('large phone text (24 px): the step keeps half the screen and the totals ar
   const strip = await page.getByTestId('cook-timers').boundingBox();
   const fab = await page.locator('.fab').boundingBox();
   expect(strip.y + strip.height).toBeLessThanOrEqual(fab.y);
+
+  // Nor a food in the add sheet: there they are its last row, and every result can be reached.
+  await page.locator('.fab').click();
+  await page.getByTestId('add-sheet').getByRole('searchbox').fill('roti');
+  const list = await page.locator('.sheet-body').boundingBox();
+  const foot = await page.getByTestId('cook-timers').boundingBox();
+  expect(foot.y).toBeGreaterThanOrEqual(list.y + list.height - 1);
+  await page.getByTestId('add-sheet').getByTestId('food-row').last().locator('.btn-plus').click();
+  await expect(page.getByTestId('add-sheet').getByRole('status').first()).toContainText('Added');
 });
 
 test('Mariam: fewer boxes list their own amounts; a planned box says how to warm it; the average waits', async ({
