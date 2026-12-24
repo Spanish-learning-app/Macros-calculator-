@@ -3,9 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { backupReminder } from '../../../app/core/backup.js';
 import { FOODS } from '../../../app/data/index.js';
-import { buildSearchIndex, isUncooked, searchFoods } from '../../../app/core/search.js';
+import {
+  buildSearchIndex,
+  isUncooked,
+  searchClosest,
+  searchFoods,
+} from '../../../app/core/search.js';
 import { canTime, clockText } from '../../../app/ui/components/cook-timers.js';
 
+const REAL_INDEX = buildSearchIndex(FOODS);
 const today = '2026-12-23';
 const due = (loggedDays, backup) => backupReminder({ backup, loggedDays, today }).due;
 
@@ -73,4 +79,35 @@ test('search: whole words come before the start of a longer word; a category wor
   assert.ok(ids('fruits', Infinity).includes('intl-peach'), 'plural');
   assert.ok(ids('meat', Infinity).includes('intl-lamb-chop'));
   assert.ok(!ids('meat', Infinity).includes('intl-cod-cooked'));
+});
+
+test('search: an amount typed with the food is ignored, a number in a name is not', () => {
+  const top = (q) => searchClosest(REAL_INDEX, q, { limit: 3 });
+  for (const q of ['2 roti', 'roti 2', '2 rotis']) {
+    const { hits, closest } = top(q);
+    assert.equal(hits[0].food.id, 'pk-roti', q);
+    assert.equal(closest, null, 'roti is what was asked for, so nothing is called "closest"');
+  }
+  assert.equal(top('3 eggs').hits[0].food.id, 'intl-egg-boiled');
+  assert.match(top('100 g chicken breast').hits[0].food.id, /^intl-chicken-breast/);
+  assert.match(top('0% yogurt').hits[0].food.name, /0|nonfat/i);
+  assert.equal(top('7up').hits[0].food.id, 'intl-soda-lemon-lime');
+  assert.equal(top('raw onion').hits[0].food.id, 'intl-onion');
+  assert.equal(top('onion raw').hits[0].food.id, 'intl-onion');
+});
+
+test('search: with no match, the closest foods come with the words that were used', () => {
+  const run = (q, options) => searchClosest(REAL_INDEX, q, options);
+  const shop = run('Skyr Hacendado');
+  assert.deepEqual(shop.closest, ['Skyr']);
+  assert.equal(shop.hits[0].food.id, 'intl-skyr');
+  const purple = run('purple cream cheese');
+  assert.deepEqual(purple.closest, ['cream cheese'], 'said back as typed, not folded');
+  assert.equal(purple.hits[0].food.id, 'intl-cream-cheese');
+  const two = run('banana salmon');
+  assert.deepEqual(two.closest, ['banana', 'salmon'], 'two foods: both are shown');
+  assert.deepEqual(run('qwxz vbnk'), { hits: [], hidden: [], closest: null });
+  assert.equal(run('').closest, null);
+  const pork = run('chorizo pizza', { fuzzy: false });
+  assert.equal(pork.closest, null, 'a pork word is never relaxed into another food');
 });

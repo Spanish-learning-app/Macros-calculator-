@@ -66,7 +66,7 @@ import {
 import { computeTargets, resolveTargets } from '../core/targets.js';
 import {
   buildSearchIndex,
-  searchFoods,
+  searchClosest,
   recordUse,
   recencyBoosts,
   recentForSlot,
@@ -902,7 +902,7 @@ export function createStore({
       const idx = index();
       // Recency is the user's own signal and lifts a food within its tier. The slot's meal hints
       // only break ties, after style, so a hint never puts dhaba chai above home chai (Review 1).
-      const found = searchFoods(searchIndexOf(idx), query, {
+      const found = searchClosest(searchIndexOf(idx), query, {
         limit,
         boosts: recencyBoosts(data().recents ?? {}, today()),
         hints: slot ? slotHintsOf(idx, slot) : [],

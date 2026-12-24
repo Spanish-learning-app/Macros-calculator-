@@ -175,3 +175,9 @@ export function searchNoteText(query, { hits, halalOnly = true, hasShellfish = f
   if (hits > 0) return null;
   return shellfishText(query, typeof hasShellfish === 'function' ? hasShellfish() : hasShellfish);
 }
+
+/** "Nothing found for “arroz blanco”. Closest, for “arroz”:" above the closest foods (Sprint 4). */
+export function closestText(query, closest) {
+  const words = closest.map((w) => `“${w}”`).join(' and ');
+  return `Nothing found for “${String(query).trim()}”. Closest, for ${words}:`;
+}

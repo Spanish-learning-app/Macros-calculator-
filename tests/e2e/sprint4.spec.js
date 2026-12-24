@@ -216,6 +216,19 @@ test('backup: saved as a file that restores; the reminder comes after ten days a
   await expect(page.getByRole('dialog')).toContainText('10');
 });
 
+test('search with no match shows the closest foods, says so, and adds one', async ({ page }) => {
+  await open(page);
+  const sheet = await openAdd(page);
+  await sheet.getByRole('searchbox').fill('Skyr Hacendado');
+  await expect(sheet.getByTestId('closest')).toHaveText(
+    'Nothing found for “Skyr Hacendado”. Closest, for “Skyr”:',
+  );
+  await expect(sheet.getByTestId('food-row').first()).toContainText('Skyr');
+  await sheet.getByRole('searchbox').fill('2 roti');
+  await expect(sheet.getByTestId('closest')).toHaveCount(0);
+  await expect(sheet.getByTestId('food-row').first()).toContainText('Roti');
+});
+
 test('320 px: the targets table on Profile fits', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, '#/profile');

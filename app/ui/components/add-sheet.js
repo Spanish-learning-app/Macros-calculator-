@@ -24,7 +24,7 @@ import { openPortionPicker } from './portion-picker.js';
 import { openMyFoodForm } from './my-food-form.js';
 import { boxWord } from './prep-bits.js';
 import { normalize, foodKind } from '../../core/search.js';
-import { searchNoteText } from './search-notes.js';
+import { closestText, searchNoteText } from './search-notes.js';
 import {
   fmtKcal,
   fmtGrams,
@@ -406,7 +406,7 @@ export function createAddSheet(props) {
     const shown = revealHidden ? [...hits, ...hidden] : hits;
     // Pork, alcohol and shellfish words get one calm line, never a bare "Nothing found" (Review 2).
     const noteText = searchNoteText(q, {
-      hits: shown.length,
+      hits: found.closest ? 0 : shown.length,
       halalOnly: store.settings().halalOnly,
       hasShellfish,
     });
@@ -419,6 +419,9 @@ export function createAddSheet(props) {
       'section',
       { class: 'result-group', 'data-testid': 'results', 'aria-label': 'Search results' },
       help,
+      found.closest && !help
+        ? h('p', { class: 'empty-note', 'data-testid': 'closest' }, closestText(q, found.closest))
+        : null,
       shown.length
         ? h(
             'ul',

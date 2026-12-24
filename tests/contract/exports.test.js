@@ -87,6 +87,8 @@ const CONTRACT = {
       normalize: 1,
       buildSearchIndex: 1,
       searchFoods: 2,
+      searchClosest: 2, // Sprint 4: amounts ignored, closest foods
+      withSearchWords: 2, // Sprint 4: app/data/search-words.js
       recordUse: 2,
       recencyBoosts: 2,
       recentForSlot: 2,

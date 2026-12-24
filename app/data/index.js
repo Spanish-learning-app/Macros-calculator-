@@ -16,10 +16,13 @@ import esMed from './foods-es-med.js';
 import everyday from './foods-everyday.js';
 import pkEveryday from './foods-pk-everyday.js';
 import mealprep from './foods-mealprep.js';
+import searchWords from './search-words.js';
+import { withSearchWords } from '../core/search.js';
 
 export const RULES = rules;
 
-export const FOODS = [
+export const FOODS = withSearchWords(
+[
   ...pkHome,
   ...pkRestaurant,
   ...pkBreadsRice,
@@ -31,4 +34,6 @@ export const FOODS = [
   ...everyday,
   ...pkEveryday,
   ...mealprep,
-];
+],
+searchWords,
+);

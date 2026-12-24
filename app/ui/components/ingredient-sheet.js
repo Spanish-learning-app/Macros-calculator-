@@ -6,7 +6,7 @@ import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl } from './icons.js';
 import { halalChip, estimateBadge, rowName, fullNameLine } from './food-bits.js';
 import { openPortionPicker } from './portion-picker.js';
-import { searchNoteText } from './search-notes.js';
+import { closestText, searchNoteText } from './search-notes.js';
 import {
   fmtKcal,
   fmtGrams,
@@ -377,7 +377,7 @@ export function openIngredientSheet({ store, rules, date, onPick, onClose = null
     const ok = rankIngredients(all.filter((f) => !f.userRecipe && f.halal?.status !== 'not-halal'));
     const blocked = all.filter((f) => f.halal?.status === 'not-halal');
     const note = searchNoteText(q, {
-      hits: ok.length,
+      hits: found.closest ? 0 : ok.length,
       hasShellfish: () =>
         ['prawn', 'squid', 'mussel'].some((w) =>
           store.search(w, { limit: 3 }).hits.some((x) => /seafood-(prawn|other)/.test(x.food.tags)),
@@ -393,6 +393,9 @@ export function openIngredientSheet({ store, rules, date, onPick, onClose = null
           )
         : null,
       note ? h('p', { class: 'help-row', 'data-testid': 'search-note', role: 'note' }, note) : null,
+      found.closest && ok.length && !note
+        ? h('p', { class: 'empty-note', 'data-testid': 'closest' }, closestText(q, found.closest))
+        : null,
       ok.length
         ? h(
             'ul',

@@ -96,6 +96,19 @@ function categoriesOf({ group, tags }) {
 }
 
 /**
+ * Foods with their extra search words added to `aliases`, each once (app/data/search-words.js).
+ * @param {Food[]} foods @param {Record<string, string>} words id -> "word, other word" @returns {Food[]}
+ */
+export function withSearchWords(foods, words) {
+  return foods.map((food) => {
+    if (!Object.hasOwn(words, food.id)) return food;
+    const known = food.aliases ?? [];
+    const extra = words[food.id].split(',').map((word) => word.trim());
+    return { ...food, aliases: [...known, ...extra.filter((word) => !known.includes(word))] };
+  });
+}
+
+/**
  * Searches name, shortName (Sprint 3: what rows show), nameRoman, nameUr and aliases.
  * @param {Food[]} foods @returns {object} opaque index
  */
@@ -111,6 +124,11 @@ export function buildSearchIndex(foods) {
       if (typeof original !== 'string') continue;
       const norm = normalize(original);
       if (norm !== '') names.push({ original, norm, words: norm.split(' ') });
+    }
+    // "onion raw", "raw carrot": the state is not in the name of a fruit or vegetable.
+    if (/^raw\b/i.test(food.state ?? '') && names.length && !/\braw\b/i.test(food.name)) {
+      const norm = `${names[0].norm} raw`;
+      names.push({ original: names[0].original, norm, words: norm.split(' ') });
     }
     const nameNorm = typeof food.name === 'string' ? normalize(food.name) : '';
     entries.push({
@@ -426,6 +444,109 @@ export function searchFoods(
     else if (hits.length < limit) hits.push(ordered);
   }
   return { hits, hidden };
+}
+
+// "2 roti", "eggs 3", "100 g chicken", "250ml milk": an amount someone typed with the food.
+const AMOUNT = /^\d+(?: ?(?:g|gm|gr|gram|grams|gramos|kg|ml|l|cl|oz|x))?$/;
+// Shop and chain names the records do not carry, and words that say nothing about the food.
+const SHOP_WORDS = new Set(
+  `hacendado mercadona carrefour lidl aldi dia consum bonpreu esclat caprabo eroski alcampo condis bonarea
+  kfc mcdonalds mcdonald mcdo burgerking dominos telepizza homemade casero casera casolà bio eco organic fresh`
+    .split(/\s+/)
+    .map(normalize),
+);
+const CLOSEST_MAX = 6; // closest foods are a hint, not a list
+const SMALL_WORDS = new Set([
+  'a',
+  'al',
+  'an',
+  'and',
+  'con',
+  'de',
+  'del',
+  'el',
+  'in',
+  'ka',
+  'ke',
+  'ki',
+  'la',
+  'of',
+  'the',
+  'with',
+  'y',
+]);
+
+function withoutAmount(words) {
+  let out = words;
+  for (const take of [2, 1]) {
+    if (out.length > take && AMOUNT.test(out.slice(0, take).join(' '))) out = out.slice(take);
+    if (out.length > take && AMOUNT.test(out.slice(-take).join(' '))) out = out.slice(0, -take);
+  }
+  return out;
+}
+
+/**
+ * searchFoods that never leaves a real food behind a detail (Sprint 4):
+ * - an amount in the query is ignored when no single food carries it in its name ("2 roti" is roti,
+ *   not the freezer dinner "with 2 rotis"; "0% yogurt" stays as typed);
+ * - when nothing matches, shop words go ("skyr Hacendado"), then one word at a time ("arroz
+ *   blanco" -> "arroz"), and only a food that carries the rest as a name or at its start counts.
+ *   `closest` then holds the words that were used: the UI must say these are the closest foods.
+ * With `fuzzy: false` (a pork or alcohol word) nothing is relaxed.
+ * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null }}
+ */
+export function searchClosest(index, query, options = {}) {
+  const run = (text, more = {}) => searchFoods(index, text, { ...options, ...more });
+  const words = normalize(query ?? '')
+    .split(' ')
+    .filter(Boolean);
+  let found = run(query);
+  const bare = withoutAmount(words);
+  if (bare.length < words.length && !found.hits.some((x) => foodKind(x.food) !== 'prep')) {
+    const plain = run(bare.join(' '));
+    if (plain.hits.length) found = plain;
+  }
+  if (found.hits.length || found.hidden.length || options.fuzzy === false) {
+    return { ...found, closest: null };
+  }
+
+  // Said back in the person's own spelling ("cream cheese", not the folded "cream chise").
+  const typed = String(query).trim().split(/\s+/);
+  const spelling = new Map(typed.map((w) => [normalize(w), w]));
+  const asTyped = (list) => list.map((w) => spelling.get(w) ?? w).join(' ');
+
+  const shopless = bare.filter((w) => !SHOP_WORDS.has(w));
+  if (shopless.length && shopless.length < bare.length) {
+    const plain = run(shopless.join(' '));
+    if (plain.hits.length) return { ...plain, closest: [asTyped(shopless)] };
+  }
+  const real = shopless.filter((w) => !SMALL_WORDS.has(w));
+  const tries = [
+    ...(real.length > 2 ? real.map((_, i) => real.filter((_w, k) => k !== i)) : []),
+    ...(real.length > 1 ? real.map((w) => [w]) : []),
+  ].filter((list) => list.join('').length > 2);
+  let best = [];
+  for (const list of tries) {
+    const whole = (x) => {
+      const has = normalize(x.matched).split(' ').map(singularWord);
+      return list.every((w) => has.includes(singularWord(w)));
+    };
+    const close = run(list.join(' '), { fuzzy: false }).hits;
+    const hits = close.filter((x) => TIERS[x.tier] >= TIERS.prefix && whole(x));
+    if (!hits.length) continue;
+    const rank = list.length * 1000 + TIERS[hits[0].tier];
+    if (!best.length || rank > best[0].rank) best = [];
+    if (!best.length || rank === best[0].rank) best.push({ rank, hits, text: asTyped(list) });
+  }
+  if (!best.length) return { ...found, closest: null };
+  // "garlic naan": both words name a food, so both show, a few of each.
+  const each = best.length > 1 ? 3 : CLOSEST_MAX;
+  const hits = best.flatMap((b) => b.hits.slice(0, each));
+  return {
+    hits: hits.filter((x, i) => hits.findIndex((y) => y.food.id === x.food.id) === i),
+    hidden: [],
+    closest: best.map((b) => b.text),
+  };
 }
 
 /**
