@@ -4,11 +4,11 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-24 02:46 UTC by Omar._
+_Last updated: 2026-12-24 03:10 UTC by Omar._
 
 ## Links
 
-- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v5**, published 2026-10-18). It is public.
+- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v6**, published 2026-12-24 03:08 UTC from commit `d697c2d`). It is public.
 - **Offline copy:** `dist/katori.html` (`npm run build:single`), one file that works without internet.
 - **Team HQ dashboard:** https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq (the Boss's inbox is there)
 - **Branch:** `ccr-247c106e-lzhd86`.
@@ -17,38 +17,35 @@ _Last updated: 2026-12-24 02:46 UTC by Omar._
 > repository). Reading works. The Boss has to reconnect it. Until then commits are only in this session's
 > container: retry the push at every step.
 
-## Where we are: Sprint 4, the cross-test wave
+## Where we are: Sprint 4 is delivered
 
 The Boss, 2026-12-23: "cross test this app like all together and check for every missing thing … if there
-is anything you think should be updated, should be managed well, do it." Plan: `team/briefs/s4-coverage.md`.
+is anything you think should be updated, should be managed well, do it." Done: version 6 is live.
+Report #4 (`team/reports/004-cross-test.md`) has the result; details are in the files below.
 
-| Item | State |
+| Item | Where |
 |---|---|
-| Audit of v5: 612 browser tests, 760 unit tests × 3 time zones, accessibility scan (0 violations), New Year week, Ramadan 2027 | done, all pass |
-| Own foods from a label; kitchen timers; backup file and reminder; 320 px fix; `templates.js` removed | done in code with tests (Omar), not yet published |
-| Everyday foods: 224 written (Javier 74, Yusuf 101, Zainab 49) | done |
-| Review A: Javier's and Zainab's 123 foods, 45 corrected, 11 cooked versions added | done (Ayesha, `research/review/sprint4-a.md`) |
-| Review B: Yusuf's 101 foods and two chutneys (gate G19 back to 0) | done (second reviewer, `sprint4-b.md`: 32 corrected) |
-| Nasreen 7/10: 14 findings, 12 fixed; the backup card stays below the meals, "anda" keeps anda curry first | done (`team/feedback/sprint4-nasreen.md`) |
-| Mariam 7/10: Week average counted planned food, scaled recipe amounts, freeze advice, reheat line, Spanish words | fixed with tests (`team/feedback/sprint4-mariam.md`) |
-| Bilal 6/10: two tabs lost entries, a recipe edit changed past days, screens failed offline, Back, focus, limits | fixed with tests (`team/feedback/sprint4-bilal.md`) |
-| Search: ignores amounts, shows the closest food, about 200 extra Spanish and everyday words (`app/data/search-words.js`) | done in code |
-| "How we worked this out" under the targets (setup and Profile) | done in code |
-| Second food wave (`team/briefs/s4-wave2.md`): Javier 56, Zainab 29 | written |
-| Review C of those 85, plus two halal rulings and portions (`team/briefs/s4-review-c.md`) | running (Ayesha, on this branch) |
-| Third and last food wave (`team/briefs/s4-wave3.md`), then its review | running (Yusuf, in the scratchpad copy `wave3`: copy `spec-yusuf2.mjs`, his sheets, the coverage list and the new cache files over when he is done) |
-| Browser tests on the build of 02:30 UTC: 672 pass on four screen types | done |
-| Upgrade test: a v5 diary opens in the new build with the same rows and totals; no food or serving id is gone | done |
-| Accessibility sweep at 320, 400 and 1280 px, light and dark: timers covered the food list, step text not reachable by keyboard | both fixed (MISTAKES M-22), sweep clean |
-| About shows the version and what is new; README | done |
-| Last full `npm run check`, browser tests and orphan check on the final foods | next |
-| Offline copy, publish v6, report, dashboard | last |
+| 375 new foods (351 → 726), all reviewed, G19 = 0 | `research/everyday/`, `research/review/sprint4-{a,b,c,d}.md` |
+| Testers: Nasreen 7/10, Mariam 7/10, Bilal 6/10 on the build before the fixes; must-fixes done with tests | `team/feedback/sprint4-*.md` |
+| Own foods from a label, kitchen timer, backup file, target explanation, closest and look-alike search, version card | `docs/ARCHITECTURE.md` §16 |
+| Tests on the live commit: 684 browser, 789 unit × 3 time zones, sweeps clean | `npm run test:release` |
+
+**Open**
+
+1. **GitHub push** (above): only the Boss can reconnect it. The Boss has the whole history as a file (git bundle) from 2026-12-24.
+2. Weak numbers to improve when a better source turns up: paella ración (793 kcal, from our recipe), sohan halwa, rabri and
+   thai curry (no usable source), kunafa, zinger roll, Kabuli pulao (estimated weights).
+3. The testers have not scored version 6 itself.
+
+**Left out on purpose:** barcode scanner, sync between devices, chain-restaurant items, plain vinegar, a "weight after cooking" box
+for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/DECISIONS.md`).
 
 ## Done before
 
 - **Sprint 1** (logging, targets, Pakistani and Spanish food data): Report #1.
 - **Sprint 2** (halal meal prep, no-cook tier, shopping list, design refresh): Report #2.
 - **Sprint 3** (protein tips, Ramadan mode, weight trend, cooking methods, 64 preps, plans): Report #3, delivered as v5 on 2026-10-18.
+- **Sprint 4** (cross-test, 375 foods, own foods, search, fixes): Report #4, version 6 on 2026-12-24.
 
 ## Orphan check (MISTAKES M-01): everything below is in the app
 

@@ -77,3 +77,11 @@
 - 2026-10-18T17:03:31Z: final orphan check (Haiku). Priya (Sonnet) is on the 4 user-facing items and O15; the internal keys are documented in DECISIONS.
 - 2026-10-18T17:10:11Z: Mariam re-check: 6/6 fixed, 9/10. Last polish queued after Priya.
 - 2026-10-18T17:37:25Z: DELIVERED. Final gate green; tap-through OK; republished v5; Report #3 written; check-in routine disabled.
+
+## 2026-12-24 03:10 UTC · Sprint 4 delivered
+
+- Version 6 published from `d697c2d` (declared `downloads` first, then 43 files, `data/templates.js` removed). Live fingerprints checked: 76 of 76.
+- Reviews C (33 of 85 corrected) and D (19 of 52). I removed Ayesha's Big Mac and Whopper (decision on chains) and settled whey: `check` everywhere.
+- Ran a full test on a stale server (M-23). `npm run test:release` now proves its commit.
+- 755-word search audit read by eye: owners added for common words, look-alikes say so.
+- Next session: retry the push first.

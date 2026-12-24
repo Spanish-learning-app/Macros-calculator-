@@ -455,7 +455,7 @@ Each group has:
 | `drink-tea-coffee` | chai, tea, coffee | 0–160 | yes | 30–500 | |
 | `drink-milk` | milk and yogurt drinks: sweet and salted lassi, chaas, milkshake, doodh soda | 25–220 | | 100–600 | |
 | `drink-other` | juice, soft drinks, sharbat | 0–90 | | 30–750 | |
-| `sweet-dessert` | kheer, gulab jamun, jalebi, halwa | 90–620 | | 10–300 | |
+| `sweet-dessert` | desserts, sweets and chocolate: kheer, gulab jamun, halwa, cheesecake, chocolate bars | 90–620 | | 10–300 | |
 | `biscuit-bakery` | biscuits, rusk, cake | 280–560 | | 5–150 | |
 | `snack-fried` | samosa, pakora, fries, falafel | 150–420 | | 10–400 | |
 | `snack-packaged` | crisps, nimko, crackers | 350–600 | | 5–150 | |

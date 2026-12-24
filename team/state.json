@@ -1,19 +1,20 @@
 {
   "project": "Daily meal & macro calculator",
-  "status": "working",
+  "status": "delivered",
   "phase": "Sprint 4",
   "sprint": 4,
   "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-24T02:10:24Z",
+  "updatedAt": "2026-12-24T03:10:14Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
   "app": {
     "url": "https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY",
-    "version": "Delivery (v5)",
-    "publishedAt": "2026-10-18T17:37:25Z",
+    "version": "v6",
+    "publishedAt": "2026-12-24T03:08:05Z",
     "page": "tools/artifact-page.html",
-    "files": "npm run publish:files"
+    "files": "npm run publish:files",
+    "commit": "d697c2d"
   },
   "meeting": {
     "active": false
@@ -80,30 +81,14 @@
       "task": "Sprint 4 cross-test"
     }
   },
-  "inFlight": [
-    {
-      "who": "ayesha-second",
-      "task": "Review Yusuf's 101 foods + 2 chutneys, stamp in reviewed.mjs, write research/review/sprint4-b.md",
-      "model": "opus"
-    },
-    {
-      "who": "mariam",
-      "task": "Cross-test on a frozen copy, team/feedback/sprint4-mariam.md",
-      "model": "sonnet"
-    },
-    {
-      "who": "bilal",
-      "task": "Cross-test on a frozen copy, team/feedback/sprint4-bilal.md",
-      "model": "sonnet"
-    }
-  ],
+  "inFlight": [],
   "checkIn": {
     "triggerId": "trig_01YYGtucaaFW4EKznQzbesAG",
     "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
-    "enabled": true
+    "enabled": false
   },
   "appName": "Katori",
-  "next": "See team/STATUS.md (Sprint 4 table).",
+  "next": "Nothing running. Boss feedback, or the GitHub push once access is back (team/STATUS.md, Open).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",
@@ -251,6 +236,7 @@
   "reports": [
     "001-sprint-1",
     "002-sprint-2",
-    "003-delivery"
+    "003-delivery",
+    "004-cross-test"
   ]
 }
