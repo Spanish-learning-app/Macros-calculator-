@@ -266,7 +266,8 @@ America/Los_Angeles, and must cover **Sunday 25 October 2026**, when Madrid's cl
 | `emptyDay(date)` | `{ date, entries: [] }` |
 | `createEntry({ id, slot, food, servingId, qty, status = 'eaten' })` | builds the snapshot |
 | `createQuickEntry({ id, slot, name, nutrients, status = 'eaten' })` | `foodId: null`, `servingId: null`, `qty: 1`; missing macros become 0 |
-| `entryNutrients(entry, index)`, `entryGrams(entry, index)` | live values first, then the snapshot; grams are `null` for a quick add |
+| `entryNutrients(entry, index)`, `entryGrams(entry, index)` | live values first, then the snapshot; grams are `null` for a quick add; an entry with `kept: true` uses its own snapshot |
+| `keepEntryNumbers(entry, index)` | writes the live numbers into the snapshot and sets `kept` (Sprint 4: a changed recipe leaves past days alone); another portion unit clears it |
 | `addEntry(day, entry)` | appends; throws on a duplicate id |
 | `updateEntry(day, entryId, patch, index)` | patch may set `qty`, `servingId`, `status` or `slot`; refreshes the snapshot; an unknown id gives an unchanged copy |
 | `removeEntry(day, entryId)` | returns the new day; undo means restoring the old Day object |
@@ -305,6 +306,8 @@ K applies prefs `{ proteinGPerKg: 2.2, fatPct: 25 }`.
 | `normalize(text)` | lowercase; NFKD with combining marks stripped, so accents fold (`ensaïmada`, `pa amb tomàquet`, `café con leche`, `ñ`, `ç`); the Catalan middle dot `·` deleted (`col·liflor` → `colliflor`); Arabic harakat stripped; ي→ی, ك→ک, ة→ہ; other punctuation becomes a space; Latin `aa→a`, `ee→i`, `oo→u`; whitespace collapsed and trimmed |
 | `buildSearchIndex(foods)` | indexes `name`, `nameRoman`, `nameUr` and `aliases` |
 | `searchFoods(index, query, { limit = 20, boosts = {}, halalOnly = true, hints = [], fuzzy = true } = {})` | returns `{ hits, hidden }`. The store passes `fuzzy: false` for a pork or alcohol word, so "cerveza" never lists cherries ("cereza"). Best tier per food. Substring needs a query of 4+ characters. Fuzzy (Review 1, meeting 003 item 8) only fills in when the other tiers match fewer than 3 foods and none exactly (Bilal R3: "kela", "pulpo" are names, not typos); each query word of 4+ characters must share its first letter with a name word and be within Damerau-Levenshtein (OSA) distance 1 of it, or, from 5 characters, of its same-length prefix. `score = tier + 19 × clamp(boost)`. Sort by score, then shorter `matched`, then style (no style or `home` first, then `restaurant`, `dhaba`, `street`; item 2), then a food whose own name starts with the query (Bilal R3: "salad" lists Salad leaves before a dish with only a "salad" alias), then ids in `hints` first (the slot's meal hints), then name. With `halalOnly`, `not-halal` matches go to `hidden` (the UI says "1 hidden: not halal" and shows the reason); `check` stays in `hits`. A blank query gives no hits. |
+| `searchClosest(index, query, options)` | what the store uses: `searchFoods`, plus `closest: string[] \| null`. An amount typed with the food is ignored ("2 roti", "eggs 3", "250ml milk") unless a food's name carries it ("7up", "0% yogurt"). When nothing matches, shop names are dropped, then one word at a time; `closest` then holds the words that did match and the UI says "Nothing found for …. Closest, for …". Nothing is relaxed with `fuzzy: false`. |
+| `withSearchWords(foods, words)` | adds the words of `app/data/search-words.js` (id → "word, word") to `aliases` |
 | `recordUse(recents, { foodId, servingId, qty, slot, date })` | adds 1 to `count` and to `slots[slot]`; sets `lastUsed`; remembers the last serving and qty (the one-tap "+") |
 | `recencyBoosts(recents, today)` | `0.5·min(1, count/10) + 0.5·max(0, 1 − daysSince/30)` |
 | `recentForSlot(recents, slot, { limit = 12 } = {})` | **every** recent food; ones used in `slot` first (A6) |
@@ -319,7 +322,7 @@ karhai, lentejas, and Barcelona café food by its Catalan, Spanish or English na
 |---|---|
 | `STORAGE_KEY = 'mmc.v1'`, `SCHEMA_VERSION = 1`, `EXPORT_KIND = 'katori-backup'` | |
 | `defaultData({ timeZone, rules } = {})` | a fresh `UserData`. With `rules`, `slotPreset` comes from `RULES.mealSlotPresetDefault` (Madrid, Ceuta and the Canaries → `spain`), `halalOnly` and `seafood` from `RULES.vocab.halalRules`. |
-| `createPersistence(backend, { stamp } = {})` | never throws. `load()` gives `{ data, status }`, where status is one of the five below. `save(data)` gives `{ ok, error? }` and refuses when the status is `future`. |
+| `createPersistence(backend, { stamp } = {})` | never throws. `load()` gives `{ data, status }`, where status is one of the five below. `save(data)` gives `{ ok, error? }` and refuses when the status is `future`. `changedElsewhere()` is true when another tab saved since this one last read or wrote (Sprint 4). |
 | `migrate(raw)` | upgrades older versions and fills defaults; throws with `.code` `FUTURE_VERSION` or `INVALID` |
 | `validateUserData(data)` | `string[]` |
 | `serializeExport(data, exportedAt)` | JSON `{ kind, schemaVersion, exportedAt, data }` |
@@ -339,7 +342,8 @@ The five `load()` statuses:
 - `app/data/index.js` exports `RULES` (the default export of `rules.js`) and `FOODS` (one flat array
   of every record from every `foods-*.js`). Ayesha owns both files.
 - **Pure data only:** no functions (ESLint enforces this) and no imports other than sibling data
-  files.
+  files. One exception: `index.js` passes the foods and `search-words.js` to `withSearchWords`
+  (`core/search.js`), so extra search words are one small map and not hundreds of record edits.
 - **Formatting:** `app/data/` is exempt from Prettier, so the Lab keeps one record per line. It is
   still linted.
 - **Fields the code reads from RULES**, enforced by `tests/contract/rules.test.js`:
@@ -392,7 +396,8 @@ The five `load()` statuses:
 | `#/about` | `about` | `views/about.js` ("About the data": credits every source, kickoff decision 9) |
 
 `parseRoute(hash)` and `formatRoute(route)` are pure. `createRouter(window)` gives
-`{ current, go, href, subscribe, start, stop }`. Food details (the source, A9 and A14) and the
+`{ current, go, href, subscribe, start, stop }`. With `closeTop` (from `main.js`), the browser's Back
+closes the dialog on top and stays on the screen; the add sheet is a route, so Back leaves it. Food details (the source, A9 and A14) and the
 dialogs are overlays, not routes.
 
 ### 7.3 Store (`ui/store.js`, Lena; landed 2026-10-13)
@@ -422,7 +427,7 @@ store.day(date) → Day                      // emptyDay when absent
 store.loggedDates() → string[]             // dates with entries (month grid dots)
 store.totals(date) → { eaten, planned, all }   // each { total, bySlot }
 store.left(date) → progress(eaten.total, targets)  // "left" = eaten only (A7, A12)
-store.week(date) → { dates, rows, average }
+store.week(date) → { dates, rows, average, eatenDays }   // average of eaten food; of the plan when nothing is eaten
 store.food(id) → Food | undefined          store.variants(foodId) → Food[]
 store.portionFor(foodId) → { servingId, qty }   // last-used portion, else default serving × 1
 store.search(query, { slot, limit }) → { hits, hidden }   // recency boosts; slot hints as `hints`
@@ -938,5 +943,13 @@ seafood tag is outside the choice shows `check` with `RULES.vocab.halalRules.sea
 - **Cooked before raw:** `isUncooked(food)` (search.js) marks raw or dry meat, fish and staples; search ranks
   them one tier lower and after cooked records. Vegetables eaten cooked (raw potato, frozen spinach) only come
   after their equals. Between equals, plain food comes before a packet (tag `packaged`). The recipe picker asks for the whole list and puts raw first.
+- **Two tabs:** `store.syncFromStorage()` takes over what another tab saved. `main.js` calls it on the
+  `storage` event, `pageshow` and when the tab becomes visible. It never replaces an open diary with an empty
+  or damaged one.
+- **Recipe changes:** `store.recipePastDays(draft)` counts days with cooked portions (eaten, or a box) whose kcal would change; the
+  editor then asks, and `saveRecipe(recipe, { keepPast })` keeps those entries' numbers. Own foods from a label still correct past days.
+- **No internet:** the other screens load ahead when the page is idle; one that still cannot load says so and offers "Try again".
+- **How we worked this out:** `app/ui/components/target-math.js` puts `computeTargets`' own values in five lines, on setup's result and on Profile.
+- **Another number of boxes:** the ingredient list is scaled, the steps keep the recipe's amounts, and step mode starts with "Weigh out for 3 boxes".
 - **Coverage gate:** `research/everyday/coverage.mjs` lists what people search for and the food that must
   be in the top 3 (`tests/data/coverage.test.js`). Add a line whenever a search disappoints.

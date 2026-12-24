@@ -166,6 +166,13 @@ export function mount(container, ctx) {
               { class: 'field-help' },
               'kcal means calories: the energy in food. Protein helps build and keep muscle.',
             ),
+            store.settings().halalOnly
+              ? h(
+                  'p',
+                  { class: 'field-help' },
+                  'Halal only is on: no pork or alcohol, and a food that needs a look says “Check”.',
+                )
+              : null,
           ]
         : null,
       h(

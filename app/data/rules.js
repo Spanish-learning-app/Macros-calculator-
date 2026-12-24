@@ -121,7 +121,7 @@ export default {
     },
     {
       id: 'gain',
-      label: 'Gain weight',
+      label: 'Gain weight or build muscle',
       direction: 1,
       ratesKgPerWeek: [0.25, 0.5],
       defaultRateKgPerWeek: 0.25,
