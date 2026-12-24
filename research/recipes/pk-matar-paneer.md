@@ -4,7 +4,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 | Ingredient | g | Food table |
 |---|---|---|
-| paneer (USDA queso blanco stands in) | 250 | USDA FDC SR Legacy 172224 (Cheese, white, queso blanco) |
+| paneer (USDA queso blanco stands in) | 250 | USDA FDC SR Legacy 172224 (Cheese, white, queso blanco); used here with sodium 22 |
 | peas | 160 | USDA FDC SR Legacy 170419 (Peas, green, raw) |
 | tomato | 340 | USDA FDC SR Legacy 170457 (Tomatoes, red, ripe, raw, year round average) |
 | onion | 120 | USDA FDC SR Legacy 170000 (Onions, raw) |

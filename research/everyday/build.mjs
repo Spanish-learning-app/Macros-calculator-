@@ -10,12 +10,16 @@
 //   usda + grade: 'B', why: '…'      a generic or survey version of it      -> method direct, grade B
 //   usda + analogue: '…'             a close stand-in, and why it is close  -> method analogue, grade C
 //   label: { code, name, read, per100 | per100ml + density }  a packet, as printed (Open Food Facts)
-//   recipe: { lines: [[fdcId, grams, 'what']], cookedG, addedFatG, refs: [[title, url]], why }
+//   ifct: 'I002' | cofid: '11-842'   the food in the Indian (IFCT 2017) or British (CoFID 2021) table,
+//                                    read from research/zainab/ifct-table1.json or research/cache/cofid
+//                                    (grade A, or grade: 'B' with why)
+//   recipe: { lines: [[fdcId, grams, 'what', { sodium: 22 }?]], cookedG, addedFatG, refs: [[title, url]], why }
+//                                    the optional 4th item corrects one table value for this ingredient
 //                                    worked out from ingredients            -> method recipe, grade C
 //                                    (a sheet is written to research/recipes/<id>.md)
 import fs from 'node:fs';
 import path from 'node:path';
-import { usda, toPer100g, r1, atwater, ROOT } from '../javier/lib.mjs';
+import { usda, cofid, toPer100g, r1, atwater, ROOT } from '../javier/lib.mjs';
 import { stampReview } from '../review/reviewed.mjs';
 
 const KEYS = [
@@ -24,7 +28,7 @@ const KEYS = [
 ];
 const SPEC_KEYS = new Set([
   'id', 'name', 'short', 'ur', 'roman', 'aliases', 'group', 'style', 'family', 'state', 'usda',
-  'grade', 'why', 'analogue', 'label', 'recipe', 'zeroFiber', 'servings', 'servingNote', 'pack',
+  'ifct', 'cofid', 'grade', 'why', 'analogue', 'label', 'recipe', 'zeroFiber', 'servings', 'servingNote', 'pack',
   'tags', 'slots', 'halal', 'note',
 ]);
 const fail = (id, text) => { throw new Error(`${id}: ${text}`); };
@@ -45,14 +49,30 @@ function fromLabel(id, l) {
   return { per100g: p, citation: `Label ${l.name} (Open Food Facts ${l.code}, read ${l.read})`, method: 'label', confidence: 'B', notes };
 }
 
+let ifctRows = null;
+function fromTable(s) {
+  const grade = s.grade ?? 'A';
+  if (grade !== 'A' && !s.why) fail(s.id, 'grade B needs why');
+  if (s.cofid) {
+    const c = cofid(s.cofid);
+    const noFibre = c.fiber > 0 ? `fibre = ${c.fiberKind} fibre.` : 'no fibre figure, 0 used.';
+    return { per100g: toPer100g(c), citation: `${c.src} ${c.description}`, method: 'direct', confidence: grade, notes: [`CoFID carbohydrate is available carbohydrate; ${noFibre}`, s.why ?? ''].filter(Boolean).join(' ') };
+  }
+  ifctRows ??= new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'research', 'zainab', 'ifct-table1.json'), 'utf8')).map((r) => [r.code, r]));
+  const r = ifctRows.get(s.ifct);
+  if (!r) fail(s.id, `IFCT ${s.ifct} not found`);
+  return { per100g: toPer100g(r), citation: `IFCT 2017 ${r.code}`, method: 'direct', confidence: grade, notes: [`IFCT 2017 Table 1 "${r.name}" (via research/zainab/ifct-table1.json); ${r.kJ} kJ ÷ 4.184, available carbohydrate.`, s.why ?? ''].filter(Boolean).join(' ') };
+}
+
 function fromRecipe(s) {
   const { lines, cookedG, addedFatG = 0, refs = [], why } = s.recipe;
   if (!lines?.length || !(cookedG > 0) || refs.length < 2 || !why) fail(s.id, 'recipe needs lines, cookedG, 2+ refs and why');
   const sum = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, satFat: 0, sodium: 0 };
-  const rows = lines.map(([fdc, g, what]) => {
-    const u = usda(fdc);
+  const rows = lines.map(([fdc, g, what, fix]) => {
+    const u = { ...usda(fdc), ...fix };
     for (const k of Object.keys(sum)) sum[k] += ((u[k] ?? 0) * g) / 100;
-    return `| ${what} | ${g} | ${u.src} (${u.description}) |`;
+    const fixed = fix ? `; used here with ${Object.entries(fix).map(([k, x]) => `${k} ${x}`).join(', ')}` : '';
+    return `| ${what} | ${g} | ${u.src} (${u.description})${fixed} |`;
   });
   const per = Object.fromEntries(Object.entries(sum).map(([k, x]) => [k, (x * 100) / cookedG]));
   const p = toPer100g(per);
@@ -63,7 +83,7 @@ function fromRecipe(s) {
 
 function record(s, { reviewer, date }) {
   for (const k of Object.keys(s)) if (!SPEC_KEYS.has(k)) fail(s.id, `unknown spec key "${k}"`);
-  if ([s.usda, s.label, s.recipe].filter(Boolean).length !== 1) fail(s.id, 'needs exactly one of usda, label, recipe');
+  if ([s.usda, s.ifct, s.cofid, s.label, s.recipe].filter(Boolean).length !== 1) fail(s.id, 'needs exactly one of usda, ifct, cofid, label, recipe');
   let x;
   if (s.usda) {
     const u = usda(s.usda);
@@ -74,7 +94,8 @@ function record(s, { reviewer, date }) {
     if (grade === 'A' && survey) fail(s.id, 'a survey (FNDDS) food is grade B at best: set grade and why');
     if (grade !== 'A' && !s.analogue && !s.why) fail(s.id, 'grade B needs why');
     x = { per100g: p, citation: u.src, method: s.analogue ? 'analogue' : 'direct', confidence: grade, notes: [`${u.description}.`, carbNote(u), s.analogue ? `Stand-in: ${s.analogue}` : '', s.why ?? ''].filter(Boolean).join(' ') };
-  } else x = s.label ? fromLabel(s.id, s.label) : fromRecipe(s);
+  } else if (s.ifct || s.cofid) x = fromTable(s);
+  else x = s.label ? fromLabel(s.id, s.label) : fromRecipe(s);
   const p = x.per100g;
   const at = atwater(p);
   if (p.kcal > 20 && Math.abs(at - p.kcal) / p.kcal > 0.25) fail(s.id, `energy check: ${p.kcal} kcal vs ${Math.round(at)} from macros`);

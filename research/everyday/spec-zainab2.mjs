@@ -13,6 +13,7 @@ const glass = [['glass', '1 glass (250 ml)', 250, 'ایک گلاس'], ['glass-la
 const GRAVY = 'katori of curry taken as 1 g/ml.';
 const HALAL_MEAT = ['halal', 'Assumes halal meat (from a halal butcher in Spain).'];
 const CHEESE = ['check', 'Cheese can be made with animal rennet (cuajo) of unstated origin, and restaurants in Spain rarely say. A cheese marked "cuajo microbiano" avoids the question.'];
+const SOY = 'Uses soy sauce: a brewed one can contain a trace of alcohol from fermentation; one with a halal seal is fine.';
 const PK = ['pakistani'];
 const VEG = ['pakistani', 'vegetarian'];
 const VGN = ['pakistani', 'vegetarian', 'vegan'];
@@ -31,7 +32,9 @@ const F = {
   soy: 174278, vinegar: 172237, ketchup: 168556, mayo: 171009, sesame: 170150, salt: 173468, cumin: 170923,
   corianderSeed: 170922, turmeric: 172231, chilliPowder: 170932, pepper: 170931,
 };
-const L = (rows) => rows.map(([k, g, what]) => [F[k], g, what]);
+// Paneer is unsalted (22 mg sodium per 100 g on the pk-paneer label); the USDA stand-in is a salted cheese.
+const PANEER = { sodium: 22 };
+const L = (rows) => rows.map(([k, g, what, fix]) => [F[k], g, what, ...(fix ? [fix] : [])]);
 const spices = (salt, chilli = 4) => [
   ['salt', salt, 'salt'], ['chilliPowder', chilli, 'red chilli powder'], ['turmeric', 2, 'turmeric'],
   ['corianderSeed', 4, 'coriander powder'], ['cumin', 3, 'cumin and garam masala'],
@@ -81,19 +84,21 @@ export default [
   }),
   meat({
     id: 'pk-chicken-manchurian', name: 'Chicken manchurian', short: 'Manchurian', ur: 'چکن منچورین', roman: 'chicken manchurian',
+    halal: ['check', `Assumes halal meat. ${SOY}`],
     aliases: ['chicken manchurian', 'manchurian', 'murgh manchurian', 'pollo manchurian'],
     recipe: rc([['breast', 500, 'boneless chicken'], ['egg', 50, 'egg'], ['cornstarch', 45, 'cornflour'], ['oil', 80, 'oil: absorbed in frying plus 3 tbsp'], ['ketchup', 120, 'tomato ketchup'], ['soy', 30, 'soy sauce'], ['vinegar', 30, 'vinegar'], ['sugar', 6, 'sugar'], ['capsicum', 60, 'capsicum'], ['carrot', 40, 'carrot'], ['onion', 50, 'onion'], ['garlic', 25, 'garlic'], ['salt', 6, 'salt']], 900, 80,
       [ff('Chicken manchurian', 'chicken-manchurian'), tft('Chicken manchurian', 'chicken-manchurian')], 'Oil uptake of the fried chicken assumed at 40 g.'),
   }),
   meat({
     id: 'pk-chicken-corn-soup', name: 'Chicken corn soup', ur: 'چکن کارن سوپ', roman: 'chicken corn soup', group: 'soup',
+    halal: ['check', `Assumes halal meat. ${SOY}`],
     aliases: ['chicken corn soup', 'corn soup', 'sweet corn soup', 'sopa de pollo y maíz'],
-    state: 'cooked, as served', servings: K(1), servingNote: 'soup taken as 1 g/ml; a soup bowl is about 1 large katori.',
+    state: 'cooked, as served', servings: [['bowl', '1 bowl (250 ml)', 250, 'ایک پیالہ'], ...K(1)], servingNote: 'soup taken as 1 g/ml; the bowl is the 250 ml of the packet soups.',
     recipe: rc([['breast', 300, 'chicken'], ['corn', 250, 'sweet corn'], ['cornstarch', 35, 'cornflour'], ['egg', 100, '2 eggs'], ['soy', 25, 'soy sauce'], ['salt', 10, 'salt'], ['pepper', 3, 'pepper']], 1800, 0,
       [ff('Chicken corn soup', 'chicken-corn-soup'), ['The Spice Mess, Chicken corn soup', 'https://thespicemess.com/chicken-corn-soup/']], 'No oil; the water boils down to about 1.8 litres.'),
   }),
   {
-    id: 'pk-egg-fried-rice', name: 'Egg fried rice (desi Chinese)', short: 'Egg fried rice', ur: 'انڈہ فرائیڈ رائس', roman: 'egg fried rice',
+    id: 'pk-egg-fried-rice', name: 'Egg fried rice (desi Chinese)', short: 'Egg fried rice', ur: 'انڈا فرائیڈ رائس', roman: 'egg fried rice', halal: ['check', SOY],
     aliases: ['egg fried rice', 'anda fried rice', 'ande wale chawal', 'arroz frito con huevo'],
     group: 'rice-dish', state: 'cooked, as served', servings: K(0.78), servingNote: 'katori of fried rice about 0.78 g/ml, as the chicken biryani record.',
     tags: [...VEG, 'contains-egg'], slots: MAIN,
@@ -125,7 +130,7 @@ export default [
     id: 'pk-matar-paneer', name: 'Matar paneer', ur: 'مٹر پنیر', roman: 'matar paneer',
     aliases: ['matar paneer', 'mutter paneer', 'matar panir', 'peas and paneer curry', 'guisantes con queso paneer'],
     group: 'curry-veg', tags: VEG,
-    recipe: rc([['paneer', 250, 'paneer (USDA queso blanco stands in)'], ['peas', 160, 'peas'], ['tomato', 340, 'tomato'], ['onion', 120, 'onion'], ['oil', 45, 'oil or ghee, 3 tbsp'], ['cream', 40, 'cream'], ['ginger', 10, 'ginger garlic'], ...spices(7)], 1100, 45,
+    recipe: rc([['paneer', 250, 'paneer (USDA queso blanco stands in)', PANEER], ['peas', 160, 'peas'], ['tomato', 340, 'tomato'], ['onion', 120, 'onion'], ['oil', 45, 'oil or ghee, 3 tbsp'], ['cream', 40, 'cream'], ['ginger', 10, 'ginger garlic'], ...spices(7)], 1100, 45,
       [sw('Matar paneer', 'matar-paneer-mutter-masala'), tft('Matar paneer', 'matar-paneer')], 'Fat 3 tbsp: between the two references.'),
   }),
 
@@ -147,7 +152,7 @@ export default [
       [ff('Chicken samosa', 'chicken-samosa'), ['Whisk Affair, Chicken cheese samosa', 'https://www.whiskaffair.com/chicken-cheese-samosa/']], 'Thin sheet samosa without cheese; frying oil uptake assumed.'),
   },
   {
-    id: 'pk-anda-shami-burger', name: 'Anda shami burger', ur: 'انڈہ شامی برگر', roman: 'anda shami burger',
+    id: 'pk-anda-shami-burger', name: 'Anda shami burger', ur: 'انڈا شامی برگر', roman: 'anda shami burger',
     aliases: ['anda shami burger', 'shami burger', 'anda burger', 'ande wala shami burger', 'hamburguesa de shami con huevo'],
     group: 'fastfood', state: 'as served: bun, shami patty, fried egg, sauces', tags: [...PK, 'contains-egg'], slots: ['lunch', 'dinner', 'evening'],
     halal: ['check', 'Assumes halal meat. Soft buns in Spain usually list E-471 or E-472e, which can be made from animal fat; read the label.'],
@@ -188,7 +193,7 @@ export default [
       [ff('Cheese naan', 'cheese-naan'), vr('Cheese naan', 'cheese-naan-recipe')], '25 g cheese per naan (the references use 12 to 25 g or more); restaurant ones can be much cheesier.'),
   }),
   bread({
-    id: 'pk-keema-naan', name: 'Keema naan', ur: 'قیمہ نان', roman: 'qeema naan', state: 'baked, stuffed with beef mince', tags: PK, halal: HALAL_MEAT,
+    id: 'pk-keema-naan', name: 'Keema naan', ur: 'قیمہ نان', roman: 'qeema naan', state: 'baked, stuffed with beef mince', tags: [...PK, 'contains-egg'], halal: HALAL_MEAT,
     aliases: ['keema naan', 'qeema naan', 'qeema wala naan', 'kheema naan', 'naan de carne'],
     servings: piece('1 keema naan', 135, 'ایک قیمہ نان'), servingNote: 'recipe of 6 naans.',
     recipe: rc([['maida', 280, 'maida'], ['mince', 300, 'beef mince'], ['onion', 100, 'onion'], ['yogurt', 60, 'dahi'], ['milk', 60, 'milk'], ['egg', 50, 'egg in the dough'], ['oil', 30, 'oil'], ['butter', 25, 'butter on top'], ['salt', 8, 'salt'], ['chilliPowder', 5, 'spices']], 800, 55,
@@ -204,7 +209,7 @@ export default [
   bread({
     id: 'pk-makai-roti', name: 'Makai ki roti (maize)', short: 'Makai roti', ur: 'مکئی کی روٹی', roman: 'makai ki roti', state: 'griddled, with ghee',
     aliases: ['makai roti', 'makai ki roti', 'makki ki roti', 'makki roti', 'maize roti', 'corn roti', 'torta de maíz'],
-    servings: piece('1 makai roti', 100, 'ایک مکئی روٹی'), servingNote: 'recipe of 4 rotis.',
+    servings: piece('1 makai roti', 100, 'ایک مکئی کی روٹی'), servingNote: 'recipe of 4 rotis.',
     recipe: rc([['cornmeal', 240, 'maize flour'], ['ghee', 30, 'ghee'], ['salt', 4, 'salt']], 400, 30,
       [vr('Makki ki roti', 'makki-di-roti-punjabi-makki-di-roti'), ['Spice Up The Curry, Makki ki roti', 'https://www.spiceupthecurry.com/makki-ki-roti-recipe/']], 'About half a tablespoon of ghee per roti; village style often adds more.'),
   }),
@@ -212,14 +217,15 @@ export default [
   // ---- Sweets and drinks ----
   sweet({
     id: 'pk-rasgulla', name: 'Rasgulla', ur: 'رس گلا', roman: 'ras gulla', aliases: ['rasgulla', 'rasgullay', 'ras gulla', 'rosogolla'],
-    servings: piece('1 rasgulla, drained', 35, 'ایک رس گلا'), servingNote: 'recipe of 18; some syrup stays inside.',
-    recipe: rc([['paneer', 180, 'chhena from 1 litre of milk (USDA queso blanco stands in)'], ['suji', 5, 'semolina'], ['sugar', 140, 'sugar from the syrup that stays in the balls']], 600, 0,
-      [sw('Rasgulla', 'rasgulla-recipe-bengali-rasgulla-recipe-easy-diwali-sweet-recipe'), vr('Rasgulla', 'rasgulla-recipe')], 'Chhena yield and syrup uptake are assumed.'),
+    state: 'as sold in a tin, with the syrup inside it',
+    servings: piece('1 rasgulla', 50, 'ایک رس گلا'), servingNote: 'one piece is 50 g on the Royal and Bikaji labels (OFF 8903363002327, 8906005502063).',
+    label: { code: '8904063210029', name: 'Haldiram’s Rasgulla', read: '2026-12-24', per100: { kcal: 242, protein: 6, carbs: 50, fat: 2, fiber: 0.3, sugars: 44, satFat: 1 } },
+    note: 'Six other tins have 242 to 313 kcal. Made of milk solids (chhena), sugar and a little flour.',
   }),
   sweet({
     id: 'pk-kalakand', name: 'Kalakand', ur: 'قلاقند', roman: 'kalakand', aliases: ['kalakand', 'qalaqand', 'kalaqand', 'milk cake'],
     servings: piece('1 piece', 31, 'ایک ٹکڑا'), servingNote: '500 g makes 16 pieces (Veg Recipes of India).',
-    recipe: rc([['condensed', 400, 'condensed milk, 1 tin'], ['paneer', 250, 'paneer (USDA queso blanco stands in)'], ['almonds', 15, 'nuts']], 500, 0,
+    recipe: rc([['condensed', 400, 'condensed milk, 1 tin'], ['paneer', 250, 'paneer (USDA queso blanco stands in)', PANEER], ['almonds', 15, 'nuts']], 500, 0,
       [vr('Kalakand', 'kalakand-recipe'), sw('Kalakand with condensed milk', 'easy-kalakand-in-10-mins-with-condensed-milk')], 'The quick condensed-milk method that most homes use.'),
   }),
   sweet({
@@ -232,10 +238,9 @@ export default [
   {
     id: 'pk-sugarcane-juice', name: 'Sugarcane juice (ganne ka ras)', short: 'Ganne ka ras', ur: 'گنے کا رس', roman: 'ganne ka ras',
     aliases: ['ganne ka ras', 'ganne ka juice', 'sugarcane juice', 'ganna juice', 'zumo de caña', 'guarapo'],
-    group: 'drink-other', state: 'fresh pressed, with a little lemon', tags: VGN, slots: ['snacks', 'evening'],
+    group: 'drink-other', state: 'fresh pressed, nothing added', tags: VGN, slots: ['snacks', 'evening'],
     servings: glass, servingNote: 'glass taken as 1 g/ml.',
-    recipe: rc([['sugar', 15, 'the sugars in 100 g of pressed juice (13 to 16 g in the sources)'], ['lemon', 2, 'lemon juice']], 100, 0,
-      [['Redcliffe Labs, Sugarcane juice and calories', 'https://redcliffelabs.com/myhealth/health-drinks/sugarcane-juice-and-calories-what-you-need-to-know'], ['PMC9576986, review of sugarcane juice processing', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9576986/']], 'No food table has it (the USDA survey "sugar cane beverage" is corn syrup and water). Counted as water plus its sugar, so minerals are missing.'),
+    ifct: 'I002', note: 'The Indian food table, six regions. Bottled juices on Open Food Facts have 43 to 83 kcal per 100 ml.',
   },
   {
     id: 'pk-badam-milk', name: 'Badam milk (almond milk drink)', short: 'Badam milk', ur: 'بادام والا دودھ', roman: 'badam wala doodh',

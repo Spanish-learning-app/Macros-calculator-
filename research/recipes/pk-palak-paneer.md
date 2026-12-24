@@ -5,7 +5,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 | Ingredient | g | Food table |
 |---|---|---|
 | spinach | 500 | USDA FDC SR Legacy 168462 (Spinach, raw) |
-| paneer (USDA queso blanco stands in: also a fresh cheese set with acid, almost the same as a paneer label) | 250 | USDA FDC SR Legacy 172224 (Cheese, white, queso blanco) |
+| paneer (USDA queso blanco stands in: also a fresh cheese set with acid, almost the same as a paneer label) | 250 | USDA FDC SR Legacy 172224 (Cheese, white, queso blanco); used here with sodium 22 |
 | onion | 120 | USDA FDC SR Legacy 170000 (Onions, raw) |
 | tomato | 150 | USDA FDC SR Legacy 170457 (Tomatoes, red, ripe, raw, year round average) |
 | ghee or oil, 3 tbsp | 45 | USDA FDC SR Legacy 171314 (Butter, Clarified butter (ghee)) |

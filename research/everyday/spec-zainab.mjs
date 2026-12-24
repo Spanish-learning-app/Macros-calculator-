@@ -32,7 +32,7 @@ const F = {
   iceCream: 167575, quesoBlanco: 172224, cornstarch: 169698, cumin: 170923, corianderSeed: 170922, turmeric: 172231,
   chilliPowder: 170932, pepper: 170931, noodles: 169742,
 };
-const L = (rows) => rows.map(([k, g, what]) => [F[k], g, what]);
+const L = (rows) => rows.map(([k, g, what, fix]) => [F[k], g, what, ...(fix ? [fix] : [])]);
 const spices = (salt, chilli = 4) => [
   ['salt', salt, 'salt'], ['chilliPowder', chilli, 'red chilli powder'], ['turmeric', 2, 'turmeric'],
   ['corianderSeed', 4, 'coriander powder'], ['cumin', 3, 'cumin and garam masala'],
@@ -59,7 +59,7 @@ export default [
   veg({
     id: 'pk-palak-paneer', name: 'Palak paneer', ur: 'پالک پنیر', roman: 'palak paneer', aliases: ['saag paneer', 'palak panir', 'spinach paneer'],
     state: 'cooked, as served with gravy', servings: K(1), servingNote: GRAVY, tags: VEG,
-    recipe: rc([['spinach', 500, 'spinach'], ['quesoBlanco', 250, 'paneer (USDA queso blanco stands in: also a fresh cheese set with acid, almost the same as a paneer label)'], ['onion', 120, 'onion'], ['tomato', 150, 'tomato'], ['ghee', 45, 'ghee or oil, 3 tbsp'], ['cream', 75, 'cream, 5 tbsp'], ['ginger', 12, 'ginger garlic'], ...spices(6)], 1000, 45,
+    recipe: rc([['spinach', 500, 'spinach'], ['quesoBlanco', 250, 'paneer (USDA queso blanco stands in: also a fresh cheese set with acid, almost the same as a paneer label)', { sodium: 22 }], ['onion', 120, 'onion'], ['tomato', 150, 'tomato'], ['ghee', 45, 'ghee or oil, 3 tbsp'], ['cream', 75, 'cream, 5 tbsp'], ['ginger', 12, 'ginger garlic'], ...spices(6)], 1000, 45,
       [sw('Palak paneer', 'palak-paneer-recipe-easy-paneer-recipes-step-by-step-pics'), ['RecipeTin Eats, Palak paneer', 'https://www.recipetineats.com/palak-paneer-indian-spinach-curry-with-cheese/']], 'Ghee and cream as Swasthi, scaled to 250 g paneer (RecipeTin Eats uses more of both). Weight as served is assumed. The USDA survey dish was not used: it is made with cottage cheese, not paneer.'),
   }),
   veg({

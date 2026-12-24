@@ -12,7 +12,7 @@ export default [
     aliases: ['saag paneer', 'palak panir', 'spinach paneer'],
     group: 'curry-veg',
     state: 'cooked, as served with gravy',
-    per100g: { kcal: 168, protein: 7.2, carbs: 3.4, fat: 13.7, fiber: 1.9, satFat: 7.9, sodium: 452 },
+    per100g: { kcal: 168, protein: 7.2, carbs: 3.4, fat: 13.7, fiber: 1.9, satFat: 7.9, sodium: 282 },
     addedFatPer100g: 4.5,
     servings: [
       { id: 'katori', label: '1 katori (medium, 200 ml)', labelUr: 'کٹوری', grams: 200, default: true },
@@ -1005,7 +1005,7 @@ export default [
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-beef-biryani (research/recipes/pk-beef-biryani.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 2100 g. Oil half a cup for 500 g rice (Food Fusion three quarters of a cup, I Knead to Eat 5 tbsp plus ghee). Mutton biryani made the same way is within the same range, so it shares this entry. Servings: katori of biryani about 0.78 g/ml, as the chicken biryani record; a full plate is about 2 large katoris.' },
+    source: { citation: 'Recipe R-pk-beef-biryani (research/recipes/pk-beef-biryani.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 2100 g. Oil half a cup for 500 g rice (Food Fusion three quarters of a cup, I Knead to Eat 5 tbsp plus ghee). Mutton biryani made the same way is within the same range, so it shares this entry. Servings: katori of biryani about 0.78 g/ml, as the chicken biryani record; a full plate is about 2 large katoris.' },
   },
   {
     id: 'pk-daal-gosht',
@@ -1027,7 +1027,7 @@ export default [
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-daal-gosht (research/recipes/pk-daal-gosht.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1800 g. Half a cup of oil in both references. Servings: katori of curry taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-daal-gosht (research/recipes/pk-daal-gosht.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1800 g. Half a cup of oil in both references. Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-palak-gosht',
@@ -1049,7 +1049,7 @@ export default [
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-palak-gosht (research/recipes/pk-palak-gosht.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Oil is between Sanjeev Kapoor (3 tbsp) and Food Fusion (half a cup). Servings: katori of curry taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-palak-gosht (research/recipes/pk-palak-gosht.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Oil is between Sanjeev Kapoor (3 tbsp) and Food Fusion (half a cup). Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-chicken-tikka-masala',
@@ -1071,7 +1071,7 @@ export default [
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-chicken-tikka-masala (research/recipes/pk-chicken-tikka-masala.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1200 g. Cream is between a splash (Food Fusion) and 11 tbsp (Swasthi); restaurant plates use more. Servings: katori of curry taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-chicken-tikka-masala (research/recipes/pk-chicken-tikka-masala.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1200 g. Cream is between a splash (Food Fusion) and 11 tbsp (Swasthi); restaurant plates use more. Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-chicken-manchurian',
@@ -1092,8 +1092,8 @@ export default [
     ],
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
-    halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-chicken-manchurian (research/recipes/pk-chicken-manchurian.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 900 g. Oil uptake of the fried chicken assumed at 40 g. Servings: katori of curry taken as 1 g/ml.' },
+    halal: { status: 'check', reason: 'Assumes halal meat. Uses soy sauce: a brewed one can contain a trace of alcohol from fermentation; one with a halal seal is fine.' },
+    source: { citation: 'Recipe R-pk-chicken-manchurian (research/recipes/pk-chicken-manchurian.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 900 g. Oil uptake of the fried chicken assumed at 40 g. Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-chicken-corn-soup',
@@ -1106,21 +1106,22 @@ export default [
     per100g: { kcal: 48, protein: 5, carbs: 4.4, fat: 1, fiber: 0.3, satFat: 0.3, sodium: 346 },
     addedFatPer100g: 0,
     servings: [
-      { id: 'katori', label: '1 katori (medium, 200 ml)', labelUr: 'کٹوری', grams: 200, default: true },
+      { id: 'bowl', label: '1 bowl (250 ml)', labelUr: 'ایک پیالہ', grams: 250, default: true },
+      { id: 'katori', label: '1 katori (medium, 200 ml)', labelUr: 'کٹوری', grams: 200 },
       { id: 'katori-small', label: '1 small katori (155 ml)', labelUr: 'چھوٹی کٹوری', grams: 155 },
       { id: 'katori-large', label: '1 large katori (360 ml)', labelUr: 'بڑی کٹوری', grams: 360 },
       { id: 'tbsp', label: '1 tablespoon (chamach)', labelUr: 'بڑا چمچ', grams: 15 },
     ],
     tags: ['pakistani'],
     slots: ['lunch', 'dinner'],
-    halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-chicken-corn-soup (research/recipes/pk-chicken-corn-soup.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1800 g. No oil; the water boils down to about 1.8 litres. Servings: soup taken as 1 g/ml; a soup bowl is about 1 large katori.' },
+    halal: { status: 'check', reason: 'Assumes halal meat. Uses soy sauce: a brewed one can contain a trace of alcohol from fermentation; one with a halal seal is fine.' },
+    source: { citation: 'Recipe R-pk-chicken-corn-soup (research/recipes/pk-chicken-corn-soup.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1800 g. No oil; the water boils down to about 1.8 litres. Servings: soup taken as 1 g/ml; the bowl is the 250 ml of the packet soups.' },
   },
   {
     id: 'pk-egg-fried-rice',
     name: 'Egg fried rice (desi Chinese)',
     shortName: 'Egg fried rice',
-    nameUr: 'انڈہ فرائیڈ رائس',
+    nameUr: 'انڈا فرائیڈ رائس',
     nameRoman: 'egg fried rice',
     aliases: ['egg fried rice', 'anda fried rice', 'ande wale chawal', 'arroz frito con huevo'],
     group: 'rice-dish',
@@ -1135,8 +1136,8 @@ export default [
     ],
     tags: ['pakistani', 'vegetarian', 'contains-egg'],
     slots: ['lunch', 'dinner'],
-    halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-egg-fried-rice (research/recipes/pk-egg-fried-rice.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1200 g. Oil 50 g for 300 g rice (Swasthi 2 tbsp for 190 g, the Cookpad recipe half a cup for 500 g). Servings: katori of fried rice about 0.78 g/ml, as the chicken biryani record.' },
+    halal: { status: 'check', reason: 'Uses soy sauce: a brewed one can contain a trace of alcohol from fermentation; one with a halal seal is fine.' },
+    source: { citation: 'Recipe R-pk-egg-fried-rice (research/recipes/pk-egg-fried-rice.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1200 g. Oil 50 g for 300 g rice (Swasthi 2 tbsp for 190 g, the Cookpad recipe half a cup for 500 g). Servings: katori of fried rice about 0.78 g/ml, as the chicken biryani record.' },
   },
   {
     id: 'pk-mix-sabzi',
@@ -1158,7 +1159,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-mix-sabzi (research/recipes/pk-mix-sabzi.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1000 g. Oil between the two (2 tbsp and half a cup). Servings: katori of dry sabzi taken as 0.7 g/ml, as the bhindi record.' },
+    source: { citation: 'Recipe R-pk-mix-sabzi (research/recipes/pk-mix-sabzi.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1000 g. Oil between the two (2 tbsp and half a cup). Servings: katori of dry sabzi taken as 0.7 g/ml, as the bhindi record.' },
   },
   {
     id: 'pk-kala-chana',
@@ -1180,7 +1181,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-kala-chana (research/recipes/pk-kala-chana.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Soupy salan; oil between Swasthi (3 tbsp) and Food Fusion (about 7 tbsp). Servings: katori of curry taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-kala-chana (research/recipes/pk-kala-chana.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Soupy salan; oil between Swasthi (3 tbsp) and Food Fusion (about 7 tbsp). Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-aloo-bhujia',
@@ -1202,7 +1203,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-aloo-bhujia (research/recipes/pk-aloo-bhujia.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 650 g. Home potato bhujia, not the fried sev snack of the same name; oil 4 tbsp for 600 g potato. Servings: katori of dry sabzi taken as 0.7 g/ml, as the bhindi record.' },
+    source: { citation: 'Recipe R-pk-aloo-bhujia (research/recipes/pk-aloo-bhujia.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 650 g. Home potato bhujia, not the fried sev snack of the same name; oil 4 tbsp for 600 g potato. Servings: katori of dry sabzi taken as 0.7 g/ml, as the bhindi record.' },
   },
   {
     id: 'pk-matar-paneer',
@@ -1212,7 +1213,7 @@ export default [
     aliases: ['matar paneer', 'mutter paneer', 'matar panir', 'peas and paneer curry', 'guisantes con queso paneer'],
     group: 'curry-veg',
     state: 'cooked, as served',
-    per100g: { kcal: 145, protein: 6.1, carbs: 4.1, fat: 11.3, fiber: 1.7, satFat: 4.6, sodium: 411 },
+    per100g: { kcal: 145, protein: 6.1, carbs: 4.1, fat: 11.3, fiber: 1.7, satFat: 4.6, sodium: 256 },
     addedFatPer100g: 4.1,
     servings: [
       { id: 'katori', label: '1 katori (medium, 200 ml)', labelUr: 'کٹوری', grams: 200, default: true },
@@ -1223,7 +1224,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-matar-paneer (research/recipes/pk-matar-paneer.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Fat 3 tbsp: between the two references. Servings: katori of curry taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-matar-paneer (research/recipes/pk-matar-paneer.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. Fat 3 tbsp: between the two references. Servings: katori of curry taken as 1 g/ml.' },
   },
   {
     id: 'pk-keema-samosa',
@@ -1242,7 +1243,7 @@ export default [
     tags: ['pakistani'],
     slots: ['evening', 'snacks'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-keema-samosa (research/recipes/pk-keema-samosa.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 560 g. Thin patti samosa; frying oil uptake assumed. Servings: recipe of 16 samosas.' },
+    source: { citation: 'Recipe R-pk-keema-samosa (research/recipes/pk-keema-samosa.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 560 g. Thin patti samosa; frying oil uptake assumed. Servings: recipe of 16 samosas.' },
   },
   {
     id: 'pk-chicken-samosa',
@@ -1261,12 +1262,12 @@ export default [
     tags: ['pakistani'],
     slots: ['evening', 'snacks'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-chicken-samosa (research/recipes/pk-chicken-samosa.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 520 g. Thin sheet samosa without cheese; frying oil uptake assumed. Servings: recipe of 13 samosas.' },
+    source: { citation: 'Recipe R-pk-chicken-samosa (research/recipes/pk-chicken-samosa.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 520 g. Thin sheet samosa without cheese; frying oil uptake assumed. Servings: recipe of 13 samosas.' },
   },
   {
     id: 'pk-anda-shami-burger',
     name: 'Anda shami burger',
-    nameUr: 'انڈہ شامی برگر',
+    nameUr: 'انڈا شامی برگر',
     nameRoman: 'anda shami burger',
     aliases: ['anda shami burger', 'shami burger', 'anda burger', 'ande wala shami burger', 'hamburguesa de shami con huevo'],
     group: 'fastfood',
@@ -1279,7 +1280,7 @@ export default [
     tags: ['pakistani', 'contains-egg'],
     slots: ['lunch', 'dinner', 'evening'],
     halal: { status: 'check', reason: 'Assumes halal meat. Soft buns in Spain usually list E-471 or E-472e, which can be made from animal fat; read the label.' },
-    source: { citation: 'Recipe R-pk-anda-shami-burger (research/recipes/pk-anda-shami-burger.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 215 g. One whole egg and a spoon of mayonnaise, as sold at burger stalls; this is heavier than the daal bun kebab. Servings: one bun, one shami, one egg.' },
+    source: { citation: 'Recipe R-pk-anda-shami-burger (research/recipes/pk-anda-shami-burger.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 215 g. One whole egg and a spoon of mayonnaise, as sold at burger stalls; this is heavier than the daal bun kebab. Servings: one bun, one shami, one egg.' },
   },
   {
     id: 'pk-aloo-tikki',
@@ -1297,7 +1298,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'contains-egg'],
     slots: ['evening', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-aloo-tikki (research/recipes/pk-aloo-tikki.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 550 g. Pakistani style with an egg coating; oil uptake about 3 tbsp. Servings: recipe of 6 tikkis.' },
+    source: { citation: 'Recipe R-pk-aloo-tikki (research/recipes/pk-aloo-tikki.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 550 g. Pakistani style with an egg coating; oil uptake about 3 tbsp. Servings: recipe of 6 tikkis.' },
   },
   {
     id: 'pk-masala-dosa',
@@ -1316,7 +1317,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-masala-dosa (research/recipes/pk-masala-dosa.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. About 4 g butter per dosa; restaurants often use more. USDA survey "dosa with filling" (2709129) is filled with pakora, so it was not used. Servings: recipe of 10 dosas; restaurant size assumed.' },
+    source: { citation: 'Recipe R-pk-masala-dosa (research/recipes/pk-masala-dosa.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1100 g. About 4 g butter per dosa; restaurants often use more. USDA survey "dosa with filling" (2709129) is filled with pakora, so it was not used. Servings: recipe of 10 dosas; restaurant size assumed.' },
   },
   {
     id: 'pk-garlic-naan',
@@ -1334,7 +1335,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-garlic-naan (research/recipes/pk-garlic-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 480 g. About 7 g butter per naan, as both references; restaurants can use more. Servings: piece weight close to the plain naan record (98 g).' },
+    source: { citation: 'Recipe R-pk-garlic-naan (research/recipes/pk-garlic-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 480 g. About 7 g butter per naan, as both references; restaurants can use more. Servings: piece weight close to the plain naan record (98 g).' },
   },
   {
     id: 'pk-cheese-naan',
@@ -1352,7 +1353,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'check', reason: 'Cheese can be made with animal rennet (cuajo) of unstated origin, and restaurants in Spain rarely say. A cheese marked "cuajo microbiano" avoids the question.' },
-    source: { citation: 'Recipe R-pk-cheese-naan (research/recipes/pk-cheese-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 740 g. 25 g cheese per naan (the references use 12 to 25 g or more); restaurant ones can be much cheesier. Servings: recipe of 6 naans.' },
+    source: { citation: 'Recipe R-pk-cheese-naan (research/recipes/pk-cheese-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 740 g. 25 g cheese per naan (the references use 12 to 25 g or more); restaurant ones can be much cheesier. Servings: recipe of 6 naans.' },
   },
   {
     id: 'pk-keema-naan',
@@ -1367,10 +1368,10 @@ export default [
     servings: [
       { id: 'piece', label: '1 keema naan', labelUr: 'ایک قیمہ نان', grams: 135, default: true },
     ],
-    tags: ['pakistani'],
+    tags: ['pakistani', 'contains-egg'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-keema-naan (research/recipes/pk-keema-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 800 g. Filling and butter as in the two references. Servings: recipe of 6 naans.' },
+    source: { citation: 'Recipe R-pk-keema-naan (research/recipes/pk-keema-naan.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 800 g. Filling and butter as in the two references. Servings: recipe of 6 naans.' },
   },
   {
     id: 'pk-missi-roti',
@@ -1388,7 +1389,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-missi-roti (research/recipes/pk-missi-roti.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 400 g. Two parts atta to one part besan, with about half a teaspoon of ghee per roti. Servings: recipe of 6 rotis.' },
+    source: { citation: 'Recipe R-pk-missi-roti (research/recipes/pk-missi-roti.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 400 g. Two parts atta to one part besan, with about half a teaspoon of ghee per roti. Servings: recipe of 6 rotis.' },
   },
   {
     id: 'pk-makai-roti',
@@ -1402,12 +1403,12 @@ export default [
     per100g: { kcal: 285, protein: 4.9, carbs: 41.8, fat: 9.7, fiber: 4.4, satFat: 4.8, sodium: 409 },
     addedFatPer100g: 7.5,
     servings: [
-      { id: 'piece', label: '1 makai roti', labelUr: 'ایک مکئی روٹی', grams: 100, default: true },
+      { id: 'piece', label: '1 makai roti', labelUr: 'ایک مکئی کی روٹی', grams: 100, default: true },
     ],
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-makai-roti (research/recipes/pk-makai-roti.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 400 g. About half a tablespoon of ghee per roti; village style often adds more. Servings: recipe of 4 rotis.' },
+    source: { citation: 'Recipe R-pk-makai-roti (research/recipes/pk-makai-roti.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 400 g. About half a tablespoon of ghee per roti; village style often adds more. Servings: recipe of 4 rotis.' },
   },
   {
     id: 'pk-rasgulla',
@@ -1416,16 +1417,15 @@ export default [
     nameRoman: 'ras gulla',
     aliases: ['rasgulla', 'rasgullay', 'ras gulla', 'rosogolla'],
     group: 'sweet-dessert',
-    state: 'as served',
-    per100g: { kcal: 186, protein: 6.2, carbs: 24.7, fat: 7.3, fiber: 0, satFat: 4.1, sodium: 211 },
-    addedFatPer100g: 0,
+    state: 'as sold in a tin, with the syrup inside it',
+    per100g: { kcal: 242, protein: 6, carbs: 50, fat: 2, fiber: 0.3, sugars: 44, satFat: 1 },
     servings: [
-      { id: 'piece', label: '1 rasgulla, drained', labelUr: 'ایک رس گلا', grams: 35, default: true },
+      { id: 'piece', label: '1 rasgulla', labelUr: 'ایک رس گلا', grams: 50, default: true },
     ],
     tags: ['pakistani', 'vegetarian'],
     slots: ['evening', 'snacks', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-rasgulla (research/recipes/pk-rasgulla.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 600 g. Chhena yield and syrup uptake are assumed. Servings: recipe of 18; some syrup stays inside.' },
+    source: { citation: 'Label Haldiram’s Rasgulla (Open Food Facts 8904063210029, read 2026-12-24)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-24', notes: 'Values as printed on the packet. Servings: one piece is 50 g on the Royal and Bikaji labels (OFF 8903363002327, 8906005502063). Six other tins have 242 to 313 kcal. Made of milk solids (chhena), sugar and a little flour.' },
   },
   {
     id: 'pk-kalakand',
@@ -1435,7 +1435,7 @@ export default [
     aliases: ['kalakand', 'qalaqand', 'kalaqand', 'milk cake'],
     group: 'sweet-dessert',
     state: 'as served',
-    per100g: { kcal: 429, protein: 17.2, carbs: 45.1, fat: 20.6, fiber: 0.4, satFat: 11.3, sodium: 454 },
+    per100g: { kcal: 429, protein: 17.2, carbs: 45.1, fat: 20.6, fiber: 0.4, satFat: 11.3, sodium: 113 },
     addedFatPer100g: 0,
     servings: [
       { id: 'piece', label: '1 piece', labelUr: 'ایک ٹکڑا', grams: 31, default: true },
@@ -1443,7 +1443,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['evening', 'snacks', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-kalakand (research/recipes/pk-kalakand.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 500 g. The quick condensed-milk method that most homes use. Servings: 500 g makes 16 pieces (Veg Recipes of India).' },
+    source: { citation: 'Recipe R-pk-kalakand (research/recipes/pk-kalakand.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 500 g. The quick condensed-milk method that most homes use. Servings: 500 g makes 16 pieces (Veg Recipes of India).' },
   },
   {
     id: 'pk-fruit-custard',
@@ -1464,7 +1464,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['evening', 'snacks', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-fruit-custard (research/recipes/pk-fruit-custard.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1250 g. Sugar as Swasthi (Food Fusion sweetens with stevia). Servings: katori of custard with fruit taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-fruit-custard (research/recipes/pk-fruit-custard.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 1250 g. Sugar as Swasthi (Food Fusion sweetens with stevia). Servings: katori of custard with fruit taken as 1 g/ml.' },
   },
   {
     id: 'pk-sugarcane-juice',
@@ -1474,9 +1474,8 @@ export default [
     nameRoman: 'ganne ka ras',
     aliases: ['ganne ka ras', 'ganne ka juice', 'sugarcane juice', 'ganna juice', 'zumo de caña', 'guarapo'],
     group: 'drink-other',
-    state: 'fresh pressed, with a little lemon',
-    per100g: { kcal: 58, protein: 0, carbs: 15.1, fat: 0, fiber: 0, satFat: 0, sodium: 0 },
-    addedFatPer100g: 0,
+    state: 'fresh pressed, nothing added',
+    per100g: { kcal: 58, protein: 0.2, carbs: 13.1, fat: 0.4, fiber: 0.6, sugars: 12.9 },
     servings: [
       { id: 'glass', label: '1 glass (250 ml)', labelUr: 'ایک گلاس', grams: 250, default: true },
       { id: 'glass-large', label: '1 large glass (350 ml)', labelUr: 'بڑا گلاس', grams: 350 },
@@ -1484,7 +1483,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['snacks', 'evening'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-sugarcane-juice (research/recipes/pk-sugarcane-juice.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 100 g. No food table has it (the USDA survey "sugar cane beverage" is corn syrup and water). Counted as water plus its sugar, so minerals are missing. Servings: glass taken as 1 g/ml.' },
+    source: { citation: 'IFCT 2017 I002', method: 'direct', confidence: 'A', reviewer: 'ayesha', date: '2026-12-24', notes: 'IFCT 2017 Table 1 "Sugarcane, juice (Saccharum officinarum)" (via research/zainab/ifct-table1.json); 242 kJ ÷ 4.184, available carbohydrate. Servings: glass taken as 1 g/ml. The Indian food table, six regions. Bottled juices on Open Food Facts have 43 to 83 kcal per 100 ml.' },
   },
   {
     id: 'pk-badam-milk',
@@ -1504,7 +1503,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-badam-milk (research/recipes/pk-badam-milk.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 560 g. Sugar between the two (2 tsp and 4 tbsp for half a litre). Servings: glass taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-badam-milk (research/recipes/pk-badam-milk.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 560 g. Sugar between the two (2 tsp and 4 tbsp for half a litre). Servings: glass taken as 1 g/ml.' },
   },
   {
     id: 'pk-sattu-drink',
@@ -1524,7 +1523,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['breakfast', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-sattu-drink (research/recipes/pk-sattu-drink.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 510 g. The salted version; a sweet one with sugar or gur has much more energy. In Punjab "sattu" is often made from barley instead. Servings: glass taken as 1 g/ml.' },
+    source: { citation: 'Recipe R-pk-sattu-drink (research/recipes/pk-sattu-drink.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-24', notes: 'Worked out from ingredients (2 published recipes); weight as served 510 g. The salted version; a sweet one with sugar or gur has much more energy. In Punjab "sattu" is often made from barley instead. Servings: glass taken as 1 g/ml.' },
   },
   {
     id: 'pk-besan',
@@ -1542,7 +1541,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'USDA FDC SR Legacy 174288', method: 'direct', confidence: 'A', reviewer: 'zainab', date: '2026-12-24', notes: 'Chickpea flour (besan). USDA carbs by difference 57.82 − fibre 10.8 = 47 g available. Servings: USDA SR 174288: 1 cup = 92 g.' },
+    source: { citation: 'USDA FDC SR Legacy 174288', method: 'direct', confidence: 'A', reviewer: 'ayesha', date: '2026-12-24', notes: 'Chickpea flour (besan). USDA carbs by difference 57.82 − fibre 10.8 = 47 g available. Servings: USDA SR 174288: 1 cup = 92 g.' },
   },
   {
     id: 'pk-suji',
@@ -1561,6 +1560,6 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['breakfast'],
     halal: { status: 'halal' },
-    source: { citation: 'USDA FDC SR Legacy 168933', method: 'direct', confidence: 'A', reviewer: 'zainab', date: '2026-12-24', notes: 'Semolina, unenriched. USDA carbs by difference 72.83 − fibre 3.9 = 68.9 g available. Servings: USDA SR 168933: 1 cup = 167 g.' },
+    source: { citation: 'USDA FDC SR Legacy 168933', method: 'direct', confidence: 'A', reviewer: 'ayesha', date: '2026-12-24', notes: 'Semolina, unenriched. USDA carbs by difference 72.83 − fibre 3.9 = 68.9 g available. Servings: USDA SR 168933: 1 cup = 167 g.' },
   },
 ];

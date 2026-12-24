@@ -249,7 +249,7 @@ export default [
     tags: VEGAN, slots: ['breakfast', 'lunch', 'evening', 'dinner', 'snacks'],
   },
   {
-    id: 'intl-tea-black', name: 'Black tea, no milk or sugar', short: 'Black tea', aliases: ['black tea', 'tea without milk', 'té negro', 'te negre', 'kali chai', 'black chai', 'sulaimani'],
+    id: 'intl-tea-black', name: 'Black tea, no milk or sugar', short: 'Black tea', aliases: ['black tea', 'tea without milk', 'té negro', 'te negre', 'kali chai', 'black chai', 'sulaimani', 'lipton', 'yellow label'],
     group: 'drink-tea-coffee', state: 'brewed, no milk, no sugar',
     usda: 173227,
     servings: [['cup', '1 cup', 200], ['mug', '1 mug', 250]], servingNote: 'Household cup and mug.',
