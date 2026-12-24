@@ -548,7 +548,7 @@ export default [
     id: 'intl-tortilla-wrap-wholewheat',
     name: 'Wholewheat tortilla wrap',
     shortName: 'Wholewheat wrap',
-    aliases: ['wrap', 'wraps', 'tortilla wrap', 'wholewheat wrap', 'tortillas de trigo integrales', 'tortilla integral', 'fajita wrap', 'roti wrap'],
+    aliases: ['wrap', 'wraps', 'tortilla wrap', 'wholewheat wrap', 'tortillas de trigo integrales', 'tortilla integral', 'fajita wrap'],
     group: 'bread',
     state: 'as sold (heat 20 s in a pan or microwave)',
     per100g: { kcal: 270, protein: 9.3, carbs: 41, fat: 5.8, fiber: 8.5, sugars: 2.1, satFat: 1.9, sodium: 600 },

@@ -34,3 +34,6 @@ reopened at the next review meeting.
 | 2026-12-24 | **No chain restaurant items** (Big Mac, KFC Zinger). | We could not confirm that these chains' meat in Spain is halal, and their numbers change. "KFC zinger" finds our zinger burger. | Omar |
 | 2026-12-24 | **Plain vinegar stays a note** on the balsamic record (3 kcal a spoon). | The energy check does not count acetic acid; not worth an exception for 3 kcal. | Omar |
 | 2026-12-24 | **03:30 in Ramadan still belongs to the day before** when Fajr is after 06:00 (day starts at 04:00, or 2 h before Fajr if earlier). | It is a late snack more often than a sehri; the meal can be changed in the sheet. | Bilal asked, Omar kept |
+| 2026-12-24 | **Whey on a label is `check`** when it does not say how the cheese was set (KitKat, Twix, Ferrero Rocher). | Ayesha's ruling, applied to every food. Nutella, Kinder Bueno, Snickers, Oreo and digestives list no whey and stay halal. | Ayesha, Omar |
+| 2026-12-24 | **A result that is only spelled alike says so** ("No food is called “poha”. These are spelled alike"). | It used to offer apple for "poha" as if it were the food. | Omar |
+| 2026-12-24 | **Spanish dishes open on a plate, not a katori** (paella, lentejas, garbanzos, ensalada; gazpacho on a glass). | Mariam's test; weights from labels and the UCM portion table. | Ayesha |
