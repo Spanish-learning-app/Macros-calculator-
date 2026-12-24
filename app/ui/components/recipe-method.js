@@ -567,9 +567,10 @@ export function openStepMode({
               list(weighOut),
             )
           : null,
+        weighOut.length && method.prep.length ? h('h3', { class: 'stepper-prep-h' }, 'Then') : null,
         h(
           'ul',
-          { class: 'stepper-list', role: 'list' },
+          { class: 'stepper-list', role: 'list', hidden: !method.prep.length },
           method.prep.map((t) => h('li', null, t)),
         ),
         method.equipment.length

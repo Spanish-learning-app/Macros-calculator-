@@ -279,6 +279,40 @@ test('large phone text (24 px): the step keeps half the screen and the totals ar
   expect(strip.y + strip.height).toBeLessThanOrEqual(fab.y);
 });
 
+test('Mariam: fewer boxes list their own amounts; a planned box says how to warm it; the average waits', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-21T12:00:00+01:00') });
+  await open(page, '#/prep');
+  const BOX = 'med-moroccan-chicken-couscous-box';
+  const card = page.locator(`[data-testid="library-row"][data-food-id="${BOX}"]`);
+  await card.getByTestId('library-cook').click();
+  const cook = page.locator('dialog[open]');
+  await cook.getByRole('button', { name: /fewer|less/i }).click();
+  await cook.getByTestId('cook-method').locator('summary').first().click();
+  await expect(cook.getByTestId('cook-need')).toContainText('What you need for 3 boxes');
+  await expect(cook.getByTestId('method')).toContainText(
+    'The steps are written for 4 boxes. You are making 3',
+  );
+  await cook.getByTestId('method-steps-open').click();
+  const steps = page.getByTestId('method-stepper');
+  await expect(steps.getByTestId('stepper-weigh')).toContainText('Weigh out for 3 boxes');
+  await expect(steps.getByTestId('stepper-weigh')).toContainText('Carrot · 225 g');
+  await steps.getByTestId('stepper-close').click();
+  await cook.locator('.dlg-actions .btn-primary').click();
+  await page
+    .getByTestId('batch-card')
+    .getByRole('button', { name: /tomorrow|tue/i })
+    .first()
+    .click();
+  await page.goto('/#/day/2026-12-22');
+  await page.getByTestId('entry').locator('[data-focus-key^="edit-"]').click();
+  await expect(page.getByTestId('entry-reheat')).toContainText(/microwave/i);
+  await page.keyboard.press('Escape');
+  await page.goto('/#/week');
+  await expect(page.getByTestId('week-average')).toContainText('1 planned day (not eaten yet)');
+});
+
 test.describe('Bilal, Sprint 4', () => {
   const add = async (page, slot, food) => {
     await page.getByTestId(`slot-${slot}`).getByRole('button', { name: /^add/i }).click();

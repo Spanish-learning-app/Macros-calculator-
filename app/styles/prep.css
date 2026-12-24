@@ -1401,3 +1401,7 @@ details[open] > .cook-method-summary::before {
   font-size: var(--text-xs);
   color: var(--text-muted);
 }
+
+.stepper-prep-h {
+  margin: var(--space-4) 0 var(--space-2);
+}
