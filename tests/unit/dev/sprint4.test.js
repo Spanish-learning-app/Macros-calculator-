@@ -2,13 +2,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { backupReminder } from '../../../app/core/backup.js';
-import { FOODS } from '../../../app/data/index.js';
 import {
   buildSearchIndex,
   isUncooked,
   searchClosest,
   searchFoods,
 } from '../../../app/core/search.js';
+import { targetMathLines } from '../../../app/ui/components/target-math.js';
+import { computeTargets } from '../../../app/core/targets.js';
+import { FOODS, RULES } from '../../../app/data/index.js';
 import { canTime, clockText } from '../../../app/ui/components/cook-timers.js';
 
 const REAL_INDEX = buildSearchIndex(FOODS);
@@ -110,4 +112,32 @@ test('search: with no match, the closest foods come with the words that were use
   assert.equal(run('').closest, null);
   const pork = run('chorizo pizza', { fuzzy: false });
   assert.equal(pork.closest, null, 'a pork word is never relaxed into another food');
+});
+
+test('targets: the explanation uses the numbers of the calculation', () => {
+  const me = {
+    sex: 'male',
+    ageYears: 31,
+    heightCm: 178,
+    weightKg: 84,
+    activity: 'moderate',
+    lifts: true,
+    goal: 'lose',
+    rateKgPerWeek: 0.5,
+    healthFlags: [],
+  };
+  const explain = (profile, more = {}) =>
+    targetMathLines({ result: computeTargets(profile, RULES), profile, rules: RULES, ...more });
+  const lose = explain(me);
+  assert.match(lose[0], /1,?800 kcal a day \(Mifflin/); // 1802.5 by hand
+  assert.match(lose[1], /1\.55: you burn about 2,?790 kcal/); // 2794 by hand
+  assert.match(lose[2], /lose about 0\.5 kg a week you eat 550 kcal less: 2,?240 kcal/);
+  assert.match(lose[3], /Protein: 2 g .*because you lift weights and you want to lose weight/);
+  assert.match(lose[4], /Fat: 30 % .*Carbs: the rest/);
+  assert.equal(lose.length, 5);
+  assert.match(explain({ ...me, goal: 'maintain' })[2], /eat what you burn/);
+  assert.match(explain({ ...me, goal: 'gain', rateKgPerWeek: 0.25 })[2], /gain .* more/);
+  assert.match(explain({ ...me, bodyFatPct: 18 })[0], /Katch-McArdle/);
+  assert.match(explain(me, { overrides: { kcal: 2000 } }).at(-1), /you typed yourself/);
+  assert.deepEqual(targetMathLines({ result: null, profile: null, rules: RULES }), []);
 });

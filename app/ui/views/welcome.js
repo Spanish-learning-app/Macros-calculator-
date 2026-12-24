@@ -6,6 +6,7 @@
 import { h, mountChildren } from '../dom.js';
 import { fmtKcal, fmtGrams, paceNote, ESTIMATE_LINE } from '../components/format.js';
 import { createProfileForm } from '../components/profile-form.js';
+import { targetMath } from '../components/target-math.js';
 import { katoriMark } from '../components/icons.js';
 import { renderMealNames } from '../components/meal-names.js';
 
@@ -172,6 +173,15 @@ export function mount(container, ctx) {
         { class: 'result-notes', role: 'list' },
         targetNotes(store.targetResult(), rules).map((t) => h('li', null, t)),
       ),
+      info.kind === 'personal'
+        ? targetMath({
+            result: store.targetResult(),
+            profile: store.getState().data.profile,
+            rules,
+            prefs: store.getState().data.targetPrefs,
+            overrides: store.getState().data.targetOverrides,
+          })
+        : null,
       seafoodQuestion(),
       h(
         'div',

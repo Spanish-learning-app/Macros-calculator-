@@ -7,6 +7,7 @@ import { h, mountChildren, uid } from '../dom.js';
 import { createProfileForm } from '../components/profile-form.js';
 import { createUndoToast } from '../components/toast.js';
 import { fmtKcal, fmtGrams, fmtMinutes, ESTIMATE_LINE } from '../components/format.js';
+import { targetMath } from '../components/target-math.js';
 import { targetNotes } from './welcome.js';
 import { renderMealNames } from '../components/meal-names.js';
 import { createWeightCard } from '../components/weight-card.js';
@@ -166,6 +167,9 @@ export function mount(container, ctx) {
         { class: 'result-notes', role: 'list' },
         targetNotes(result, rules).map((t) => h('li', null, t)),
       ),
+      info.kind === 'personal'
+        ? targetMath({ result, profile: store.getState().data.profile, rules, prefs, overrides })
+        : null,
       info.kind === 'personal'
         ? h(
             'details',
