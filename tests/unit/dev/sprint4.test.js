@@ -270,7 +270,8 @@ test('search: a look-alike says so, a common word finds its own food first (755-
   const index = buildSearchIndex(FOODS);
   const first = (q) => searchClosest(index, q).hits[0]?.food.id;
   // Only spelled like it: true. A real name, a start of one, or a word inside one: not.
-  for (const q of ['poha', 'gazpaccho', 'idli']) assert.equal(searchClosest(index, q).alike, true, q);
+  for (const q of ['poha', 'gazpaccho', 'idli'])
+    assert.equal(searchClosest(index, q).alike, true, q);
   for (const q of ['roti', 'choc', 'melon']) assert.equal(searchClosest(index, q).alike, false, q);
   const want = {
     vegetables: 'pk-mix-sabzi',
