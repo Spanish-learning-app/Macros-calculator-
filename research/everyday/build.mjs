@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Everyday foods (coverage wave, 2026-12-23, MISTAKES M-18): builds
-//   app/data/foods-everyday.js     from spec-javier.mjs, spec-yusuf.mjs and spec-javier2.mjs (intl-, es-, med-)
+//   app/data/foods-everyday.js     from spec-javier.mjs, spec-yusuf.mjs, spec-javier2.mjs and spec-yusuf2.mjs (intl-, es-, med-)
 //   app/data/foods-pk-everyday.js  from spec-zainab.mjs and spec-zainab2.mjs (pk-)
 //   node research/everyday/build.mjs && node research/check-foods.mjs
 //
@@ -98,7 +98,7 @@ const lit = (v) => {
 const js = (r) => `  {\n${KEYS.filter((k) => r[k] !== undefined).map((k) => (k === 'servings' ? `    servings: [\n${r.servings.map((s) => `      ${lit(s)},`).join('\n')}\n    ],` : `    ${k}: ${lit(r[k])},`)).join('\n')}\n  },`;
 
 for (const [specs, file, what] of [
-  [['spec-javier.mjs', 'spec-yusuf.mjs', 'spec-javier2.mjs'], 'foods-everyday.js', 'Everyday foods: fruit, vegetables, drinks, snacks, sweets, cheese, meat, fish and takeaway'],
+  [['spec-javier.mjs', 'spec-yusuf.mjs', 'spec-javier2.mjs', 'spec-yusuf2.mjs'], 'foods-everyday.js', 'Everyday foods: fruit, vegetables, drinks, snacks, sweets, cheese, meat, fish and takeaway'],
   [['spec-zainab.mjs', 'spec-zainab2.mjs'], 'foods-pk-everyday.js', 'More Pakistani dishes, breads, sweets and vegetables'],
 ]) {
   const parts = await Promise.all(specs.map((spec) => import(`./${spec}`)));
