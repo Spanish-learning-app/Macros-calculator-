@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-23 22:11 UTC by Omar._
+_Last updated: 2026-12-24 02:10 UTC by Omar._
 
 ## Links
 
@@ -26,11 +26,12 @@ is anything you think should be updated, should be managed well, do it." Plan: `
 |---|---|
 | Audit of v5: 612 browser tests, 760 unit tests × 3 time zones, accessibility scan (0 violations), New Year week, Ramadan 2027 | done, all pass |
 | Own foods from a label; kitchen timers; backup file and reminder; 320 px fix; `templates.js` removed | done in code with tests (Omar), not yet published |
-| Everyday foods: fruit, vegetables, drinks, snacks (73) | done (Javier) |
-| Everyday foods: sweets, cheese, meat, fish, takeaway, sauces | in progress (Yusuf) |
-| Everyday foods: Pakistani dishes and breads | in progress (Zainab) |
-| Review of every new food (gate G19 back to 0), wrong search matches | next (Ayesha) |
-| Cross-test of the new build by the three testers, fixes | next |
+| Everyday foods: 224 written (Javier 74, Yusuf 101, Zainab 49) | done |
+| Review A: Javier's and Zainab's 123 foods, 45 corrected, 11 cooked versions added | done (Ayesha, `research/review/sprint4-a.md`) |
+| Review B: Yusuf's 101 foods and two chutneys (gate G19 back to 0) | running (second reviewer, `sprint4-b.md`) |
+| Nasreen's test: 7/10, 14 findings, 12 fixed; the backup card stays below the meals, "anda" keeps anda curry first | done (`team/feedback/sprint4-nasreen.md`) |
+| Mariam and Bilal test a frozen copy of commit 465a476 (`team/feedback/sprint4-*.md`) | running |
+| Fix their findings; full `npm run check` and e2e; orphan check | next |
 | Offline copy, publish v6, report, dashboard | last |
 
 ## Done before

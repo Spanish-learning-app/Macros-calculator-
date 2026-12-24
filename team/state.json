@@ -1,10 +1,10 @@
 {
   "project": "Daily meal & macro calculator",
-  "status": "delivered",
-  "phase": "Delivered",
-  "sprint": 3,
-  "sprintGoal": "Make it a daily habit: protein nudges, Ramadan mode, weight trend, kam-tel, polish and a final audit.",
-  "updatedAt": "2026-10-18T17:37:25Z",
+  "status": "working",
+  "phase": "Sprint 4",
+  "sprint": 4,
+  "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
+  "updatedAt": "2026-12-24T02:10:24Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
@@ -21,8 +21,8 @@
   "members": {
     "omar": {
       "location": "office",
-      "status": "idle",
-      "task": "Delivered (Report #3)"
+      "status": "working",
+      "task": "Sprint 4: cross-test, fixes, publish v6"
     },
     "lena": {
       "location": "office",
@@ -32,12 +32,12 @@
     "ayesha": {
       "location": "office",
       "status": "idle",
-      "task": "Done: all 14 remaining records pass; R4 link check; cola split"
+      "task": "Sprint 4 review A done (123 foods)"
     },
     "bilal": {
       "location": "office",
-      "status": "idle",
-      "task": "Review 3 done: 8.7/10"
+      "status": "working",
+      "task": "Sprint 4 cross-test"
     },
     "hamza": {
       "location": "office",
@@ -67,7 +67,7 @@
     "nasreen": {
       "location": "office",
       "status": "idle",
-      "task": "Review 3 done: 7/10"
+      "task": "Sprint 4 test done: 7/10"
     },
     "yusuf": {
       "location": "office",
@@ -76,18 +76,34 @@
     },
     "mariam": {
       "location": "office",
-      "status": "idle",
-      "task": "Re-check done: all 6 fixed, 9/10"
+      "status": "working",
+      "task": "Sprint 4 cross-test"
     }
   },
-  "inFlight": [],
+  "inFlight": [
+    {
+      "who": "ayesha-second",
+      "task": "Review Yusuf's 101 foods + 2 chutneys, stamp in reviewed.mjs, write research/review/sprint4-b.md",
+      "model": "opus"
+    },
+    {
+      "who": "mariam",
+      "task": "Cross-test on a frozen copy, team/feedback/sprint4-mariam.md",
+      "model": "sonnet"
+    },
+    {
+      "who": "bilal",
+      "task": "Cross-test on a frozen copy, team/feedback/sprint4-bilal.md",
+      "model": "sonnet"
+    }
+  ],
   "checkIn": {
     "triggerId": "trig_01YYGtucaaFW4EKznQzbesAG",
     "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
-    "enabled": false
+    "enabled": true
   },
   "appName": "Katori",
-  "next": "See team/STATUS.md (Next, and Not in the app yet O1-O16).",
+  "next": "See team/STATUS.md (Sprint 4 table).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",
@@ -144,6 +160,10 @@
     {
       "at": "2026-10-17T05:10:44Z",
       "result": "5 check-ins (01:09-05:10 UTC) read at reset. Boss ordered a HOLD (weekly usage 89%). Routine disabled, partial work committed, no agents started."
+    },
+    {
+      "at": "2026-12-24T02:10:24Z",
+      "result": "4 check-ins (23:09-02:09 UTC) delivered after the usage pause. Inbox: nothing new. Second reviewer, Mariam and Bilal continued from where they stopped. Push still refused (403)."
     }
   ],
   "pauses": [
