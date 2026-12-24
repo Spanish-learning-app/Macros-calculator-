@@ -33,8 +33,20 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     (`research/everyday/coverage.mjs`) must pass; add a line whenever a search disappoints. (M-18)
 14. **Run `npm run check` after every commit, tooling included,** and run a command from a clean
     checkout before telling the Boss it works. (M-19)
+15. **Test the app the way it lives on a phone:** two tabs, a page left open for a day, no internet,
+    the Back button, and changing something that old days point at. (M-21)
 
 ## Log
+
+### M-21 · 2026-12-24 (found by Bilal and Mariam, Sprint 4 test) · Lena, Omar · The diary could lose or change what was logged
+- **What happened:** three faults were live in v5 since October.
+  - With two tabs open, the one opened first saved its old diary over the newer one: a logged banana was gone.
+  - Editing the oil in your own recipe changed last week's days too, without a word.
+  - The Week average mixed in planned food, so a week with four planned boxes showed 684 kcal.
+  - A screen opened without internet said "coming in Sprint 1", our own note from October.
+- **Root cause:** every test used one tab, one visit and a working connection. "Entries follow the live food" was right for our corrections and wrong for a person's own recipe, and nobody asked which.
+- **Fix:** tabs take over each other's saves; a recipe change asks "Keep past days / Change them too"; the average counts eaten food only; the other screens load ahead and an honest message replaces the note. Tests: `sprint4.spec.js`, `sprint4.test.js`.
+- **Rule:** standing rule 15.
 
 ### M-20 · 2026-12-23 (found by Ayesha, review) · Javier, Zainab · A dish record that was not the dish it is named after
 - **What happened:** "paneer" came from a USDA survey row that is really boiled-down milk (22.5 g carbs; real paneer has about 4.5 g), and "palak paneer" from one made with cottage cheese (101 kcal instead of 168). 45 of the 123 records she read needed a correction.

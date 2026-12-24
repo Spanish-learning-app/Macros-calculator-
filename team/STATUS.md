@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-24 02:10 UTC by Omar._
+_Last updated: 2026-12-24 02:29 UTC by Omar._
 
 ## Links
 
@@ -28,10 +28,14 @@ is anything you think should be updated, should be managed well, do it." Plan: `
 | Own foods from a label; kitchen timers; backup file and reminder; 320 px fix; `templates.js` removed | done in code with tests (Omar), not yet published |
 | Everyday foods: 224 written (Javier 74, Yusuf 101, Zainab 49) | done |
 | Review A: Javier's and Zainab's 123 foods, 45 corrected, 11 cooked versions added | done (Ayesha, `research/review/sprint4-a.md`) |
-| Review B: Yusuf's 101 foods and two chutneys (gate G19 back to 0) | running (second reviewer, `sprint4-b.md`) |
-| Nasreen's test: 7/10, 14 findings, 12 fixed; the backup card stays below the meals, "anda" keeps anda curry first | done (`team/feedback/sprint4-nasreen.md`) |
-| Mariam and Bilal test a frozen copy of commit 465a476 (`team/feedback/sprint4-*.md`) | running |
-| Fix their findings; full `npm run check` and e2e; orphan check | next |
+| Review B: Yusuf's 101 foods and two chutneys (gate G19 back to 0) | done (second reviewer, `sprint4-b.md`: 32 corrected) |
+| Nasreen 7/10: 14 findings, 12 fixed; the backup card stays below the meals, "anda" keeps anda curry first | done (`team/feedback/sprint4-nasreen.md`) |
+| Mariam 7/10: Week average counted planned food, scaled recipe amounts, freeze advice, reheat line, Spanish words | fixed with tests (`team/feedback/sprint4-mariam.md`) |
+| Bilal 6/10: two tabs lost entries, a recipe edit changed past days, screens failed offline, Back, focus, limits | fixed with tests (`team/feedback/sprint4-bilal.md`) |
+| Search: ignores amounts, shows the closest food, about 200 extra Spanish and everyday words (`app/data/search-words.js`) | done in code |
+| "How we worked this out" under the targets (setup and Profile) | done in code |
+| Second food wave from the search audit (`team/briefs/s4-wave2.md`): Javier and Zainab, then Ayesha reviews | running |
+| Full `npm run check`, browser tests, accessibility, orphan check | next |
 | Offline copy, publish v6, report, dashboard | last |
 
 ## Done before
