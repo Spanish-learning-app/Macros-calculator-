@@ -38,6 +38,12 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 
 ## Log
 
+### M-22 · 2026-12-24 (found by Omar, small-screen sweep) · Lena, Omar · The kitchen timer covered the food list
+- **What happened:** with a timer running, its strip floated in the middle of the Add food sheet, on top of the second result. On a 320 px phone the first food could not be opened. In step mode, a long step on that phone could not be scrolled from the keyboard. Neither was published.
+- **Root cause:** the strip was placed for the main page (above the navigation) and only looked at there. The new feature was tested with nothing else open.
+- **Fix:** inside a card or sheet the timers are its last row; the step text can take the focus when it scrolls, and each step starts at its top. Tests in `sprint4.spec.js`.
+- **Rule:** something that floats over the app is looked at on every screen it can meet: page, sheet, card and step mode, at 320 px.
+
 ### M-21 · 2026-12-24 (found by Bilal and Mariam, Sprint 4 test) · Lena, Omar · The diary could lose or change what was logged
 - **What happened:** three faults were live in v5 since October.
   - With two tabs open, the one opened first saved its old diary over the newer one: a logged banana was gone.

@@ -464,3 +464,22 @@ test.describe('Bilal, Sprint 4', () => {
     expect(await row.innerText()).toBe(before);
   });
 });
+
+test('step mode on a small screen: long text scrolls from the keyboard, and the next step starts at its top', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await open(page, '#/prep');
+  await page
+    .locator('[data-food-id="med-moroccan-chicken-couscous-box"]')
+    .getByTestId('library-method')
+    .click();
+  await page.getByTestId('method-steps-open').click();
+  const text = page.getByTestId('stepper-text');
+  await expect(text).toHaveAttribute('tabindex', '0');
+  await text.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => text.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.getByTestId('stepper-next').click();
+  expect(await text.evaluate((el) => el.scrollTop)).toBe(0);
+});

@@ -633,6 +633,14 @@ export function openStepMode({
     }
     dialog.dataset.step = String(at);
     renderTimer();
+    reach();
+    body.scrollTop = 0; // a long step starts at its first word
+  }
+
+  /** Text longer than the screen can be scrolled from the keyboard; short text is no extra stop. */
+  function reach() {
+    if (body.scrollHeight > body.clientHeight) body.tabIndex = 0;
+    else body.removeAttribute('tabindex');
   }
 
   function go(dir) {
@@ -695,6 +703,7 @@ export function openStepMode({
   render();
   document.body.append(dialog);
   dialog.showModal();
+  reach();
   next.focus();
   return { dialog, close };
 }
