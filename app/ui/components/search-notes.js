@@ -36,6 +36,8 @@ const PORK = [
   'iberico',
   'manteca de cerdo',
   'lomo embuchado',
+  'lomo de cerdo',
+  'cinta de lomo',
   'suar',
   'sur ka gosht',
 ];
@@ -180,4 +182,81 @@ export function searchNoteText(query, { hits, halalOnly = true, hasShellfish = f
 export function closestText(query, closest) {
   const words = closest.map((w) => `“${w}”`).join(' and ');
   return `Nothing found for “${String(query).trim()}”. Closest, for ${words}:`;
+}
+
+/** Above hits that are only spelled like the query (a typo, or a food Katori does not have). */
+export function alikeText(query) {
+  return `No food is called “${String(query).trim()}”. These are spelled alike:`;
+}
+
+/**
+ * Salt, spices and water (Nasreen R3 #8): almost no kcal or protein, and Katori has no records
+ * for most of them, so a search found "Butter (salted)" for salt and a persimmon for pani. The
+ * picker says they are not counted and shows only foods whose name is exactly the word.
+ */
+const NOT_COUNTED = new RegExp(
+  '^(?:(?:a\\s+)?(?:glass(?:es)?|cups?|pinch(?:es)?|chutki|jug)\\s+(?:of\\s+)?)?(?:' +
+    [
+      'salt',
+      'sea salt',
+      'namak',
+      'haldi',
+      'turmeric',
+      'zeera',
+      'jeera',
+      'cumin',
+      'cumin seeds?',
+      'ground cumin',
+      'garam masala',
+      'masala',
+      'spices?',
+      'lal mirch',
+      'red chill?i powder',
+      'chill?i powder',
+      'mirch powder',
+      'kali mirch',
+      'black pepper',
+      'dhania powder',
+      'coriander powder',
+      'ground coriander',
+      'coriander seeds?',
+      'bay leaf',
+      'bay leaves',
+      'tez patta',
+      'elaichi',
+      'cardamom',
+      'laung',
+      'dalchini',
+      'cinnamon',
+      'ajwain',
+      'kalonji',
+      'paprika',
+      'pimenton',
+      'oregano',
+      'water',
+      'pani',
+      'paani',
+      'baking powder',
+      'baking soda',
+      'yeast',
+      'levadura',
+      'bicarbonato',
+      'pimienta',
+      'comino',
+      'canela',
+      'curcuma',
+      'cúrcuma',
+      'especias',
+    ].join('|') +
+    ')$',
+  'i',
+);
+
+/** @param {string} query the search words (amount already taken off) */
+export function isNotCounted(query) {
+  return NOT_COUNTED.test(
+    String(query ?? '')
+      .trim()
+      .replace(/\s+/g, ' '),
+  );
 }

@@ -156,7 +156,9 @@ export function foodKind(food) {
 const COOKED_GROUPS = new Set(['meat-fish', 'dry-staple']); // eaten cooked, sold raw or dry
 const COOKED_VEG = /\b(potato|broccoli|courgette|cassava|frozen)\b/i; // the rest are salad too
 const UNCOOKED_STATE = /\b(raw|dry|uncooked|before cooking)\b/i;
-const NOT_UNCOOKED = /\b(cooked|dry heat|dry packet|ready to eat|no cooking)\b/i;
+// Flour has no cooked record of its own to come first ("harina" is flour, not a bread).
+const NOT_UNCOOKED =
+  /\b(cooked|dry heat|dry packet|ready to eat|no cooking|flour|starch|semolina|suji)\b/i;
 
 /**
  * True for a raw or dry record of a food people eat cooked (Sprint 4): dry quinoa, raw prawns. A
@@ -492,8 +494,9 @@ function withoutAmount(words) {
  * - when nothing matches, shop words go ("skyr Hacendado"), then one word at a time ("arroz
  *   blanco" -> "arroz"), and only a food that carries the rest as a name or at its start counts.
  *   `closest` then holds the words that were used: the UI must say these are the closest foods.
+ * `alike` is true when every hit is only spelled like the query: the UI says that too.
  * With `fuzzy: false` (a pork or alcohol word) nothing is relaxed.
- * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null }}
+ * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null, alike?: boolean }}
  */
 export function searchClosest(index, query, options = {}) {
   const run = (text, more = {}) => searchFoods(index, text, { ...options, ...more });
@@ -507,7 +510,9 @@ export function searchClosest(index, query, options = {}) {
     if (plain.hits.length) found = plain;
   }
   if (found.hits.length || found.hidden.length || options.fuzzy === false) {
-    return { ...found, closest: null };
+    // Only look-alikes ("poha" finds apple's "poma"): the UI must not pass them off as the food.
+    const alike = found.hits.length > 0 && found.hits.every((x) => x.tier === 'fuzzy');
+    return { ...found, closest: null, alike };
   }
 
   // Said back in the person's own spelling ("cream cheese", not the folded "cream chise").

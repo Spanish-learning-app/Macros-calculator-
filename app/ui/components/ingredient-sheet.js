@@ -6,7 +6,7 @@ import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl } from './icons.js';
 import { halalChip, estimateBadge, rowName, fullNameLine } from './food-bits.js';
 import { openPortionPicker } from './portion-picker.js';
-import { closestText, searchNoteText } from './search-notes.js';
+import { alikeText, closestText, isNotCounted, searchNoteText } from './search-notes.js';
 import {
   fmtKcal,
   fmtGrams,
@@ -147,69 +147,6 @@ export function rankIngredients(foods) {
     .map((food, i) => ({ food, i, r: ingredientRank(food) }))
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .map((x) => x.food);
-}
-
-/**
- * Salt, spices and water (Nasreen R3 #8): almost no kcal or protein, and Katori has no records
- * for most of them, so a search found "Butter (salted)" for salt and a persimmon for pani. The
- * picker says they are not counted and shows only foods whose name is exactly the word.
- */
-const NOT_COUNTED = new RegExp(
-  '^(?:(?:a\\s+)?(?:glass(?:es)?|cups?|pinch(?:es)?|chutki|jug)\\s+(?:of\\s+)?)?(?:' +
-    [
-      'salt',
-      'sea salt',
-      'namak',
-      'haldi',
-      'turmeric',
-      'zeera',
-      'jeera',
-      'cumin',
-      'cumin seeds?',
-      'ground cumin',
-      'garam masala',
-      'masala',
-      'spices?',
-      'lal mirch',
-      'red chill?i powder',
-      'chill?i powder',
-      'mirch powder',
-      'kali mirch',
-      'black pepper',
-      'dhania powder',
-      'coriander powder',
-      'ground coriander',
-      'coriander seeds?',
-      'bay leaf',
-      'bay leaves',
-      'tez patta',
-      'elaichi',
-      'cardamom',
-      'laung',
-      'dalchini',
-      'cinnamon',
-      'ajwain',
-      'kalonji',
-      'paprika',
-      'pimenton',
-      'oregano',
-      'water',
-      'pani',
-      'paani',
-      'baking powder',
-      'baking soda',
-    ].join('|') +
-    ')$',
-  'i',
-);
-
-/** @param {string} query the search words (amount already taken off) */
-export function isNotCounted(query) {
-  return NOT_COUNTED.test(
-    String(query ?? '')
-      .trim()
-      .replace(/\s+/g, ' '),
-  );
 }
 
 /**
@@ -395,6 +332,9 @@ export function openIngredientSheet({ store, rules, date, onPick, onClose = null
       note ? h('p', { class: 'help-row', 'data-testid': 'search-note', role: 'note' }, note) : null,
       found.closest && ok.length && !note
         ? h('p', { class: 'empty-note', 'data-testid': 'closest' }, closestText(q, found.closest))
+        : null,
+      found.alike && ok.length && !note
+        ? h('p', { class: 'empty-note', 'data-testid': 'alike' }, alikeText(q))
         : null,
       ok.length
         ? h(

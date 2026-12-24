@@ -24,7 +24,7 @@ import { openPortionPicker } from './portion-picker.js';
 import { openMyFoodForm } from './my-food-form.js';
 import { boxWord } from './prep-bits.js';
 import { normalize, foodKind } from '../../core/search.js';
-import { closestText, searchNoteText } from './search-notes.js';
+import { alikeText, closestText, isNotCounted, searchNoteText } from './search-notes.js';
 import {
   fmtKcal,
   fmtGrams,
@@ -413,10 +413,15 @@ export function createAddSheet(props) {
       halalOnly: store.settings().halalOnly,
       hasShellfish,
     });
+    const spice = isNotCounted(q) && !found.hits.some((hit) => hit.tier === 'exact');
     const help = isTasteQuery(q)
       ? h('p', { class: 'help-row', 'data-testid': 'taste-help', role: 'note' }, TASTE_HELP)
-      : noteText
-        ? h('p', { class: 'help-row', 'data-testid': 'search-note', role: 'note' }, noteText)
+      : noteText || spice
+        ? h(
+            'p',
+            { class: 'help-row', 'data-testid': 'search-note', role: 'note' },
+            noteText ?? 'Salt and spices have next to no kcal, so there is no need to add them.',
+          )
         : null;
     const list = h(
       'section',
@@ -424,6 +429,9 @@ export function createAddSheet(props) {
       help,
       found.closest && !help
         ? h('p', { class: 'empty-note', 'data-testid': 'closest' }, closestText(q, found.closest))
+        : null,
+      found.alike && !help
+        ? h('p', { class: 'empty-note', 'data-testid': 'alike' }, alikeText(q))
         : null,
       shown.length
         ? h(

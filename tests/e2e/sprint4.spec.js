@@ -490,3 +490,21 @@ test('About says which version this is and what is new', async ({ page }) => {
   await expect(card.getByRole('heading', { level: 3 })).toHaveText(/^Version \d+$/);
   await expect(card).toContainText('New food from a label');
 });
+
+test('search is honest: look-alikes say so, salt needs no logging, a real word has no such line', async ({
+  page,
+}) => {
+  await open(page, '#/day');
+  await page.locator('.fab').click();
+  const sheet = page.getByTestId('add-sheet');
+  const box = sheet.getByRole('searchbox');
+  await box.fill('poha');
+  await expect(sheet.getByTestId('alike')).toHaveText(
+    'No food is called “poha”. These are spelled alike:',
+  );
+  await box.fill('salt');
+  await expect(sheet.getByTestId('search-note')).toContainText('no need to add them');
+  await box.fill('vegetables');
+  await expect(sheet.getByTestId('food-row').first()).toContainText('Mixed sabzi');
+  await expect(sheet.getByTestId('alike')).toHaveCount(0);
+});

@@ -15,7 +15,7 @@ import {
   pluralWord,
   effortText,
 } from '../../../app/ui/components/prep-bits.js';
-import { isNotCounted } from '../../../app/ui/components/ingredient-sheet.js';
+import { isNotCounted } from '../../../app/ui/components/search-notes.js';
 import { mealWords } from '../../../app/ui/components/prep-plans.js';
 import { refersToDone, timeNoteOf, planAheadOf } from '../../../app/ui/components/recipe-method.js';
 import { suggestionText } from '../../../app/ui/components/weight-bits.js';

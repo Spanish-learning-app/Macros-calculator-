@@ -264,3 +264,30 @@ test('Back closes the card on top and stays on the screen; the app itself still 
   assert.deepEqual(seen, ['day', 'week']);
   assert.equal(cards, 1, 'a move by the app closes nothing');
 });
+
+test('search: a look-alike says so, a common word finds its own food first (755-word audit)', async () => {
+  const { FOODS } = await import('../../../app/data/index.js');
+  const index = buildSearchIndex(FOODS);
+  const first = (q) => searchClosest(index, q).hits[0]?.food.id;
+  // Only spelled like it: true. A real name, a start of one, or a word inside one: not.
+  for (const q of ['poha', 'gazpaccho', 'idli']) assert.equal(searchClosest(index, q).alike, true, q);
+  for (const q of ['roti', 'choc', 'melon']) assert.equal(searchClosest(index, q).alike, false, q);
+  const want = {
+    vegetables: 'pk-mix-sabzi',
+    beans: 'intl-baked-beans',
+    harina: 'intl-flour-white',
+    flour: 'intl-flour-white',
+    setas: 'intl-mushrooms-cooked',
+    zumo: 'es-zumo-naranja-natural',
+    crepes: 'intl-pancakes',
+    semolina: 'pk-suji',
+  };
+  for (const [q, id] of Object.entries(want)) assert.equal(first(q), id, q);
+});
+
+test('salt and spices are not searched for: one line says they do not count', async () => {
+  const { isNotCounted } = await import('../../../app/ui/components/search-notes.js');
+  for (const q of ['salt', 'namak', 'haldi', 'canela', 'yeast'])
+    assert.equal(isNotCounted(q), true, q);
+  for (const q of ['salted butter', 'sal', 'masala dosa']) assert.equal(isNotCounted(q), false, q);
+});

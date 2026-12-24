@@ -12,7 +12,11 @@ export default {
   'intl-bread-white': 'pan blanco, pa blanc, toast bread, pan de sandwich',
   'es-pan-bocadillo': 'bollo de pan, pa de panet',
   'med-pita-bread': 'pita bread, pitta',
-  'intl-atta-wholemeal': 'flour, wheat flour, whole wheat flour',
+  'intl-atta-wholemeal': 'whole wheat flour, harina integral',
+  'intl-flour-white': 'harina, flour, wheat flour, harina de trigo',
+  'intl-pasta-cooked': 'orzo',
+  'intl-pancakes': 'crepe, crêpe, crepes, crep',
+  'es-pan-integral': 'bran bread',
   // Eggs
   'intl-egg-boiled': 'huevo, huevos, ou, ous, ou dur, poached egg, poached eggs, huevo poché, huevos cocidos',
   'intl-egg-fried': 'huevo, huevos, huevos fritos, ous ferrats, sunny side up',
@@ -42,6 +46,12 @@ export default {
   'intl-cabbage-raw': 'red cabbage, lombarda, repollo',
   'intl-courgette-cooked': 'zucchini, calabacín a la plancha',
   'intl-salad-leaves-mixed': 'mixed leaves, ensalada verde, green salad',
+  'intl-mushrooms-cooked': 'setas, champiñones a la plancha',
+  'es-escalivada': 'vegetables, verduras asadas, roast vegetables',
+  'pk-mix-sabzi': 'vegetables, mixed vegetables',
+  'es-alubias-blancas': 'beans',
+  'intl-kidney-beans-tinned': 'beans',
+  'intl-baked-beans': 'beans',
   // Dairy
   'intl-milk-whole': 'leche, llet, milk',
   'intl-milk-lactose-free': 'leche sin lactosa, llet sense lactosa',
@@ -60,6 +70,7 @@ export default {
   'intl-cappuccino': 'flat white, capuchino, chai latte',
   'pk-cold-drink-cola': 'soft drink, refresco, cold drink',
   'intl-soda-lemon-lime': 'tónica, tonic, lemon soda, 7 up',
+  'es-zumo-naranja-natural': 'zumo, juice',
   // Pakistani
   'pk-chicken-biryani-home': 'biriyani, briyani, biryani rice',
   'pk-chicken-salan-home': 'chicken curry, salan, murgh salan, curry chicken',
