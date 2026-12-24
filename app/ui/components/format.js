@@ -74,7 +74,10 @@ export function leftOrOver(remaining) {
   if (remaining === null || remaining === undefined || !Number.isFinite(remaining)) {
     return { over: false, amount: null };
   }
-  return remaining < 0 ? { over: true, amount: -remaining } : { over: false, amount: remaining };
+  // Under half a unit over reads "0 g left", never "0 g over" (Mariam, Sprint 4).
+  if (remaining < 0)
+    return Math.round(-remaining) ? { over: true, amount: -remaining } : { over: false, amount: 0 };
+  return { over: false, amount: remaining };
 }
 
 /**
@@ -270,6 +273,12 @@ export function pluralUnit(unit, qty) {
   return words.join(' ') + unit.slice(head.length);
 }
 
+/** { amount, unit } for a label that is only a weight or volume ("100 g", "250 ml"), else null. */
+export function plainMeasure(serving) {
+  const m = /^(\d+(?:\.\d+)?) (g|ml)$/.exec(String(serving?.label ?? '').trim());
+  return m ? { amount: Number(m[1]), unit: m[2] } : null;
+}
+
 /**
  * "1½ katori", "2 medium rotis", "300 g", "3 eggs" ("per egg"), and "½ plate" or "2 × ½ plate"
  * for labels that do not name a single unit.
@@ -279,6 +288,8 @@ export function portionText(serving, qty) {
   if (!serving) return fmtQty(qty);
   if (serving.id === 'g') return `${fmtGrams(qty)} g`;
   const unit = unitName(serving);
+  const measure = plainMeasure(serving);
+  if (measure) return `${fmtGrams(measure.amount * qty)} ${measure.unit}`;
   if (!countable(serving)) return qty === 1 ? unit : `${fmtQty(qty)} × ${unit}`;
   return `${fmtQty(qty)} ${pluralUnit(unit, qty)}`;
 }

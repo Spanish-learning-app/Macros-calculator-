@@ -312,6 +312,7 @@ export function openMethodDialog({
   ingredients = [],
   ingredientsFor = null,
   note = null,
+  stepNote = note,
   action = null,
   about = null,
   stepKey = null,
@@ -337,7 +338,15 @@ export function openMethodDialog({
         : null,
       renderMethod(method, {
         note,
-        onSteps: () => openStepMode({ title, method, note, key: stepKey ?? title }),
+        onSteps: () =>
+          openStepMode({
+            title,
+            method,
+            note: stepNote,
+            weighOut: ingredientsFor ? ingredients : [],
+            weighOutFor: ingredientsFor,
+            key: stepKey ?? title,
+          }),
       }),
     ],
     actions: action
@@ -374,15 +383,23 @@ export function refersToDone(text) {
  * browser allows it. R3-A: `note` ("Amounts are for 2 boxes…") stays under the progress bar; a
  * step that says "see Done when" shows the check on its own screen; closing keeps the place for
  * `key`, and opening again starts there ("Start again" goes back to the first screen); Done at the
- * end forgets it.
+ * end forgets it. When you make another number of boxes, the first screen lists what to weigh out
+ * for them (`weighOut`, Mariam Sprint 4), so no step needs arithmetic.
  * @param {{ title: string, method: ReturnType<typeof methodOf>, note?: string|null,
- *   key?: string|null }} props
+ *   key?: string|null, weighOut?: string[], weighOutFor?: string|null }} props
  */
-export function openStepMode({ title, method, note = null, key = null }) {
+export function openStepMode({
+  title,
+  method,
+  note = null,
+  key = null,
+  weighOut = [],
+  weighOutFor = null,
+}) {
   if (!method?.steps.length) return null;
   const n = method.steps.length;
   const screens = [
-    ...(method.prep.length ? [{ kind: 'prep' }] : []),
+    ...(method.prep.length || weighOut.length ? [{ kind: 'prep' }] : []),
     ...method.steps.map((step, i) => ({ kind: 'step', step, i })),
     ...(method.doneWhen || method.boxUp || method.reheat ? [{ kind: 'finish' }] : []),
   ];
@@ -542,6 +559,14 @@ export function openStepMode({ title, method, note = null, key = null }) {
       mountChildren(
         body,
         said('Before you start'),
+        weighOut.length
+          ? h(
+              'div',
+              { class: 'stepper-part stepper-weigh', 'data-testid': 'stepper-weigh' },
+              h('h3', null, `Weigh out for ${weighOutFor}`),
+              list(weighOut),
+            )
+          : null,
         h(
           'ul',
           { class: 'stepper-list', role: 'list' },

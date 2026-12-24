@@ -59,22 +59,21 @@ export function mount(container, ctx) {
   }
 
   function weekSection() {
-    const { dates, rows, average } = store.week(date);
+    const { dates, rows, average, eatenDays } = store.week(date);
     const targets = store.targets();
     const today = store.today();
     const hideKcal = Boolean(store.settings().hideCalories);
     const logged = rows.filter((r) => r.entries > 0).length;
     // Bilal R3: planned food is not eaten food. A day is "planned" when nothing on it is eaten yet,
-    // "part planned" when some is; the average says how many of its days are only planned.
+    // "part planned" when some is. The average counts what was eaten and says what it leaves out.
     const state = (r) =>
       !r.entries || !r.planned ? 'eaten' : r.planned === r.entries ? 'planned' : 'part';
-    const plannedDays = rows.filter((r) => r.entries && state(r) === 'planned').length;
-    const avgLabel =
-      plannedDays === logged
-        ? `Average of ${logged} planned ${logged === 1 ? 'day' : 'days'} (not eaten yet): `
-        : plannedDays
-          ? `Average of ${logged} days (${plannedDays} only planned so far): `
-          : `Average of ${logged} logged ${logged === 1 ? 'day' : 'days'}: `;
+    const someToday = rows.some((r) => r.date === today && r.entries > r.planned);
+    const dayWord = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+    const avgLabel = eatenDays
+      ? `Average of ${dayWord(eatenDays)}${someToday ? ', today so far included' : ''}: `
+      : `Average of ${logged} planned ${logged === 1 ? 'day' : 'days'} (not eaten yet): `;
+    const leftOut = eatenDays > 0 && rows.some((r) => r.planned > 0);
     return h(
       'section',
       { class: 'card week-card', 'aria-labelledby': 'week-title' },
@@ -172,6 +171,13 @@ export function mount(container, ctx) {
             ]
           : 'Nothing logged this week yet.',
       ),
+      leftOut
+        ? h(
+            'p',
+            { class: 'field-help', 'data-testid': 'week-left-out' },
+            'Only food you ticked as eaten is in the average, not what is still planned.',
+          )
+        : null,
     );
   }
 

@@ -893,7 +893,19 @@ export function createStore({
         ...r,
         planned: day(r.date).entries.filter((e) => e.status === 'planned').length,
       }));
-      return { dates, rows, average: averageTotals(rows) };
+      // The average is of food eaten (Mariam, Sprint 4): a planned box for Friday is not in it. A week
+      // with nothing eaten yet shows what its plan would average.
+      const eatenRows = dates
+        .map((iso) => {
+          const d = day(iso);
+          return {
+            entries: d.entries.filter((e) => e.status === 'eaten').length,
+            total: dayTotals(d, index(), { include: 'eaten' }).total,
+          };
+        })
+        .filter((r) => r.entries > 0);
+      const eatenDays = eatenRows.length;
+      return { dates, rows, average: averageTotals(eatenDays ? eatenRows : rows), eatenDays };
     },
     food,
     variants: (foodId) => variantsOf(requireFood(foodId), index()),

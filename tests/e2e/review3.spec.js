@@ -424,7 +424,7 @@ test.describe('Week view tells planned from eaten (Bilal R3 a)', () => {
       'Average of 5 planned days (not eaten yet)',
     );
 
-    // Tick one of Monday's meals: Monday is now partly planned, the average says how many are only planned.
+    // Tick one of Monday's meals: Monday is now partly planned, the average counts that meal only.
     await page.goto('/#/day/2026-10-19');
     await ui
       .entries(ui.slot(page, 'breakfast'))
@@ -439,9 +439,9 @@ test.describe('Week view tells planned from eaten (Bilal R3 a)', () => {
     await page.goto('/#/week');
     expect((await states())[0]).toBe('part');
     await expect(ui.weekRows(page).first().getByTestId('week-planned')).toHaveText('Part planned');
-    await expect(page.getByTestId('week-average')).toContainText(
-      'Average of 5 days (4 only planned so far)',
-    );
+    // The average is of the eaten meal only, and says what it leaves out (Mariam, Sprint 4).
+    await expect(page.getByTestId('week-average')).toContainText('Average of 1 day');
+    await expect(page.getByTestId('week-left-out')).toContainText(/ticked as eaten/);
   });
 });
 

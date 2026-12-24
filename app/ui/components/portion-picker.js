@@ -21,6 +21,7 @@ import {
   servingOf,
   defaultServingOf,
   portionNutrients,
+  plainMeasure,
 } from './format.js';
 
 const FRACTIONS = [0.5, 1, 1.5, 2];
@@ -232,6 +233,7 @@ export function openPortionPicker(props) {
         error,
       ),
       preview,
+      props.extra ?? null,
       slotSelect
         ? h(
             'label',
@@ -445,7 +447,7 @@ export function openPortionPicker(props) {
         : { ...scaledSnapshot(entry, qty), grams: null };
       const serving = food ? servingOf(food, servingId) : null;
       const what =
-        food && serving && servingId !== 'g'
+        food && serving && servingId !== 'g' && !plainMeasure(serving)
           ? `${fmtQty(qty)} ${pluralUnit(unitName(serving), qty)} = `
           : '';
       preview.replaceChildren(

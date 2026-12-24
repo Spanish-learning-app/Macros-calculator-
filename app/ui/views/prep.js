@@ -41,6 +41,7 @@ import {
   halalSwapOf,
   halalSwapNoteOf,
   amountsText,
+  stepsForText,
   lightCookingLine,
   jobMinutesText,
   boxSafetyLines,
@@ -161,13 +162,13 @@ export function mount(container, ctx) {
   }
 
   /** "Amounts are for 4 boxes." and, for another number, how to scale (the steps keep the recipe's). */
-  function amountsNote(recipeId, boxes = null) {
+  function amountsNote(recipeId, boxes = null, text = amountsText) {
     const food = store.food(recipeId);
     const r = recipeOf(recipeId);
     if (!food || !r) return null;
     const base = baseBoxes(recipeId);
     if (store.recipe(recipeId)?.potKatori && (!boxes || boxes === base)) return null;
-    return amountsText(base, boxes ?? base, boxWord(food, rules));
+    return text(base, boxes ?? base, boxWord(food, rules));
   }
 
   function showMethod(recipeId, { cook = false, boxes = null } = {}) {
@@ -180,7 +181,8 @@ export function mount(container, ctx) {
       method,
       ingredients: ingredientLines(recipeId, scaled),
       ingredientsFor: scaled ? plural(scaled, boxWord(food, rules)) : null,
-      note: amountsNote(recipeId, scaled),
+      note: amountsNote(recipeId, scaled, stepsForText),
+      stepNote: amountsNote(recipeId, scaled),
       stepKey: recipeId,
       action: cook
         ? { label: `${cookVerb(recipeId)} a batch`, onSelect: () => openCook(recipeId) }
@@ -378,14 +380,20 @@ export function mount(container, ctx) {
     const block = renderMethod(method, {
       heading: false,
       note: amountsNote(recipeId),
-      onSteps: () =>
+      onSteps: () => {
+        const n = boxesNow();
+        const other = n !== baseBoxes(recipeId);
         openStepMode({
           title: displayName(food),
           method,
-          note: amountsNote(recipeId, boxesNow()),
+          note: amountsNote(recipeId, n),
+          weighOut: other ? ingredientLines(recipeId, n) : [],
+          weighOutFor: other ? plural(n, boxWord(food, rules)) : null,
           key: recipeId,
-        }),
+        });
+      },
     });
+    const blockNote = block.querySelector('.method-note');
     const details = h(
       'details',
       {
@@ -406,6 +414,7 @@ export function mount(container, ctx) {
     function renderNeed() {
       const n = boxesNow();
       const lines = ingredientLines(recipeId, n);
+      if (blockNote) setText(blockNote, amountsNote(recipeId, n, stepsForText) ?? '');
       mountChildren(
         need,
         lines.length && method.kind !== 'text'
@@ -556,7 +565,7 @@ export function mount(container, ctx) {
       } else if (result.warning === 'past-use-by') {
         batchNotes.set(
           batch.id,
-          `Added to ${where}. That fridge ${word} is past its use-by by then: freeze it, or eat it sooner.`,
+          `Added to ${where}. That fridge ${word} is past its use-by by then: ${plan.freezable ? 'freeze it, or eat it sooner' : 'eat it sooner, or make it again nearer the day (it does not freeze well)'}.`,
         );
       } else {
         batchNotes.set(batch.id, `Added a ${word} to ${where}.`);

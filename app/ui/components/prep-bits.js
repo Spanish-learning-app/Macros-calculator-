@@ -73,6 +73,15 @@ export function amountsText(base, boxes, word) {
   return `${head} You are making ${plural(boxes, word)}: use ${use}.`;
 }
 
+/**
+ * The line under a list that is already scaled (Mariam, Sprint 4: "Amounts are for 4 boxes" under
+ * the amounts for 3). The steps keep the recipe's own amounts, so it says where to look.
+ */
+export function stepsForText(base, boxes, word) {
+  if (!(boxes > 0) || boxes === base) return `Amounts are for ${plural(base, word)}.`;
+  return `The steps are written for ${plural(base, word)}. You are making ${boxes}: weigh out the amounts listed above, then follow the steps.`;
+}
+
 /** "1 box", "4 boxes". */
 export function plural(n, word) {
   return `${n} ${n === 1 ? word : pluralWord(word)}`;

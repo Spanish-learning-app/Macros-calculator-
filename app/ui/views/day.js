@@ -506,6 +506,19 @@ export function mount(container, ctx) {
     });
   }
 
+  /** How to warm a planned box, where you tap it at lunch time (Mariam, Sprint 4). */
+  function reheatNote(recipeId) {
+    const recipe = store.library().find((l) => l.food.id === recipeId)?.recipe;
+    const text = recipe?.method?.reheat;
+    if (!text) return null;
+    return h(
+      'section',
+      { class: 'picker-reheat', 'data-testid': 'entry-reheat' },
+      h('h3', { class: 'field-label' }, 'When you eat it'),
+      h('p', null, text),
+    );
+  }
+
   function editEntry(entry) {
     const food = entry.foodId ? store.food(entry.foodId) : null;
     openPortionPicker({
@@ -518,6 +531,7 @@ export function mount(container, ctx) {
       slot: entry.slot,
       date,
       mode: 'edit',
+      extra: entry.boxRef && entry.status !== 'eaten' ? reheatNote(entry.foodId) : null,
       onSave: ({ foodId, servingId, qty, slot }) => {
         if (food && foodId && foodId !== food.id) store.switchVariant(date, entry.id, foodId);
         const patch = { slot };
