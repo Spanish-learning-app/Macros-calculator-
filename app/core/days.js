@@ -91,9 +91,12 @@ function snapshotFor(food, servingId, qty) {
   return { name: food.name, grams, ...nutrientsForGrams(food, grams) };
 }
 
-/** The live food of an entry, or null for a quick add or a food missing from the index. */
+/**
+ * The live food of an entry, or null for a quick add, a food missing from the index, or an entry
+ * that keeps its own numbers (`kept`, see keepEntryNumbers).
+ */
 function liveFood(entry, foodIndex) {
-  if (entry.foodId == null || !foodIndex) return null;
+  if (entry.foodId == null || entry.kept || !foodIndex) return null;
   return foodIndex.get(entry.foodId) ?? null;
 }
 
@@ -205,6 +208,20 @@ export function entryGrams(entry, foodIndex) {
   return Number.isFinite(entry.snapshot?.grams) ? entry.snapshot.grams : null;
 }
 
+/**
+ * The entry with today's numbers written into its snapshot and `kept: true`: a later change of its
+ * recipe no longer changes it. Choosing another portion unit takes the new numbers.
+ * @param {Entry} entry @param {Map<string, Food>} foodIndex the index before the change
+ * @returns {Entry}
+ */
+export function keepEntryNumbers(entry, foodIndex) {
+  const food = liveFood(entry, foodIndex);
+  if (!food) return entry;
+  const grams = entryGrams(entry, foodIndex);
+  const snapshot = { name: food.name, grams, ...entryNutrients(entry, foodIndex) };
+  return { ...entry, snapshot, kept: true };
+}
+
 /** Appends. Throws if an entry with the same id exists. @param {Day} day @param {Entry} entry @returns {Day} */
 export function addEntry(day, entry) {
   checkDay(day);
@@ -233,7 +250,9 @@ function patchedEntry(entry, patch, foodIndex) {
   if (patch.servingId !== undefined) next.servingId = patch.servingId;
   if (patch.qty === undefined && patch.servingId === undefined) return next;
 
-  const food = liveFood(entry, foodIndex);
+  // Kept numbers belong to the portion unit they were eaten in; another unit starts afresh.
+  if (next.kept && next.servingId !== entry.servingId) delete next.kept;
+  const food = liveFood(next, foodIndex);
   if (food) {
     next.snapshot = snapshotFor(food, next.servingId, next.qty);
     return next;
@@ -299,13 +318,15 @@ export function switchEntryFood(entry, newFood, foodIndex) {
     servingId = GRAMS;
     qty = grams;
   }
-  return {
+  const next = {
     ...entry,
     foodId: newFood.id,
     servingId,
     qty,
     snapshot: snapshotFor(newFood, servingId, qty),
   };
+  delete next.kept;
+  return next;
 }
 
 /** Tick a whole meal. @param {Day} day @param {SlotId} slot @param {'planned'|'eaten'} status @returns {Day} */

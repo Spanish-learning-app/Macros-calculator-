@@ -104,13 +104,16 @@ function createLabLoader(store) {
 }
 
 /**
- * Fetch and parse the Lab modules once the first screen is up and the page is idle, without
+ * Fetch and parse the Lab modules and the other screens once the first screen is up and the page is idle, without
  * handing them to the store (no re-render under the person's fingers), so Prep opens at once.
  */
 function warmLabWhenIdle() {
   const warm = () => {
     import('./data/recipes-mealprep.js').catch(() => {});
     import('./data/plans-mealprep.js').catch(() => {});
+    // The other screens too, so every tab still opens if the internet drops (Bilal, Sprint 4).
+    for (const name of new Set(Object.values(VIEW_FOR_ROUTE)))
+      import(`./ui/views/${name}.js`).catch(() => {});
   };
   // A second after the first screen, then at the next idle moment (Safari has no idle callback).
   setTimeout(() => {
@@ -246,7 +249,7 @@ function createViewHost(shell, ctx) {
     try {
       mod = await import(`./ui/views/${name}.js`);
     } catch (error) {
-      console.warn(`Katori: view "${name}" is not built yet.`, error);
+      console.warn(`Katori: view "${name}" could not be loaded.`, error);
     }
     if (mine !== token) return; // a newer route won the race
     current.handle?.unmount();
@@ -254,9 +257,7 @@ function createViewHost(shell, ctx) {
     // A new tab opens at its top (the Day view may have scrolled itself to the current meal).
     window.scrollTo({ top: 0, behavior: 'instant' });
     try {
-      current.handle = mod?.mount
-        ? mod.mount(shell.view, ctx)
-        : placeholder(shell.view, `The ${name} screen is coming in Sprint 1.`);
+      current.handle = mod?.mount ? mod.mount(shell.view, ctx) : offline(route);
       current.handle.update(route);
     } catch (error) {
       console.error(`Katori: view "${name}" failed to start.`, error);
@@ -264,13 +265,46 @@ function createViewHost(shell, ctx) {
     }
   }
 
+  /** A screen that could not be fetched: almost always no internet. Says so and offers a retry. */
+  function offline(route) {
+    const retry = el('button', { type: 'button', class: 'btn btn-secondary' }, 'Try again');
+    retry.addEventListener('click', () => {
+      current = { name: null, handle: null };
+      show(route);
+    });
+    shell.view.replaceChildren(
+      el(
+        'div',
+        { class: 'card', 'data-testid': 'view-offline' },
+        el(
+          'p',
+          {},
+          'This screen could not load. Check your internet connection. Your diary is safe on this device.',
+        ),
+        retry,
+      ),
+    );
+    return { update() {}, unmount() {} };
+  }
+
   return { show };
+}
+
+/**
+ * Closes the dialog on top, as Escape would. False when none is open, or when the top one is the
+ * add sheet: that one is a page of its own (#/day/…/add/…) and Back leaves it.
+ */
+function closeTopDialog() {
+  const top = [...document.querySelectorAll('dialog[open]')].at(-1);
+  if (!top || top.dataset.testid === 'add-sheet') return false;
+  if (top.dispatchEvent(new Event('cancel', { cancelable: true }))) top.close();
+  return true;
 }
 
 // ------------------------------------------------------------------ boot
 
 async function boot() {
-  const router = createRouter(window);
+  const router = createRouter(window, { closeTop: closeTopDialog });
   const shell = renderShell(document.getElementById('app'), router);
   placeholder(shell.view, 'Loading…');
   // Tabs follow the hash from the first moment, even if the app cannot start below.
@@ -305,7 +339,12 @@ async function boot() {
   window.addEventListener('pagehide', () => store.flush());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') store.flush();
+    else store.syncFromStorage();
   });
+  // Two tabs (Bilal, Sprint 4): the browser tells this one when the other saves; a page that was
+  // frozen or came back from the back/forward cache checks for itself.
+  window.addEventListener('storage', () => store.syncFromStorage());
+  window.addEventListener('pageshow', () => store.syncFromStorage());
 
   const views = createViewHost(shell, { store, router, rules: data.rules });
   const lab = createLabLoader(store);
@@ -346,8 +385,17 @@ async function boot() {
 
   router.subscribe(route);
   await route(router.current());
+  // Left open past the start of a new day: the screen moves on by itself (Bilal, Sprint 4).
+  let day = store.today();
+  const rollOver = () => {
+    if (store.today() === day) return;
+    day = store.today();
+    route(router.current());
+  };
+  setInterval(rollOver, 30_000);
+  document.addEventListener('visibilitychange', rollOver);
   restoreTimers();
-  if (!lab.started) warmLabWhenIdle();
+  warmLabWhenIdle();
 }
 
 boot();

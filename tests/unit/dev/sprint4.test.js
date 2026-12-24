@@ -11,6 +11,9 @@ import {
 import { targetMathLines } from '../../../app/ui/components/target-math.js';
 import { computeTargets } from '../../../app/core/targets.js';
 import { FOODS, RULES } from '../../../app/data/index.js';
+import { createStore } from '../../../app/ui/store.js';
+import { createPersistence, defaultData } from '../../../app/core/storage.js';
+import { createRouter } from '../../../app/ui/router.js';
 import { canTime, clockText } from '../../../app/ui/components/cook-timers.js';
 
 const REAL_INDEX = buildSearchIndex(FOODS);
@@ -140,4 +143,124 @@ test('targets: the explanation uses the numbers of the calculation', () => {
   assert.match(explain({ ...me, bodyFatPct: 18 })[0], /Katch-McArdle/);
   assert.match(explain(me, { overrides: { kcal: 2000 } }).at(-1), /you typed yourself/);
   assert.deepEqual(targetMathLines({ result: null, profile: null, rules: RULES }), []);
+});
+
+/** A store on a shared pretend localStorage, saving at once: two of them are two tabs. */
+function tabOn(box, now = '2026-12-23T13:00:00') {
+  let n = 0;
+  const tab = Math.random().toString(36).slice(2);
+  return createStore({
+    persistence: createPersistence({
+      getItem: (k) => box[k] ?? null,
+      setItem: (k, v) => {
+        box[k] = v;
+      },
+      removeItem: (k) => {
+        delete box[k];
+      },
+    }),
+    rules: RULES,
+    foods: FOODS,
+    now: () => new Date(now),
+    makeId: () => `${tab}-${(n += 1)}`,
+    timers: { set: (fn) => (fn(), 1), clear: () => {} },
+  });
+}
+const newBox = () => ({ 'mmc.v1': JSON.stringify(defaultData()) });
+const names = (store) => store.day(today).entries.map((e) => e.foodId);
+
+test('two tabs: a tab takes over what the other saved, and nothing is lost', () => {
+  const box = newBox();
+  const a = tabOn(box);
+  const b = tabOn(box);
+  b.addFood({ date: today, slot: 'dinner', foodId: 'intl-banana' });
+  assert.equal(a.syncFromStorage(), true);
+  assert.equal(a.syncFromStorage(), false, 'nothing new the second time');
+  a.addFood({ date: today, slot: 'lunch', foodId: 'pk-roti' });
+  b.syncFromStorage();
+  assert.deepEqual(names(b), ['intl-banana', 'pk-roti']);
+  assert.deepEqual(names(tabOn(box)), ['intl-banana', 'pk-roti']);
+  delete box['mmc.v1'];
+  assert.equal(b.syncFromStorage(), false, 'an emptied browser store never wipes an open tab');
+  box['mmc.v1'] = '{broken';
+  assert.equal(b.syncFromStorage(), false, 'nor does a damaged one');
+  assert.equal(names(b).length, 2);
+});
+
+test('a changed recipe: past days are kept or changed, as the person says', () => {
+  const oil = FOODS.find((f) => f.id === 'intl-cooking-oil');
+  assert.ok(oil);
+  const draft = (id, grams) => ({
+    id,
+    name: 'My karahi',
+    boxes: 4,
+    ingredients: [
+      { foodId: 'intl-chicken-breast-raw', servingId: 'g', qty: 600 },
+      { foodId: oil.id, servingId: 'g', qty: grams },
+    ],
+  });
+  const make = () => {
+    const store = tabOn(newBox());
+    const id = store.saveRecipe(draft(undefined, 40));
+    store.addFood({ date: '2026-12-22', slot: 'lunch', foodId: id, qty: 1.5 });
+    store.addFood({ date: '2026-12-24', slot: 'lunch', foodId: id });
+    return { store, id };
+  };
+  const kcal = (store, date) => store.totals(date).all.total.kcal;
+  const kept = make();
+  const before = kcal(kept.store, '2026-12-22');
+  const planned = kcal(kept.store, '2026-12-24');
+  assert.equal(kept.store.recipePastDays(draft(kept.id, 40)), 0, 'nothing changes, nothing asked');
+  assert.equal(kept.store.recipePastDays(draft(kept.id, 80)), 1, 'the planned day does not count');
+  kept.store.saveRecipe(draft(kept.id, 80), { keepPast: true });
+  assert.equal(kcal(kept.store, '2026-12-22'), before);
+  assert.ok(kcal(kept.store, '2026-12-24') > planned + 80, 'planned food follows the recipe');
+  const [entry] = kept.store.day('2026-12-22').entries;
+  kept.store.updateEntry('2026-12-22', entry.id, { servingId: entry.servingId, qty: 3 });
+  assert.ok(
+    Math.abs(kcal(kept.store, '2026-12-22') - before * 2) < 1e-6,
+    'twice as much of the old',
+  );
+  assert.equal(kept.store.recipePastDays(draft(kept.id, 20)), 1);
+  kept.store.updateEntry('2026-12-22', entry.id, { servingId: 'g', qty: 100 });
+  assert.equal(kept.store.day('2026-12-22').entries[0].kept, undefined, 'grams start afresh');
+
+  const changed = make();
+  changed.store.saveRecipe(draft(changed.id, 80));
+  assert.ok(kcal(changed.store, '2026-12-22') > before + 100);
+});
+
+test('Back closes the card on top and stays on the screen; the app itself still moves', () => {
+  const on = {};
+  const pushed = [];
+  const win = {
+    location: { hash: '#/day/2026-12-23/add/lunch' },
+    history: {
+      pushState: (_s, _t, hash) => {
+        pushed.push(hash);
+        win.location.hash = hash;
+      },
+      replaceState: () => {},
+    },
+    addEventListener: (type, fn) => {
+      on[type] = fn;
+    },
+    removeEventListener: () => {},
+  };
+  let cards = 1;
+  const seen = [];
+  const router = createRouter(win, { closeTop: () => cards > 0 && Boolean(cards--) });
+  router.subscribe((r) => seen.push(r.name));
+  router.start();
+  win.location.hash = '#/day';
+  on.hashchange();
+  assert.deepEqual([seen, pushed], [[], ['#/day/2026-12-23/add/lunch']]);
+  win.location.hash = '#/day';
+  on.hashchange();
+  assert.deepEqual(seen, ['day'], 'no card left: Back leaves the sheet');
+  cards = 1;
+  router.go({ name: 'week', params: {} });
+  on.hashchange();
+  assert.deepEqual(seen, ['day', 'week']);
+  assert.equal(cards, 1, 'a move by the app closes nothing');
 });

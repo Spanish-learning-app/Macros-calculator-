@@ -278,3 +278,145 @@ test('large phone text (24 px): the step keeps half the screen and the totals ar
   const fab = await page.locator('.fab').boundingBox();
   expect(strip.y + strip.height).toBeLessThanOrEqual(fab.y);
 });
+
+test.describe('Bilal, Sprint 4', () => {
+  const add = async (page, slot, food) => {
+    await page.getByTestId(`slot-${slot}`).getByRole('button', { name: /^add/i }).click();
+    const sheet = page.getByTestId('add-sheet');
+    await sheet.getByRole('searchbox').fill(food);
+    await sheet.getByTestId('food-row').first().getByRole('button', { name: /^add/i }).click();
+    await expect(sheet.getByRole('status')).toContainText('Added');
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect(sheet).toHaveCount(0);
+  };
+
+  test('two tabs: what one adds shows in the other, and both are kept', async ({
+    page,
+    context,
+  }) => {
+    await open(page);
+    const other = await context.newPage();
+    await other.goto('/#/day');
+    await expect(other.getByTestId('slot-dinner')).toBeVisible();
+    await add(other, 'dinner', 'banana');
+    await expect(page.getByTestId('slot-dinner')).toContainText('Banana');
+    await add(page, 'lunch', 'roti');
+    await expect(other.getByTestId('slot-lunch')).toContainText('Roti');
+    await page.waitForTimeout(400);
+    await page.reload();
+    await expect(page.getByTestId('slot-dinner')).toContainText('Banana');
+    await expect(page.getByTestId('slot-lunch')).toContainText('Roti');
+  });
+
+  test('offline after the first screen: every tab still opens', async ({ page, context }) => {
+    await open(page);
+    await expect(page.getByTestId('slot-lunch')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500);
+    await page.waitForLoadState('networkidle');
+    await context.setOffline(true);
+    for (const [tab, view] of [
+      ['Week', '.view-week'],
+      ['Prep', '.view-prep'],
+      ['Profile', '.view-profile'],
+      ['Data', '.view-data'],
+    ]) {
+      await page.getByRole('navigation').getByRole('link', { name: tab }).click();
+      await expect(page.locator(view)).toBeVisible();
+    }
+    await context.setOffline(false);
+  });
+
+  test('Back closes the food card first, then the sheet, and stays on Day', async ({ page }) => {
+    await open(page);
+    await page.getByTestId('slot-lunch').getByRole('button', { name: /^add/i }).click();
+    const sheet = page.getByTestId('add-sheet');
+    await sheet.getByRole('searchbox').fill('roti');
+    await sheet.getByTestId('food-row').first().getByRole('button', { name: /^roti/i }).click();
+    await expect(page.getByTestId('portion-picker')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('portion-picker')).toHaveCount(0);
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByRole('searchbox')).toHaveValue('roti');
+    await page.goBack();
+    await expect(sheet).toHaveCount(0);
+    await expect(page.getByTestId('slot-lunch')).toBeVisible();
+  });
+
+  test('keyboard: focus comes back to the page after the sheet, a delete and Undo', async ({
+    page,
+  }) => {
+    await open(page);
+    const slot = page.getByTestId('slot-lunch');
+    const inLunch = () =>
+      page.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="slot-lunch"]')));
+    await slot.getByRole('button', { name: /^add/i }).focus();
+    await page.keyboard.press('Enter');
+    const sheet = page.getByTestId('add-sheet');
+    await sheet.getByRole('searchbox').fill('roti');
+    await sheet.getByTestId('food-row').first().getByRole('button', { name: /^add/i }).click();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expect.poll(inLunch).toBe(true);
+    await slot
+      .getByRole('button', { name: /more|options/i })
+      .last()
+      .focus();
+    await page.keyboard.press('Enter');
+    await page.getByTestId('delete-entry').press('Enter');
+    await expect(slot).not.toContainText('Roti');
+    await expect.poll(inLunch).toBe(true);
+    await page.getByRole('button', { name: 'Undo' }).press('Enter');
+    await expect(slot).toContainText('Roti');
+    await expect.poll(inLunch).toBe(true);
+  });
+
+  test('a slip of the thumb is refused: 1,000,000 kcal, 100 kg of rice', async ({ page }) => {
+    await open(page);
+    const sheet = await openAdd(page);
+    await sheet.getByRole('button', { name: 'Quick add' }).click();
+    const quick = sheet.getByTestId('quick-add');
+    await quick.getByLabel('Name').fill('Dinner');
+    await quick.getByLabel(/^kcal/).fill('1000000');
+    await quick.locator('button[type="submit"]').click();
+    await expect(quick).toContainText(/Check the number/);
+    await sheet.getByRole('searchbox').fill('basmati');
+    await sheet.getByTestId('food-row').first().getByRole('button').first().click();
+    const picker = page.getByTestId('portion-picker');
+    await picker.getByTestId('qty-input').fill('100000 g');
+    await expect(picker.getByTestId('qty-error')).toHaveText(/over 10 kg/);
+    await expect(picker.locator('button[type="submit"]')).toBeDisabled();
+  });
+
+  test('a changed recipe asks about past days and keeps them', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-23T13:00:00+01:00'));
+    await open(page, '#/prep');
+    await page.getByTestId('new-recipe').click();
+    const editor = page.getByTestId('recipe-editor');
+    await editor.getByTestId('recipe-name').fill('Test pot');
+    const ingredient = async (name, grams) => {
+      await editor.getByTestId('add-ingredient').click();
+      const list = page.getByTestId('ingredient-sheet');
+      await list.getByRole('searchbox').fill(name);
+      await list.getByTestId('ingredient-row').first().locator('.food-main').click();
+      const picker = page.getByTestId('portion-picker');
+      await picker.getByTestId('qty-input').fill(`${grams} g`);
+      await picker.locator('button[type="submit"]').click();
+      await list.getByRole('button', { name: 'Done' }).click();
+    };
+    await ingredient('olive oil', 100);
+    await editor.getByTestId('recipe-save').click();
+    await page.goto('/#/day');
+    await add(page, 'lunch', 'Test pot');
+    const row = page.getByTestId('slot-lunch');
+    const before = await row.innerText();
+    await page.goto('/#/prep');
+    await page.getByTestId('recipe-row').locator('.prep-main').click();
+    await ingredient('olive oil', 100);
+    await editor.getByTestId('recipe-save').click();
+    await page.getByTestId('recipe-keep-past').click();
+    await expect(editor).toHaveCount(0);
+    await page.goto('/#/day');
+    expect(await row.innerText()).toBe(before);
+  });
+});

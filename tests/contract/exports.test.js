@@ -55,6 +55,7 @@ const CONTRACT = {
       createQuickEntry: 1,
       entryNutrients: 2,
       entryGrams: 2,
+      keepEntryNumbers: 2, // Sprint 4: a changed recipe leaves past days alone
       addEntry: 2,
       updateEntry: 4,
       removeEntry: 2,

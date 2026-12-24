@@ -342,10 +342,11 @@ function isQuotaError(error) {
  *   removeItem(k: string): void }|null} backend
  * @param {{ stamp?: () => string }} [options]
  * @returns {{ load(): { data: UserData, status: string, error?: string },
- *   save(data: UserData): { ok: boolean, error?: string } }}
+ *   save(data: UserData): { ok: boolean, error?: string }, changedElsewhere(): boolean }}
  */
 export function createPersistence(backend, { stamp = () => 'unknown' } = {}) {
   let future = false;
+  let known = null; // the text this tab last read or wrote
   const usable = () =>
     backend != null &&
     typeof backend.getItem === 'function' &&
@@ -386,6 +387,7 @@ export function createPersistence(backend, { stamp = () => 'unknown' } = {}) {
       future = false;
       if (raw == null) return result('empty');
       const text = String(raw);
+      known = text;
       let parsed;
       try {
         parsed = JSON.parse(text);
@@ -424,13 +426,24 @@ export function createPersistence(backend, { stamp = () => 'unknown' } = {}) {
       } catch (error) {
         return { ok: false, error: isQuotaError(error) ? 'quota' : 'unavailable' };
       }
+      known = text;
       return { ok: true };
     } catch (error) {
       return { ok: false, error: messageOf(error) };
     }
   }
 
-  return { load, save };
+  /** True when another tab saved since this one last read or wrote (Bilal, Sprint 4). */
+  function changedElsewhere() {
+    try {
+      const raw = usable() ? backend.getItem(STORAGE_KEY) : null;
+      return raw != null && String(raw) !== known;
+    } catch {
+      return false;
+    }
+  }
+
+  return { load, save, changedElsewhere };
 }
 
 /**

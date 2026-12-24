@@ -486,6 +486,7 @@ export function entryNutrientsOf(entry, food) {
 
 /** Grams of one entry (live), or null for a quick add. */
 export function entryGramsOf(entry, food) {
+  if (entry.kept) return entry.snapshot?.grams ?? null; // cooked before its recipe changed
   if (!entry.foodId) return null;
   if (food && servingOf(food, entry.servingId))
     return portionNutrients(food, entry.servingId, entry.qty).grams;

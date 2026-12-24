@@ -605,6 +605,30 @@ export function mount(container, ctx) {
     if (focusKey && !document.querySelector('dialog[open]')) {
       container.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus();
     }
+    refocusSoon();
+  }
+
+  /**
+   * Keyboard focus never falls off the page (Bilal, Sprint 4): when the control last used is gone
+   * (a deleted row, an add sheet that closed, a used Undo), its meal's Add button takes over.
+   */
+  let lastFocus = null;
+  slotsBox.addEventListener('focusin', (event) => {
+    const key = event.target.dataset?.focusKey;
+    if (!key) return;
+    const slot = event.target.closest('[data-testid^="slot-"]')?.dataset.testid.slice(5);
+    lastFocus = { key, slot };
+  });
+  function refocusSoon() {
+    if (!lastFocus) return;
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      // A button that was just hidden (Undo) keeps the focus for a moment: that counts as lost.
+      const lost = !active || active === document.body || !active.getClientRects().length;
+      if (!lost || document.querySelector('dialog[open]')) return;
+      const find = (key) => container.querySelector(`[data-focus-key="${CSS.escape(key)}"]`);
+      (find(lastFocus.key) ?? find(`slot-add-${lastFocus.slot}`))?.focus({ preventScroll: true });
+    });
   }
 
   /** Once a month at most, under today's meals: the diary is only in this browser. */
@@ -708,6 +732,12 @@ export function mount(container, ctx) {
   }
 
   /** What a slot shows under its heading: the sehri tip, or the fluids line (§12.4, §12.5). */
+  /** The water line shows once: under the meal you are in, else the first one it belongs to. */
+  function fluidsSlot(slots) {
+    const current = store.defaultSlot(date);
+    return slots.includes(current) ? current : slots[0];
+  }
+
   function slotAside(slot, tip, ramadan, today) {
     if (tip?.kind === 'sehri' && slot === 'sehri') return tipCard(tip);
     if (
@@ -715,7 +745,7 @@ export function mount(container, ctx) {
       date === today &&
       ramadan.fluids &&
       !ramadan.fluidsHidden &&
-      ramadan.fluidsSlots.includes(slot)
+      slot === fluidsSlot(ramadan.fluidsSlots)
     ) {
       return renderFluidsLine({
         text: ramadan.fluids,
@@ -1092,6 +1122,7 @@ export function mount(container, ctx) {
         sheet.destroy();
         sheet = null;
         pushedAdd = false;
+        refocusSoon();
       }
     },
     unmount() {

@@ -75,16 +75,32 @@ export function formatRoute(route) {
 
 /**
  * @param {Window} win
+ * @param {{ closeTop?: () => boolean }} [options] closeTop: closes the card on top of the page, if
+ *   any; the Back button then closes that and stays on the screen (Bilal, Sprint 4).
  * @returns {{ current(): Route, go(route: Route, options?: { replace?: boolean }): void,
  *   href(route: Route): string, subscribe(fn: (route: Route) => void): () => void,
  *   start(): void, stop(): void }}
  */
-export function createRouter(win) {
+export function createRouter(win, { closeTop = () => false } = {}) {
   const listeners = new Set();
   const current = () => parseRoute(win.location.hash);
+  let shown = win.location.hash;
+  let asked = false; // the app itself, or a tapped link, changes the hash next
   const notify = () => {
+    shown = win.location.hash;
+    asked = false;
     const route = current();
     for (const fn of listeners) fn(route);
+  };
+  const onHash = () => {
+    if (!asked && win.location.hash !== shown && closeTop()) {
+      win.history.pushState(null, '', shown || '#/');
+      return;
+    }
+    notify();
+  };
+  const onClick = (event) => {
+    if (event.target?.closest?.('a[href^="#"]')) asked = true;
   };
   return {
     current,
@@ -97,6 +113,7 @@ export function createRouter(win) {
       } else if (win.location.hash === hash) {
         notify();
       } else {
+        asked = true;
         win.location.hash = hash;
       }
     },
@@ -105,10 +122,12 @@ export function createRouter(win) {
       return () => listeners.delete(fn);
     },
     start() {
-      win.addEventListener('hashchange', notify);
+      win.addEventListener('hashchange', onHash);
+      win.document?.addEventListener('click', onClick, true);
     },
     stop() {
-      win.removeEventListener('hashchange', notify);
+      win.removeEventListener('hashchange', onHash);
+      win.document?.removeEventListener('click', onClick, true);
     },
   };
 }

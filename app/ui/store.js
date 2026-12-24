@@ -58,6 +58,7 @@ import {
   copySlot,
   copyDay,
   dayTotals,
+  keepEntryNumbers,
   progress,
   weekSummary,
   averageTotals,
@@ -252,6 +253,26 @@ export function createStore({
         storageStatus: result.error === 'unavailable' ? 'unavailable' : state.storageStatus,
       });
     }
+  }
+
+  /**
+   * Take over what another tab saved, so this one never writes an older diary over it (Bilal,
+   * Sprint 4). Called when the browser reports the other tab's save and when this tab comes back to
+   * the front. A change of this tab still waiting to be saved is written first and wins.
+   * @returns {boolean} true when the document was replaced
+   */
+  function syncFromStorage() {
+    if (dirty) flush();
+    if (!persistence?.changedElsewhere?.()) return false;
+    const next = loadSafely(persistence);
+    if (next.status === 'future') {
+      setState({ storageStatus: 'future' }); // a newer Katori runs in the other tab: do not save here
+      return false;
+    }
+    if (next.status !== 'ok') return false;
+    undoSnapshot = null;
+    setState({ data: next.data, storageStatus: 'ok', undo: null });
+    return true;
   }
 
   // ------------------------------------------------------------------ memoized derivations
@@ -527,6 +548,11 @@ export function createStore({
   }
 
   /** Planned for a future date, eaten otherwise (A12). */
+  /** Portions of a recipe that are cooked: eaten ones, and boxes of a batch. */
+  const isPast = (recipeId) => (e) =>
+    e.foodId === recipeId && (e.status === 'eaten' || Boolean(e.boxRef));
+  const kcalOf = (f, serving) => (f.per100g.kcal * serving.grams) / 100;
+
   const statusForAdd = (date) => (date > today() ? 'planned' : 'eaten');
   /** Copies: eaten into the past, planned into today or the future (the user ticks as they eat). */
   const statusForCopy = (date) => (date < today() ? 'eaten' : 'planned');
@@ -857,6 +883,7 @@ export function createStore({
       return () => listeners.delete(fn);
     },
     flush,
+    syncFromStorage,
 
     // selectors
     today,
@@ -1611,7 +1638,26 @@ export function createStore({
     },
 
     // actions: recipes and meal prep (§13)
-    saveRecipe(recipe) {
+    /**
+     * How many days hold an eaten portion of this recipe whose numbers would change if `draft` were
+     * saved now (Bilal, Sprint 4: editing the oil changed last week). 0 for a new recipe.
+     */
+    recipePastDays(draft) {
+      const old = draft.id ? index().get(draft.id) : null;
+      if (!old) return 0;
+      const next = api.previewRecipe(draft).food;
+      const same =
+        next &&
+        old.servings.every((s) => {
+          const t = next.servings.find((x) => x.id === s.id);
+          return t && Math.abs(kcalOf(old, s) - kcalOf(next, t)) < 0.5;
+        });
+      if (same) return 0;
+      return Object.values(data().days ?? {}).filter((d) => d.entries.some(isPast(draft.id)))
+        .length;
+    },
+    /** `keepPast`: portions already eaten, and boxes already cooked, keep the old numbers. */
+    saveRecipe(recipe, { keepPast = false } = {}) {
       const id = recipe.id ?? `${RECIPE_PREFIX}${makeId()}`;
       const clean = {
         id,
@@ -1644,8 +1690,22 @@ export function createStore({
       };
       const list = recipesList();
       const exists = list.some((r) => r.id === id);
+      let days = data().days ?? {};
+      if (exists && keepPast) {
+        const idx = index();
+        const past = isPast(id);
+        days = Object.fromEntries(
+          Object.entries(days).map(([date, d]) => [
+            date,
+            d.entries.some(past)
+              ? { ...d, entries: d.entries.map((e) => (past(e) ? keepEntryNumbers(e, idx) : e)) }
+              : d,
+          ]),
+        );
+      }
       commit({
         ...data(),
+        days,
         recipes: exists ? list.map((r) => (r.id === id ? clean : r)) : [...list, clean],
       });
       return id;

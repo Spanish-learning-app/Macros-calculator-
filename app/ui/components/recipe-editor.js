@@ -5,6 +5,7 @@
 // the ingredients, with that ingredient's reason. Edit and delete in the same sheet.
 import { h, uid, setText, mountChildren } from '../dom.js';
 import { iconEl } from './icons.js';
+import { openDialog } from './dialog.js';
 import { openPortionPicker } from './portion-picker.js';
 import { openIngredientSheet, amountText } from './ingredient-sheet.js';
 import { fmtKcal, fmtGrams, servingOf, parseQty } from './format.js';
@@ -474,12 +475,50 @@ export function openRecipeEditor({
       katoriIn.focus();
       return;
     }
-    const id = store.saveRecipe({
-      ...draft,
-      potKatori: makes === 'katori' ? draft.potKatori : null,
-    });
+    const next = { ...draft, potKatori: makes === 'katori' ? draft.potKatori : null };
+    const days = store.recipePastDays(next);
+    if (days) askAboutPast(next, days);
+    else finishSave(next);
+  }
+
+  function finishSave(next, options) {
+    const id = store.saveRecipe(next, options);
     close();
     onSaved?.(id);
+  }
+
+  /** The recipe changed and was already eaten: a correction, or a new version? Only you know. */
+  function askAboutPast(next, days) {
+    const pick = (keepPast) => () => {
+      ask.close('done');
+      finishSave(next, { keepPast });
+    };
+    const ask = openDialog({
+      title: 'Change past days too?',
+      testid: 'recipe-past',
+      content: h(
+        'p',
+        null,
+        `You already have this on ${days === 1 ? '1 day' : `${days} days`}. If you cooked it differently this time, keep those days as they are. If you are fixing a mistake, change them too.`,
+      ),
+      actions: [
+        h(
+          'button',
+          { type: 'button', class: 'btn btn-secondary', onclick: pick(false) },
+          'Change them too',
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-primary',
+            'data-testid': 'recipe-keep-past',
+            onclick: pick(true),
+          },
+          'Keep past days',
+        ),
+      ],
+    });
   }
 
   let closed = false;

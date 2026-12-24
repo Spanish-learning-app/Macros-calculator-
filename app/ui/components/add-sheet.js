@@ -37,6 +37,9 @@ import {
   plainServingLabel,
 } from './format.js';
 
+/** Above these a quick add is a slip of the thumb, not a meal (Bilal, Sprint 4). */
+const QUICK_MAX_KCAL = 10000;
+const QUICK_MAX_GRAMS = 1000;
 const SUGGESTIONS = ['chai', 'roti', 'anda', 'daal', 'café con leche', 'croissant'];
 
 /** Words people type for a taste or leftovers (Meeting 003 item 4); they show TASTE_HELP. */
@@ -718,12 +721,16 @@ export function createAddSheet(props) {
           if (!name) problem = 'Give it a name, for example “Wedding dinner”.';
           else if (kcalIn.value.trim() === '' || !Number.isFinite(kcal) || kcal < 0)
             problem = 'Type the kcal as a number, for example 650.';
+          else if (kcal > QUICK_MAX_KCAL)
+            problem = `That is over ${fmtKcal(QUICK_MAX_KCAL)} kcal. Check the number.`;
           const nutrients = { kcal };
           for (const [k, v] of Object.entries(extras)) {
             if (String(v).trim() === '') continue;
             const n = num(v);
             if (!Number.isFinite(n) || n < 0)
               problem = problem ?? 'Protein, carbs and fat must be numbers (or left empty).';
+            else if (n > QUICK_MAX_GRAMS)
+              problem = problem ?? `Over ${fmtKcal(QUICK_MAX_GRAMS)} g? Check the numbers.`;
             else nutrients[k] = n;
           }
           if (problem) {

@@ -49,7 +49,10 @@ const ERRORS = {
   nan: 'Use a number, like 1.5 or ½.',
   zero: 'Must be more than 0.',
   negative: 'Must be more than 0.',
+  tooMuch: 'That is over 10 kg. Check the number.',
 };
+/** More than this in one entry is a slip of the thumb (Bilal, Sprint 4). */
+const MAX_GRAMS = 10000;
 
 /** A qty for the input box: "1.5", "0.33", "300". */
 function qtyText(qty) {
@@ -396,7 +399,7 @@ export function openPortionPicker(props) {
   }
 
   function refresh({ keepInput = false } = {}) {
-    const parsed = parseQty(qtyInput);
+    const parsed = readQty();
     if (!keepInput && input.value !== qtyInput) input.value = qtyInput;
 
     // "Thora sa" (¼ of the default serving, on every food), then fraction chips (not for grams)
@@ -442,9 +445,16 @@ export function openPortionPicker(props) {
 
     // preview
     if (parsed.ok) {
-      const n = food
-        ? portionNutrients(food, servingId, qty)
-        : { ...scaledSnapshot(entry, qty), grams: null };
+      // A portion from before the recipe changed keeps its own numbers, scaled with the amount.
+      const kept =
+        Boolean(entry?.kept) && food?.id === entry.foodId && servingId === entry.servingId;
+      const n =
+        food && !kept
+          ? portionNutrients(food, servingId, qty)
+          : {
+              ...scaledSnapshot(entry, qty),
+              grams: kept ? (entry.snapshot.grams ?? 0) * (qty / entry.qty) : null,
+            };
       const serving = food ? servingOf(food, servingId) : null;
       const what =
         food && serving && servingId !== 'g' && !plainMeasure(serving)
@@ -464,6 +474,9 @@ export function openPortionPicker(props) {
           { class: 'preview-macros' },
           `Protein ${fmtGrams(n.protein)} g · Carbs ${fmtGrams(n.carbs)} g · Fat ${fmtGrams(n.fat)} g · Fibre ${fmtGrams(n.fiber)} g`,
         ),
+        kept
+          ? h('p', { class: 'field-help' }, 'As you cooked it then, before the recipe changed.')
+          : '',
       );
     } else {
       preview.replaceChildren(
@@ -518,8 +531,16 @@ export function openPortionPicker(props) {
     };
   }
 
-  function submit() {
+  /** parseQty with the upper limit. */
+  function readQty() {
     const parsed = parseQty(qtyInput);
+    if (!parsed.ok || !food) return parsed;
+    const { grams } = portionNutrients(food, servingId, parsed.value);
+    return grams > MAX_GRAMS ? { ok: false, error: 'tooMuch' } : parsed;
+  }
+
+  function submit() {
+    const parsed = readQty();
     if (!parsed.ok) {
       refresh();
       input.focus();
