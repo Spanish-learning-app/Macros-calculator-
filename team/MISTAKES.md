@@ -35,8 +35,15 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     checkout before telling the Boss it works. (M-19)
 15. **Test the app the way it lives on a phone:** two tabs, a page left open for a day, no internet,
     the Back button, and changing something that old days point at. (M-21)
+16. **A test run names the commit it tested and proves it:** `npm run test:release` before every publish. (M-23)
 
 ## Log
+
+### M-23 · 2026-12-24 (found by Omar, from his own test run) · Omar · A full test run on the wrong build
+- **What happened:** I froze a new copy of the app and ran all 684 browser tests. The old test server was still running on that port, so every test looked at the copy of an hour earlier. It showed only because four tests cover things the old copy does not have; without them I would have reported "all pass".
+- **Root cause:** I stopped the server by a saved process number that belonged to its parent, did not check that it was gone, and checked only that the port answered, not what it served.
+- **Fix:** `npm run test:release` starts and stops its own server and compares every served file with the commit; it refuses to run if one differs.
+- **Rule:** a test run states which commit it tested, and proves it. "The port answers" is not proof.
 
 ### M-22 · 2026-12-24 (found by Omar, small-screen sweep) · Lena, Omar · The kitchen timer covered the food list
 - **What happened:** with a timer running, its strip floated in the middle of the Add food sheet, on top of the second result. On a 320 px phone the first food could not be opened. In step mode, a long step on that phone could not be scrolled from the keyboard. Neither was published.

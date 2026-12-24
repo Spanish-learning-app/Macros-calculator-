@@ -1,0 +1,43 @@
+# Report to the Boss #4: the cross-test and version 6
+
+**From:** Omar Farooq (Manager) · **Date:** 2026-12-24
+
+## Short version
+
+You asked for a test of the whole app, everything missing, and fixes. The biggest gap was food: 201 of 295 everyday
+searches found nothing. Katori now has @FOODS@ foods instead of 351. Three testers used the new build and found faults that were live since
+October; those are fixed. Version 6 is live at the same link: https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY
+
+## Faults we found and fixed
+
+| Fault | Now |
+|---|---|
+| Two open tabs: the older one could overwrite what you logged in the other | Both are kept |
+| Editing your own recipe changed past days without asking | It asks: keep past days, or change them too |
+| The Week average counted planned food as eaten | It counts only what you ate |
+| Some screens did not open without internet | They load ahead, with an honest message if they cannot |
+
+## New
+
+- **Foods:** fruit, vegetables, drinks, snacks, sweets, takeaway, and Pakistani dishes, in English, Spanish and Roman Urdu. Every one was
+  checked by a second person; about 4 in 10 needed a correction before they went in.
+- **Your own food from a label:** if a food is missing, enter its label once and it is saved.
+- **Search** shows the closest food, and says so when a result is only spelled alike.
+- **Kitchen timer** inside the step-by-step cooking.
+- **Your targets** explain how they were worked out.
+- **Backup** as a file, with a reminder. **About** shows the version and what is new.
+
+## Honest gaps against the big apps
+
+- No barcode scanner, and no syncing between devices: use a backup to move your diary.
+- No chain-restaurant items (Big Mac): we cannot confirm the meat is halal.
+- Restaurant and home dishes are estimates from standard recipes, and say so.
+
+## Tests
+
+@TESTS@
+
+## From you
+
+1. **Reconnect GitHub.** It refuses our uploads, so version 6's source is only in this session until then.
+2. Tell us any food you search for and cannot find.

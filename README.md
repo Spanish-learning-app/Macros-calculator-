@@ -15,6 +15,7 @@ Needs Node 22 or newer.
 | `npm run serve` | Opens the app on http://localhost:4173 (needs `http-server`) |
 | `npm run check` | Lint, formatting and all unit and data tests in three time zones |
 | `npm run test:e2e` | Browser tests (Playwright): phone, dark phone, small phone, desktop |
+| `npm run test:release` | The same browser tests on a frozen copy of the last commit, before publishing |
 | `npm run build:single` | Writes the offline file `dist/katori.html` |
 | `npm run publish:files` | Lists the files to publish (run `build:single` first) |
 
