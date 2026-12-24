@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-24 02:29 UTC by Omar._
+_Last updated: 2026-12-24 02:46 UTC by Omar._
 
 ## Links
 
@@ -34,8 +34,14 @@ is anything you think should be updated, should be managed well, do it." Plan: `
 | Bilal 6/10: two tabs lost entries, a recipe edit changed past days, screens failed offline, Back, focus, limits | fixed with tests (`team/feedback/sprint4-bilal.md`) |
 | Search: ignores amounts, shows the closest food, about 200 extra Spanish and everyday words (`app/data/search-words.js`) | done in code |
 | "How we worked this out" under the targets (setup and Profile) | done in code |
-| Second food wave from the search audit (`team/briefs/s4-wave2.md`): Javier and Zainab, then Ayesha reviews | running |
-| Full `npm run check`, browser tests, accessibility, orphan check | next |
+| Second food wave (`team/briefs/s4-wave2.md`): Javier 56, Zainab 29 | written |
+| Review C of those 85, plus two halal rulings and portions (`team/briefs/s4-review-c.md`) | running (Ayesha, on this branch) |
+| Third and last food wave (`team/briefs/s4-wave3.md`), then its review | running (Yusuf, in the scratchpad copy `wave3`: copy `spec-yusuf2.mjs`, his sheets, the coverage list and the new cache files over when he is done) |
+| Browser tests on the build of 02:30 UTC: 672 pass on four screen types | done |
+| Upgrade test: a v5 diary opens in the new build with the same rows and totals; no food or serving id is gone | done |
+| Accessibility sweep at 320, 400 and 1280 px, light and dark: timers covered the food list, step text not reachable by keyboard | both fixed (MISTAKES M-22), sweep clean |
+| About shows the version and what is new; README | done |
+| Last full `npm run check`, browser tests and orphan check on the final foods | next |
 | Offline copy, publish v6, report, dashboard | last |
 
 ## Done before
