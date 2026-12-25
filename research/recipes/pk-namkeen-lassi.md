@@ -10,7 +10,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 495.5 g. Weight as served: 855 g. Added fat: 0 g.
 - Per 100 g: 35 kcal, protein 2 g, carbs 2.7 g, fat 1.9 g, fibre 0 g.
-- Why this version: Water and ice 360 g for 2 cups of yogurt, as in the first recipe; the others use from ¼ to 1 cup of water for each cup of yogurt. Half the pot: I Knead to Eat 149 kcal, ours 152. Clearcals, with less water: 48 kcal per 100 g, ours 35.
+- Why this version: Water and melted ice 360 g for 2 cups of yogurt; the first recipe has 1½ cups of water and ½ cup of ice, the others from ¼ to 1 cup of water for each cup of yogurt. Half the pot: I Knead to Eat 149 kcal, ours 152. Clearcals, with less water: 48 kcal per 100 g, ours 35.
 
 ## References
 

@@ -10,7 +10,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 749 g. Weight as served: 749 g. Added fat: 0 g.
 - Per 100 g: 81 kcal, protein 2.4 g, carbs 12.8 g, fat 2.2 g, fibre 0.8 g.
-- Why this version: The recipes use ½ to 1⅓ bananas for each cup of milk; 1 here. Clearcals gives 263 kcal for a 254 g glass with buffalo milk, ours 209 for 258 g with cow's milk; the 462 kcal of Swasthi include 24 cashews.
+- Why this version: The recipes use ½ to 1⅓ bananas for each cup of milk; 1 here. Clearcals gives 263 kcal for a 255 g glass with buffalo milk, ours 209 for 258 g with cow's milk; the 462 kcal of Swasthi include 24 cashews.
 
 ## References
 

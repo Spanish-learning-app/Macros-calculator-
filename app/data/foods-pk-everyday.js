@@ -1621,7 +1621,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-chai-half-milk-0tsp (research/recipes/pk-chai-half-milk-0tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 203 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal for its cup with ½ US cup of milk (122 g); ours has 103 g of milk and 63 kcal. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
+    source: { citation: 'Recipe R-pk-chai-half-milk-0tsp (research/recipes/pk-chai-half-milk-0tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 203 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal for its cup with ½ US cup of milk (122 g); ours has 103 g of milk and 63 kcal. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
   },
   {
     id: 'pk-chai-half-milk-1tsp',
@@ -1641,7 +1641,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-chai-half-milk-1tsp (research/recipes/pk-chai-half-milk-1tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 207.2 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal without sugar for its cup with ½ US cup of milk (122 g); ours has 103 g of milk: 63 kcal without sugar, 81 with it. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
+    source: { citation: 'Recipe R-pk-chai-half-milk-1tsp (research/recipes/pk-chai-half-milk-1tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 207.2 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal without sugar for its cup with ½ US cup of milk (122 g); ours has 103 g of milk: 63 kcal without sugar, 81 with it. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
   },
   {
     id: 'pk-chai-half-milk-2tsp',
@@ -1661,7 +1661,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-chai-half-milk-2tsp (research/recipes/pk-chai-half-milk-2tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 211.4 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal without sugar for its cup with ½ US cup of milk (122 g); ours has 103 g of milk: 63 kcal without sugar, 97 with it. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
+    source: { citation: 'Recipe R-pk-chai-half-milk-2tsp (research/recipes/pk-chai-half-milk-2tsp.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 211.4 g. The recipes boil 1 to 1½ cups of milk with ⅔ to 1¼ cups of water for two people; some water boils off, so half and half in the cup. Tea for Turmeric gives 75 kcal without sugar for its cup with ½ US cup of milk (122 g); ours has 103 g of milk: 63 kcal without sugar, 97 with it. Whole milk. With semi-skimmed milk a cup has about 13 kcal less.' },
   },
   {
     id: 'pk-chicken-yakhni',
@@ -1683,7 +1683,7 @@ export default [
     tags: ['pakistani'],
     slots: ['lunch', 'dinner', 'snacks'],
     halal: { status: 'halal', reason: 'Assumes halal chicken. If you use a stock cube, check that the cube is halal too.' },
-    source: { citation: 'USDA FDC SR Legacy 172884', method: 'analogue', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Soup, stock, chicken, home-prepared. USDA carbs by difference 3.53 g (no fibre), used as available carbs. Stand-in: a home-made chicken stock, simmered and strained like yakhni, with its own fat. No food table has yakhni itself. Two published yakhni recipes (Cup of Yum 213 kcal a serving, Butter Over Bae 531 kcal for half the pot) count all the chicken, so they cannot be compared with the broth alone. Servings: 1 g/ml. Broth only. If you eat the chicken from it, add it as well: roasted chicken breast or thigh (no skin) is close, about 165 to 180 kcal per 100 g of meat. Broth with the fat taken off has about 27 kcal less a mug.' },
+    source: { citation: 'USDA FDC SR Legacy 172884', method: 'analogue', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Soup, stock, chicken, home-prepared. USDA carbs by difference 3.53 g (no fibre), used as available carbs. Stand-in: a home-made chicken stock, simmered and strained like yakhni, with its own fat. No food table has yakhni itself. A published yakhni (Eat Drink Pure, 253 kcal a cup, https://www.eatdrinkpure.com/?p=7781) counts all the chicken, so it cannot be compared with the broth alone. Shop stock is much lower: 12 kcal per 100 g in the British table. Servings: 1 g/ml. Broth only. If you eat the chicken from it, add it as well: roasted chicken breast or thigh (no skin) is close, about 165 to 180 kcal per 100 g of meat. Broth with the fat taken off has about 27 kcal less a mug; thin broth, or broth from a cube or packet, has only about 30 kcal a mug.' },
   },
   {
     id: 'pk-keema-matar',
@@ -1705,7 +1705,7 @@ export default [
     tags: ['pakistani', 'meal-prep'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-keema-matar (research/recipes/pk-keema-matar.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 840 g. Oil: 3 tbsp in the first recipe, ½ cup in the other two; 5 tbsp here, the same share as in our keema record. Weight as served from a water balance: onion browned, tomato cooked down, added water cooked off. For 454 g of mince and four people Tea for Turmeric gives 449 kcal each, ours 452; I Knead to Eat gives 427 kcal per 100 g of raw mince, ours 398. Servings: katori at 0.85 g/ml, as our other keema. Made with mince of about 15 % fat. With 5 % fat mince and 3 tbsp of oil: about 165 kcal per 100 g.' },
+    source: { citation: 'Recipe R-pk-keema-matar (research/recipes/pk-keema-matar.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 840 g. Oil: 3 tbsp in the first recipe, ½ cup in the other two; 5 tbsp here, the same share as in our keema record. Weight as served from a water balance: onion browned, tomato cooked down, added water cooked off. For 454 g of mince and four people Tea for Turmeric gives 449 kcal each, ours 452; I Knead to Eat gives 427 kcal per 100 g of raw mince, ours 398. It has the same kcal as our plain keema (236) because that one has potato and peas in it too, with the same share of mince. Servings: katori at 0.85 g/ml, as our other keema. Made with mince of about 15 % fat. With 5 % fat mince and 3 tbsp of oil: about 165 kcal per 100 g.' },
   },
   {
     id: 'pk-mutton-korma-home',
@@ -1716,7 +1716,7 @@ export default [
     aliases: ['mutton korma', 'mutton qorma', 'mutton kurma', 'mutton khorma', 'mutton quorma', 'bakray ka qorma', 'gosht korma', 'gosht qorma', 'goat korma', 'lamb korma', 'lamb qorma', 'korma gosht', 'korma de cordero', 'cordero korma', 'korma de xai'],
     group: 'curry-meat',
     state: 'cooked, as served with gravy, edible portion (bones removed)',
-    per100g: { kcal: 194, protein: 11.8, carbs: 3.8, fat: 14.4, fiber: 0.8, satFat: 4.6, sodium: 374 },
+    per100g: { kcal: 203, protein: 11.6, carbs: 3.8, fat: 15.4, fiber: 0.8, satFat: 5.1, sodium: 371 },
     addedFatPer100g: 8.4,
     servings: [
       { id: 'katori', label: '1 katori (medium, 200 ml), edible part', labelUr: 'کٹوری', grams: 169, default: true },
@@ -1727,7 +1727,7 @@ export default [
     tags: ['pakistani', 'meal-prep'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-mutton-korma-home (research/recipes/pk-mutton-korma-home.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (5 published recipes); weight as served 1430 g. For 1 kg of meat with bone (750 g without). Fat per kg in the recipes: 80, 104, 109 and 240 g; 120 g here, as in our chicken korma. Half goat and half lamb gives the fat of goat leg in the Indian table (about 160 kcal per 100 g raw). A sixth of the pot: Whisk Affair 606 kcal, ours 463; an eighth: Swasthi 550, ours 347. Their fat only fits lamb with about 20 % fat. Clearcals has 145 kcal per 100 g, with less oil. Servings: katori as our chicken korma, meat without bone. With fatty lamb shoulder and the fat left on: about 250 kcal per 100 g. With lean goat only: about 170.' },
+    source: { citation: 'Recipe R-pk-mutton-korma-home (research/recipes/pk-mutton-korma-home.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (5 published recipes); weight as served 1430 g. For 1 kg of meat with bone (750 g without). Oil and ghee per kg of meat in the recipes: about 80, 102 to 136, 109 and 240 g; 120 g here, as in our chicken korma. A curry cut is leg and shoulder together: goat and sheep in the Indian table average 178 kcal and 10.7 g fat per 100 g raw, and this mix has 176 and 10.4. A sixth of the pot: Whisk Affair 606 kcal, ours 484; a quarter of a pot from 500 g of meat: Swasthi 550, ours 363. Both count the bone as meat and use lamb with 20 % fat or more. Clearcals has 145 kcal per 100 g, with less oil. Servings: katori as our chicken korma, meat without bone. With fatty lamb shoulder and the fat left on: about 240 to 250 kcal per 100 g. With lean goat only: about 170.' },
   },
   {
     id: 'pk-chicken-boti',
@@ -1747,7 +1747,7 @@ export default [
     tags: ['pakistani', 'meal-prep'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Assumes halal meat (from a halal butcher in Spain).' },
-    source: { citation: 'Recipe R-pk-chicken-boti (research/recipes/pk-chicken-boti.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 880 g. Chicken weight after the grill from USDA protein, raw against roasted: 759 g from 1 kg; the marinade dries to about 120 g. For 113 g of raw chicken Cup of Yum gives 171 kcal (tikka boti), ours 187; for 125 g with more oil 261 (boti kabab), ours 206. Servings: boti weight assumed (30 g cooked), as our malai boti. Without chutney, raita or naan.' },
+    source: { citation: 'Recipe R-pk-chicken-boti (research/recipes/pk-chicken-boti.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 880 g. Oil for 1 kg of raw chicken in the three pages: about 30, 45 and 80 g; 35 g here. Chicken weight after the grill from USDA protein, raw against roasted: 759 g from 1 kg; the marinade dries to about 120 g. For 113 g of raw chicken Cup of Yum gives 171 kcal (tikka boti), ours 187; for 125 g with more oil 261 (boti kabab), ours 206. Servings: boti weight assumed (30 g cooked), as our malai boti. Without chutney, raita or naan.' },
   },
   {
     id: 'pk-chana-chawal',
@@ -1771,7 +1771,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-chana-chawal (research/recipes/pk-chana-chawal.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 468 g. One home plate: 2 katori of our plain rice (268 g) and 1 katori of our home cholay (200 g), the same split as our daal chawal; the two records add up to 592 kcal, this plate has 599. Healthify gives 335 kcal for 300 g with equal katoris: 112 per 100 g, ours 128. Servings: katori at 0.78 g/ml, as our daal chawal.' },
+    source: { citation: 'Recipe R-pk-chana-chawal (research/recipes/pk-chana-chawal.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 468 g. One home plate: 2 katori of our plain rice (268 g) and 1 katori of our home cholay (200 g), the same split as our daal chawal; the two records add up to 592 kcal, this plate has 599. Healthify gives 335 kcal for 300 g with equal katoris: 112 per 100 g, ours 128. Servings: katori at 0.78 g/ml, as our daal chawal.' },
   },
   {
     id: 'pk-bhunay-chanay',
@@ -1790,7 +1790,7 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan', 'packaged'],
     slots: ['snacks', 'evening'],
     halal: { status: 'halal' },
-    source: { citation: 'Label Consum Garbanzos tostados (Open Food Facts 8414807515193, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'zainab', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: 30 g is the label portion of a packed Indian roasted chana (Jabsons). A Spanish shop packet of whole roasted chickpeas; 50 analysed samples of the Turkish kind (leblebi) agree: 21.8 g protein and 6.6 g fat. Chickpeas roasted at home with oil have more kcal.' },
+    source: { citation: 'Label Consum Garbanzos tostados (Open Food Facts 8414807515193, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: 30 g is the label portion of a packed Indian roasted chana (Jabsons). A Spanish shop packet of whole roasted chickpeas; 50 analysed samples of the Turkish kind (leblebi) are close: about 19 to 24 g protein and 5.3 to 8 g fat. Chickpeas roasted at home with oil have more kcal.' },
   },
   {
     id: 'pk-banana-shake',
@@ -1810,7 +1810,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['breakfast', 'snacks', 'evening'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-banana-shake (research/recipes/pk-banana-shake.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 749 g. The recipes use ½ to 1⅓ bananas for each cup of milk; 1 here. Clearcals gives 263 kcal for a 254 g glass with buffalo milk, ours 209 for 258 g with cow\'s milk; the 462 kcal of Swasthi include 24 cashews. Servings: 1.03 g/ml, as our sweet lassi. Without sugar: about 70 kcal per 100 g, 180 a glass. Cow\'s milk, no ice cream and no nuts.' },
+    source: { citation: 'Recipe R-pk-banana-shake (research/recipes/pk-banana-shake.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 749 g. The recipes use ½ to 1⅓ bananas for each cup of milk; 1 here. Clearcals gives 263 kcal for a 255 g glass with buffalo milk, ours 209 for 258 g with cow\'s milk; the 462 kcal of Swasthi include 24 cashews. Servings: 1.03 g/ml, as our sweet lassi. Without sugar: about 70 kcal per 100 g, 180 a glass. Cow\'s milk, no ice cream and no nuts.' },
   },
   {
     id: 'pk-mango-lassi',
@@ -1830,7 +1830,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['snacks', 'lunch', 'evening'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-mango-lassi (research/recipes/pk-mango-lassi.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 707 g. Amounts between the three recipes, plus 50 g of melted ice. Tea for Turmeric gives 304 kcal for 16 oz (about 62 per 100 g), Veg Recipes of India 259 for a third of about 900 g (about 86 per 100 g); ours 73. Servings: 1.03 g/ml, as our sweet lassi. Restaurant and bottled mango lassi is often sweeter.' },
+    source: { citation: 'Recipe R-pk-mango-lassi (research/recipes/pk-mango-lassi.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 707 g. Amounts between the three recipes, plus 50 g of melted ice. Per 100 g: Swasthi about 59 kcal, Tea for Turmeric about 62 (304 for 16 oz), Veg Recipes of India about 86 (259 for a third of about 900 g); ours 73. Servings: 1.03 g/ml, as our sweet lassi. Restaurant and bottled mango lassi is often sweeter.' },
   },
   {
     id: 'pk-namkeen-lassi',
@@ -1850,7 +1850,7 @@ export default [
     tags: ['pakistani', 'vegetarian'],
     slots: ['lunch', 'dinner', 'snacks'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-pk-namkeen-lassi (research/recipes/pk-namkeen-lassi.md)', method: 'recipe', confidence: 'C', reviewer: 'zainab', date: '2026-12-25', notes: 'Worked out from ingredients (4 published recipes); weight as served 855 g. Water and ice 360 g for 2 cups of yogurt, as in the first recipe; the others use from ¼ to 1 cup of water for each cup of yogurt. Half the pot: I Knead to Eat 149 kcal, ours 152. Clearcals, with less water: 48 kcal per 100 g, ours 35. Servings: 1.03 g/ml, as our sweet lassi. Very thin lassi (chaas), about 1 part yogurt to 3 parts water, has less than half the kcal.' },
+    source: { citation: 'Recipe R-pk-namkeen-lassi (research/recipes/pk-namkeen-lassi.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (4 published recipes); weight as served 855 g. Water and melted ice 360 g for 2 cups of yogurt; the first recipe has 1½ cups of water and ½ cup of ice, the others from ¼ to 1 cup of water for each cup of yogurt. Half the pot: I Knead to Eat 149 kcal, ours 152. Clearcals, with less water: 48 kcal per 100 g, ours 35. Servings: 1.03 g/ml, as our sweet lassi. Very thin lassi (chaas), about 1 part yogurt to 3 parts water, has less than half the kcal.' },
   },
   {
     id: 'pk-isabgol',
@@ -1869,6 +1869,6 @@ export default [
     tags: ['pakistani', 'vegetarian', 'vegan', 'packaged'],
     slots: ['breakfast', 'evening'],
     halal: { status: 'halal', reason: 'Plain husk of a plant seed. Flavoured or capsule products need a label check.' },
-    source: { citation: 'Label GutBio Psyllium Husk (Aldi) (Open Food Facts 24025881, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'zainab', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: packets of whole husk give 5 g for 1 tablespoon (Organic India, Yerba Prima) and 4.2 g for 2 heaped teaspoons (Sprouts); a level teaspoon is about 1.7 g. Almost all of it is fibre: 88 g fibre and only 2 g other carbs per 100 g. American packets count the fibre inside the carbs. Mix it with a full glass of water.' },
+    source: { citation: 'Label GutBio Psyllium Husk (Aldi) (Open Food Facts 24025881, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: packets of whole husk give 5 g for 1 tablespoon (Organic India, Yerba Prima) and 4.2 g for 2 heaped teaspoons (Sprouts); a level teaspoon is about 1.7 g. A plant fibre that you stir into a full glass of water and drink at once. Almost all of it is fibre: 88 g per 100 g, with only 2 g of other carbs. The 190 kcal are from the table on the back of the packet, which counts fibre at 2 kcal per g as our other European labels do; the 511 kcal printed on its front does not fit these numbers. American packets count the fibre inside the carbs.' },
   },
 ];

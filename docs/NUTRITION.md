@@ -786,16 +786,21 @@ Yusuf and Zainab record each prep's components and their storage ids in the reci
 - **Karchi (serving ladle).** It is not defined. A researcher may add a `karchi` serving to a
   specific dish only with a published source.
 - **"Plate" of rice or biryani.** The Pakistan guidelines' "1 plate = 100 g" is a menu-planning
-  convention, not a served plate, so we do **not** use it. No published served-plate weight has been
-  found (search again 2026-10-14). Until one is, a plate is a **labelled Lab assumption**
-  (`RULES.vocab.servingRules.assumedPlate`, gate G23):
+  convention, not a served plate, so we do **not** use it.
+- **Biryani has a published portion: 350 g** (found by Yusuf, checked 2026-12-25). Indian Railways sells
+  one person's chicken, egg or vegetable biryani as 350 g (https://businessconnectindia.in/?p=79391).
+  The three chicken biryanis carry it as serving id `full-plate`, "1 full plate (350 g), edible part".
+  It is a weight sold to one person, not a home plate that somebody weighed, and an older railway list
+  has 270 g of biryani plus 80 g of curd.
+- **Other rice plates:** no published weight found (last search 2026-10-14). Until one is, a plate is a
+  **labelled Lab assumption** (`RULES.vocab.servingRules.assumedPlate`, gate G23):
   - Serving ids `plate` and `half-plate` only.
   - The label says "assumed" and gives the plate in katoris, e.g. "1 plate (home), assumed 2 katori".
   - The grams are a multiple of ½ of the food's own `katori` serving (±2%).
   - A home plate of plain chawal = **2 medium katori** (2 × 134 g = 268 g); ½ plate = 1 katori.
     Daal chawal uses the same plate: 2 katori rice + 1 katori daal = 468 g.
-  - Zainab keeps looking for a published plate weight (Sprint 2). A sourced weight replaces the
-    assumption and drops "assumed" from the label.
+  - A sourced weight replaces the assumption, drops "assumed" from the label and uses another
+    serving id, as `full-plate` does for biryani.
 
 ### 5.6 Portion chips and "thora sa" (`RULES.portionChips`, Meeting 003)
 
@@ -1053,7 +1058,7 @@ Kenji's official data gate (`tests/data/`) implements the same rules from this t
   - "set my chai once".
 - **Sprint 3:** Ramadan mode (§12), protein tips (§13), weight trend (§14) and kam tel variants (§6.1)
   are specified in rules 1.7.0. The final data audit is still to come.
-- **Open:** a published weight for the "plate" (replaces the assumed plate, §5.5); karchi if a source exists.
+- **Open:** a published weight for a plate of plain rice or daal chawal (biryani has one, §5.5); karchi if a source exists.
 
 ---
 

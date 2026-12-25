@@ -142,7 +142,7 @@ export default [
     tags: ['spanish', 'catalan', 'vegetarian', 'vegan'],
     slots: ['breakfast'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-es-tostada-con-aceite (research/recipes/es-tostada-con-aceite.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-10-14', notes: 'Standard recipe from 4 references; cooked weight 61.4 g for 1 tostada (2 slices of barra); oil per slice varies a lot.' },
+    source: { citation: 'Recipe R-es-tostada-con-aceite (research/recipes/es-tostada-con-aceite.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Standard recipe from 4 references; cooked weight 61.4 g for 1 tostada (2 slices of barra); oil per slice varies a lot.' },
   },
   {
     id: 'es-pisto',

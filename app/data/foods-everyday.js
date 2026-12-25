@@ -5234,7 +5234,7 @@ export default [
     tags: ['international', 'mediterranean', 'vegetarian', 'vegan'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-intl-pasta-tomato (research/recipes/intl-pasta-tomato.md)', method: 'recipe', confidence: 'C', reviewer: 'javier', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 1499 g. 100 g dry pasta a person (the three pages use 75 to 125 g); the sauce is boiled down to about 600 g (assumed). A quarter is 526 kcal. Cup of Yum gives 460 with less oil and tomato, Consumer 615 with vegetables and more oil. With 125 g of tomate frito from a jar in place of the home sauce, a plate has about 450 kcal. Grated cheese is not counted: log it apart, and note that it can be made with animal rennet (cuajo).' },
+    source: { citation: 'Recipe R-intl-pasta-tomato (research/recipes/intl-pasta-tomato.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 1499 g. 100 g dry pasta a person (the three pages use 75 to 125 g); the sauce is boiled down to about 600 g (assumed). A quarter is 526 kcal. Cup of Yum gives 460 with less oil and tomato, Consumer 615 with vegetables and more oil. With 125 g of tomate frito from a jar in place of the home sauce, a plate has about 450 kcal. Grated cheese is not counted: log it apart, and note that it can be made with animal rennet (cuajo).' },
   },
   {
     id: 'es-paella-de-marisco',
@@ -5256,7 +5256,7 @@ export default [
     tags: ['spanish', 'catalan', 'mediterranean', 'seafood-other'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'check', reason: 'Made at home with fish stock it has no meat. Restaurants may cook the stock or the mussels with wine, and a mixed paella (paella mixta) may have chicken or pork; ask.' },
-    source: { citation: 'Recipe R-es-paella-de-marisco (research/recipes/es-paella-de-marisco.md)', method: 'recipe', confidence: 'C', reviewer: 'javier', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 1400 g. 80 g raw rice a person (the three pages use 63 to 100 g). Raw weight without the boiled-off stock gives about 1,400 g cooked (assumed). A quarter is about 540 kcal; Consumer gives 505 with 63 g rice and more oil. Frozen paellas sold in Spain have 120 to 165 kcal per 100 g. Servings: katori at 0.83 g/ml, as our other rice dishes.' },
+    source: { citation: 'Recipe R-es-paella-de-marisco (research/recipes/es-paella-de-marisco.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 1400 g. 80 g raw rice a person (Consumer 63 g, Directo al Paladar 75 g; OKdiario has 400 g and does not say for how many). Raw weight without the boiled-off stock gives about 1,400 g cooked (assumed). A quarter is about 540 kcal; Consumer gives 505 with 63 g rice and more oil. Servings: katori at 0.83 g/ml, as our other rice dishes.' },
   },
   {
     id: 'es-arroz-a-la-cubana',
@@ -5278,7 +5278,7 @@ export default [
     tags: ['spanish', 'catalan', 'vegetarian', 'contains-egg'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'halal', reason: 'Rice, tomato and egg only. Some places add sausage or bacon, which is usually pork; ask.' },
-    source: { citation: 'Recipe R-es-arroz-a-la-cubana (research/recipes/es-arroz-a-la-cubana.md)', method: 'recipe', confidence: 'C', reviewer: 'javier', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 372 g. One plate: rice, tomate frito and one egg, about 524 kcal. Cookidoo gives 533 with banana and less rice; Consumer gives 842 with a battered fried banana and much more oil. Servings: katori at 0.83 g/ml, as our other rice dishes. The fried banana that many people add is not counted: log it apart.' },
+    source: { citation: 'Recipe R-es-arroz-a-la-cubana (research/recipes/es-arroz-a-la-cubana.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 372 g. One plate: rice, tomate frito and one egg, about 524 kcal. Cookidoo gives 533 with banana and less rice; Consumer gives 842 with a battered fried banana and much more oil. Servings: katori at 0.83 g/ml, as our other rice dishes. The fried banana that many people add is not counted: log it apart.' },
   },
   {
     id: 'es-pizza-margarita-super',
@@ -5297,7 +5297,7 @@ export default [
     tags: ['international', 'spanish', 'vegetarian', 'packaged'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'check', reason: 'Cheese can be made with animal rennet (cuajo), and this label does not say which kind. Tomato and cheese only, no meat.' },
-    source: { citation: 'Label Hacendado Pizzas tomate y queso, 2 x 285 g (Open Food Facts 8480000635976, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Values as printed on the packet. Servings: the frozen pack holds 2 pizzas of 285 g; the fresh Hacendado margarita weighs 410 g. The fresh 410 g one (Open Food Facts 8480000634863) has 246 kcal per 100 g with more fat (8.9 g) and less carbohydrate (27 g).' },
+    source: { citation: 'Label Hacendado Pizzas tomate y queso, 2 x 285 g (Open Food Facts 8480000635976, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Values as printed on the packet. Servings: the frozen pack holds 2 pizzas of 285 g; the fresh Hacendado margarita weighs 410 g. The fresh 410 g one (Open Food Facts 8480000634863) has 246 kcal per 100 g with more fat (8.9 g) and less carbohydrate (27 g).' },
   },
   {
     id: 'es-pizza-atun-super',
@@ -5314,7 +5314,7 @@ export default [
     tags: ['international', 'spanish', 'seafood-fish', 'packaged'],
     slots: ['lunch', 'dinner'],
     halal: { status: 'check', reason: 'Cheese can be made with animal rennet (cuajo), and this label does not say which kind. Read the name too: the fresh "atún y bacón" pizza next to it has bacon, which is pork.' },
-    source: { citation: 'Label Hacendado Pizza atún ultracongelada, 390 g (Open Food Facts 8480000635013, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Values as printed on the packet. Other tuna pizzas sold in Spain have 200 to 260 kcal per 100 g.' },
+    source: { citation: 'Label Hacendado Pizza atún ultracongelada, 390 g (Open Food Facts 8480000635013, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Values as printed on the packet. Other tuna pizzas sold in Spain have 200 to 260 kcal per 100 g.' },
   },
   {
     id: 'es-palmera-chocolate',
@@ -5326,13 +5326,13 @@ export default [
     per100g: { kcal: 526, protein: 5, carbs: 53, fat: 32, fiber: 3.1, sugars: 31, satFat: 21, sodium: 232 },
     servings: [
       { id: 'piece', label: '1 palmera (shop packet, 80 g)', grams: 80, default: true },
-      { id: 'large', label: '1 large bakery palmera, assumed', grams: 130 },
+      { id: 'large', label: '1 large bakery palmera (130 g)', grams: 130 },
       { id: 'small', label: '1 small palmera', grams: 34 },
     ],
     tags: ['spanish', 'packaged'],
     slots: ['breakfast', 'evening', 'snacks'],
-    halal: { status: 'check', reason: 'This packet lists vegetable fats only. Others are made with lard (manteca de cerdo) or E-471 of unstated origin, and some pastry shops may add spirits to the filling; read the label or ask.' },
-    source: { citation: 'Label Dulcesol Palmera bañada al cacao, 80 g (Open Food Facts 8410087004167, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: large = our 90 g bakery palmera plus a coating of 31 %, the share on this label; small = the serving on the Dia packet. Most other packets have 520 to 570 kcal per 100 g.' },
+    halal: { status: 'check', reason: 'This packet lists vegetable fats only. Others are made with lard (manteca de cerdo, pork fat) or with E-471, a fat that can be animal or plant. Read the label, or ask at the bakery.' },
+    source: { citation: 'Label Dulcesol Palmera bañada al cacao, 80 g (Open Food Facts 8410087004167, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: large = the chocolate palmera in the portion table of the Universidad Complutense de Madrid (2015); small = the serving on the Dia packet. Other packets have about 505 to 590 kcal per 100 g.' },
   },
   {
     id: 'es-churros-con-chocolate',
@@ -5350,7 +5350,7 @@ export default [
     tags: ['spanish', 'vegetarian', 'fried'],
     slots: ['breakfast', 'evening'],
     halal: { status: 'halal', reason: 'The two packets used here list nothing doubtful. At a churrería, ask which fat they fry in.' },
-    source: { citation: 'Recipe R-es-churros-con-chocolate (research/recipes/es-churros-con-chocolate.md)', method: 'recipe', confidence: 'C', reviewer: 'javier', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 279 g. Our two packet records added up: 447 kcal. The home recipes give 593 (Consumer) and 525 (Cookidoo) a portion, because their chocolate is richer and the portion of dough is larger. A cup in a churrería may be nearer to those. Servings: churro 23 g, weighed by Universidad Complutense de Madrid; cup 200 ml. For more churros or a second cup, log churros and chocolate a la taza apart.' },
+    source: { citation: 'Recipe R-es-churros-con-chocolate (research/recipes/es-churros-con-chocolate.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (3 published recipes); weight as served 279 g. Our two packet records added up: 447 kcal. The home recipes give 593 (Consumer) and 525 (Cookidoo) a portion, because their chocolate is richer and the portion of dough is larger. A cup in a churrería may be nearer to those. Servings: churro 23 g, weighed by Universidad Complutense de Madrid; cup 200 ml. The chocolate here is a light packet one. Chocolate made with milk and a chocolate bar can have 40 to 150 kcal more a cup. For more churros or a second cup, log churros and chocolate a la taza apart.' },
   },
   {
     id: 'es-cafe-con-leche-avena',
@@ -5368,7 +5368,7 @@ export default [
     tags: ['spanish', 'international', 'vegetarian', 'vegan'],
     slots: ['breakfast', 'evening'],
     halal: { status: 'halal' },
-    source: { citation: 'Recipe R-es-cafe-con-leche-avena (research/recipes/es-cafe-con-leche-avena.md)', method: 'recipe', confidence: 'C', reviewer: 'javier', date: '2026-12-25', notes: 'Worked out from ingredients (2 published recipes); weight as served 300 g. One part coffee, two parts oat drink. The two pages say half and half, but the first also pours 150 ml of milk on one short espresso; this is between the two. They give no kcal; our café con leche with cow milk has 38 kcal per 100 g. Sugar is not counted. Barista oat drink has about 61 kcal per 100 ml (Oatly, Open Food Facts 7394376616037), so a large cup made with it has about 105 kcal.' },
+    source: { citation: 'Recipe R-es-cafe-con-leche-avena (research/recipes/es-cafe-con-leche-avena.md)', method: 'recipe', confidence: 'C', reviewer: 'ayesha', date: '2026-12-25', notes: 'Worked out from ingredients (2 published recipes); weight as served 300 g. One part coffee, two parts oat drink. The two pages say half and half, but the first also pours 150 ml of milk on one short espresso; this is between the two. They give no kcal; our café con leche with cow milk has 38 kcal per 100 g. Sugar is not counted. Barista oat drink has about 61 kcal per 100 ml (Oatly, Open Food Facts 7394376616037), so a large cup made with it has about 105 kcal.' },
   },
   {
     id: 'es-batido-proteinas',
@@ -5377,15 +5377,15 @@ export default [
     aliases: ['protein drink', 'ready to drink protein shake', 'protein milk', 'protein milkshake', 'bottled protein shake', 'batido proteico', 'batido de proteínas mercadona', 'batido proteínas', 'batido proteinas hacendado', 'batido +proteínas', 'bebida proteica', 'leche con proteínas', 'batut de proteïnes', 'batut proteic', 'chocolate protein shake', 'protein wala doodh'],
     group: 'drink-milk',
     state: 'as sold, chocolate, with sweetener',
-    per100g: { kcal: 47, protein: 8.8, carbs: 2.1, fat: 0.3, fiber: 0, sugars: 2.1, satFat: 0.1, sodium: 78 },
+    per100g: { kcal: 48, protein: 9.1, carbs: 2.2, fat: 0.3, fiber: 0, sugars: 2.2, satFat: 0.1, sodium: 80 },
     servings: [
-      { id: 'carton', label: '1 carton (330 ml, 30 g protein)', grams: 340, default: true },
-      { id: 'half', label: '½ carton', grams: 170 },
+      { id: 'carton', label: '1 carton (330 g, 30 g protein)', grams: 330, default: true },
+      { id: 'half', label: '½ carton', grams: 165 },
     ],
     tags: ['international', 'spanish', 'vegetarian', 'packaged', 'gym'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal', reason: 'This label lists milk, milk protein, cocoa, gums and sweetener; no gelatine. Check other brands.' },
-    source: { citation: 'Label Hacendado Batido lácteo sabor chocolate +Proteínas 30 g, 330 ml (Open Food Facts 8402001025334, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Label per 100 ml ÷ 1.03 g/ml. Values as printed on the packet. Servings: carton of 330 ml at 1.03 g/ml. Values read from the pack photo in the Mercadona shop. Vanilla and coffee have 46 kcal per 100 ml. The strawberry bottle with 20 g protein (280 g) has 140 kcal.' },
+    source: { citation: 'Label Hacendado Batido lácteo sabor chocolate +Proteínas 30 g, 330 g (Open Food Facts 8402001025334, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Fibre not on the label; 0 used. Values as printed on the packet. Servings: the packet gives its values per 100 g and per carton of 330 g (158 kcal). Chocolate flavour. Other flavours and brands differ a little; check the packet.' },
   },
   {
     id: 'intl-creatine',
@@ -5402,7 +5402,7 @@ export default [
     tags: ['international', 'gym', 'packaged'],
     slots: ['breakfast', 'evening', 'snacks'],
     halal: { status: 'halal', reason: 'Plain powder: this label lists creatine monohydrate only. Flavoured powders, capsules and gummies may have gelatine; read the label.' },
-    source: { citation: 'Label BioTechUSA 100% Creatine Monohydrate (Open Food Facts 5999076227426, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: powder plus 200 ml of water. Only a tick that you took it: it adds no calories and no protein. A few brands print 400 kcal per 100 g, which would be 20 kcal for 5 g.' },
+    source: { citation: 'Label BioTechUSA 100% Creatine Monohydrate (Open Food Facts 5999076227426, read 2026-12-25)', method: 'label', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Values as printed on the packet. Servings: powder plus 200 ml of water. Only a tick that you took it: this label prints 0 kcal and no protein.' },
   },
   {
     id: 'intl-egg-white-cooked',
@@ -5420,6 +5420,6 @@ export default [
     tags: ['international', 'vegetarian', 'contains-egg', 'gym'],
     slots: ['breakfast', 'snacks', 'lunch', 'dinner'],
     halal: { status: 'halal' },
-    source: { citation: 'USDA FDC FNDDS 2707170', method: 'direct', confidence: 'B', reviewer: 'javier', date: '2026-12-25', notes: 'Egg, white, cooked, no added fat. USDA carbs by difference 2.35 g (no fibre), used as available carbs. USDA survey food. The British table (CoFID, white, boiled) has the same 52 kcal with 13 g protein; USDA raw white has 10.9 g. Oil for frying is not counted: log it apart.' },
+    source: { citation: 'USDA FDC FNDDS 2707170', method: 'direct', confidence: 'B', reviewer: 'ayesha', date: '2026-12-25', notes: 'Egg, white, cooked, no added fat. USDA carbs by difference 2.35 g (no fibre), used as available carbs. USDA survey food. The British table (CoFID, white, boiled) has the same 52 kcal with 13 g protein; USDA raw white has 10.9 g. Oil for frying is not counted: log it apart.' },
   },
 ];

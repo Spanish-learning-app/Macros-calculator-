@@ -329,7 +329,7 @@ export default [
       method: 'recipe',
       confidence: 'C',
       reviewer: 'ayesha',
-      date: '2026-10-14',
+      date: '2026-12-25',
       notes: 'Cooked yield 0.795; added fat 24.1 g/100 g. Cross-check: CoFID 2021 11-1104 333 kcal (+16%).',
     },
   },

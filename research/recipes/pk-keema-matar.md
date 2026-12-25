@@ -21,7 +21,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 1177.5 g. Weight as served: 840 g. Added fat: 70 g.
 - Per 100 g: 237 kcal, protein 12.8 g, carbs 5 g, fat 17.7 g, fibre 1.9 g.
-- Why this version: Oil: 3 tbsp in the first recipe, ½ cup in the other two; 5 tbsp here, the same share as in our keema record. Weight as served from a water balance: onion browned, tomato cooked down, added water cooked off. For 454 g of mince and four people Tea for Turmeric gives 449 kcal each, ours 452; I Knead to Eat gives 427 kcal per 100 g of raw mince, ours 398.
+- Why this version: Oil: 3 tbsp in the first recipe, ½ cup in the other two; 5 tbsp here, the same share as in our keema record. Weight as served from a water balance: onion browned, tomato cooked down, added water cooked off. For 454 g of mince and four people Tea for Turmeric gives 449 kcal each, ours 452; I Knead to Eat gives 427 kcal per 100 g of raw mince, ours 398. It has the same kcal as our plain keema (236) because that one has potato and peas in it too, with the same share of mince.
 
 ## References
 

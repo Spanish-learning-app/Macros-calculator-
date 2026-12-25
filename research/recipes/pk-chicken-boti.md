@@ -19,7 +19,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 1198 g. Weight as served: 880 g. Added fat: 35 g.
 - Per 100 g: 187 kcal, protein 24.6 g, carbs 1.8 g, fat 8.4 g, fibre 0.5 g.
-- Why this version: Chicken weight after the grill from USDA protein, raw against roasted: 759 g from 1 kg; the marinade dries to about 120 g. For 113 g of raw chicken Cup of Yum gives 171 kcal (tikka boti), ours 187; for 125 g with more oil 261 (boti kabab), ours 206.
+- Why this version: Oil for 1 kg of raw chicken in the three pages: about 30, 45 and 80 g; 35 g here. Chicken weight after the grill from USDA protein, raw against roasted: 759 g from 1 kg; the marinade dries to about 120 g. For 113 g of raw chicken Cup of Yum gives 171 kcal (tikka boti), ours 187; for 125 g with more oil 261 (boti kabab), ours 206.
 
 ## References
 

@@ -18,7 +18,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 1944 g. Weight as served: 1400 g. Added fat: 50 g.
 - Per 100 g: 153 kcal, protein 7.5 g, carbs 19.8 g, fat 4.6 g, fibre 0.3 g.
-- Why this version: 80 g raw rice a person (the three pages use 63 to 100 g). Raw weight without the boiled-off stock gives about 1,400 g cooked (assumed). A quarter is about 540 kcal; Consumer gives 505 with 63 g rice and more oil. Frozen paellas sold in Spain have 120 to 165 kcal per 100 g.
+- Why this version: 80 g raw rice a person (Consumer 63 g, Directo al Paladar 75 g; OKdiario has 400 g and does not say for how many). Raw weight without the boiled-off stock gives about 1,400 g cooked (assumed). A quarter is about 540 kcal; Consumer gives 505 with 63 g rice and more oil.
 
 ## References
 

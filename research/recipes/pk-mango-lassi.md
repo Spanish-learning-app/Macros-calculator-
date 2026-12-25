@@ -11,7 +11,7 @@ Written by `research/everyday/build.mjs` from the spec; edit the spec, not this 
 
 - Raw total: 657 g. Weight as served: 707 g. Added fat: 0 g.
 - Per 100 g: 73 kcal, protein 2.1 g, carbs 12.4 g, fat 1.8 g, fibre 0.6 g.
-- Why this version: Amounts between the three recipes, plus 50 g of melted ice. Tea for Turmeric gives 304 kcal for 16 oz (about 62 per 100 g), Veg Recipes of India 259 for a third of about 900 g (about 86 per 100 g); ours 73.
+- Why this version: Amounts between the three recipes, plus 50 g of melted ice. Per 100 g: Swasthi about 59 kcal, Tea for Turmeric about 62 (304 for 16 oz), Veg Recipes of India about 86 (259 for a third of about 900 g); ours 73.
 
 ## References
 

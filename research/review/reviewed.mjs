@@ -23,7 +23,7 @@ export const REVIEWS = {
   'es-cola-cao-con-leche': '2026-10-14',
   'es-bocadillo-de-tortilla': '2026-10-14',
   'es-bocadillo-de-atun': '2026-10-14',
-  'es-tostada-con-aceite': '2026-10-14',
+  'es-tostada-con-aceite': '2026-12-25', // checked again, research/review/last-batch.md
   'intl-salad-kachumber': '2026-10-14',
   'intl-raita': '2026-10-14',
   'med-chicken-shawarma': '2026-10-14',
@@ -59,7 +59,7 @@ export const REVIEWS = {
   'pk-naan': '2026-10-14',
   'pk-roghni-naan': '2026-10-14',
   'pk-paratha-home': '2026-10-14',
-  'pk-paratha-dhaba': '2026-10-14',
+  'pk-paratha-dhaba': '2026-12-25', // checked again, research/review/last-batch.md
   'pk-anda-paratha': '2026-10-14',
   'pk-aloo-paratha': '2026-10-14',
   'pk-daal-chawal': '2026-10-14',
@@ -84,7 +84,7 @@ export const REVIEWS = {
   'pk-aloo-gobi-home': '2026-10-14',
   'pk-omelette-desi': '2026-10-14',
   'pk-fruit-chaat': '2026-10-14',
-  'pk-chicken-biryani-home': '2026-10-14',
+  'pk-chicken-biryani-home': '2026-12-25', // checked again, research/review/last-batch.md
   'pk-chicken-pulao-home': '2026-10-14',
   'pk-aloo-gosht-home': '2026-10-14',
   'pk-keema-home': '2026-10-14',
@@ -102,12 +102,12 @@ export const REVIEWS = {
   'pk-chana-daal-restaurant': '2026-10-14',
   'pk-mutton-karahi-restaurant': '2026-10-14',
   'pk-aloo-gosht-restaurant': '2026-10-14',
-  'pk-chicken-biryani-restaurant': '2026-10-14',
+  'pk-chicken-biryani-restaurant': '2026-12-25', // checked again, research/review/last-batch.md
   'pk-chicken-pulao-restaurant': '2026-10-14',
   'pk-nihari-restaurant': '2026-10-14',
   'pk-seekh-kebab': '2026-10-14',
   'pk-chicken-tikka': '2026-10-14',
-  'pk-chapli-kebab': '2026-10-14',
+  'pk-chapli-kebab': '2026-12-25', // checked again, research/review/last-batch.md
   'pk-chanay-halwa-puri': '2026-10-14',
   'pk-chicken-korma-restaurant': '2026-10-14',
   'pk-chicken-tikka-rice-box': '2026-10-14',
@@ -201,7 +201,7 @@ export const REVIEWS = {
   'pk-mash-daal-light': '2026-10-15',
   'pk-chana-daal-light': '2026-10-15',
   'pk-aloo-gobi-light': '2026-10-15',
-  'pk-chicken-biryani-light': '2026-10-15',
+  'pk-chicken-biryani-light': '2026-12-25', // checked again, research/review/last-batch.md
   'pk-chicken-pulao-light': '2026-10-15',
   'pk-aloo-gosht-light': '2026-10-15',
   'pk-keema-light': '2026-10-15',
@@ -767,6 +767,32 @@ export const REVIEWS = {
   'med-fattoush': '2026-12-25',
   'pk-rabri': '2026-12-25',
   'pk-sohan-halwa': '2026-12-25',
+  // Last batch, Zainab (review F, research/review/last-batch.md)
+  'pk-chai-half-milk-0tsp': '2026-12-25',
+  'pk-chai-half-milk-1tsp': '2026-12-25',
+  'pk-chai-half-milk-2tsp': '2026-12-25',
+  'pk-chicken-yakhni': '2026-12-25',
+  'pk-keema-matar': '2026-12-25',
+  'pk-mutton-korma-home': '2026-12-25',
+  'pk-chicken-boti': '2026-12-25',
+  'pk-chana-chawal': '2026-12-25',
+  'pk-bhunay-chanay': '2026-12-25',
+  'pk-banana-shake': '2026-12-25',
+  'pk-mango-lassi': '2026-12-25',
+  'pk-namkeen-lassi': '2026-12-25',
+  'pk-isabgol': '2026-12-25',
+  // Last batch, Javier
+  'intl-pasta-tomato': '2026-12-25',
+  'es-paella-de-marisco': '2026-12-25',
+  'es-arroz-a-la-cubana': '2026-12-25',
+  'es-pizza-margarita-super': '2026-12-25',
+  'es-pizza-atun-super': '2026-12-25',
+  'es-palmera-chocolate': '2026-12-25',
+  'es-churros-con-chocolate': '2026-12-25',
+  'es-cafe-con-leche-avena': '2026-12-25',
+  'es-batido-proteinas': '2026-12-25',
+  'intl-creatine': '2026-12-25',
+  'intl-egg-white-cooked': '2026-12-25',
 };
 
 export function stampReview(rec) {
