@@ -201,7 +201,15 @@ test('backup: saved as a file that restores; the reminder comes after ten days a
   await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+01:00'));
   await open(page, '#/day', { days });
   const card = page.getByTestId('backup-reminder');
-  await expect(card.getByText('Save a copy of your diary')).toBeInViewport({ ratio: 1 }); // Nasreen 13
+  // Seen without scrolling (Nasreen 13), and not under the sticky totals or the add bar.
+  await expect
+    .poll(() =>
+      card.getByText('Save a copy of your diary').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }),
+    )
+    .toBe(true);
   await card.getByRole('button', { name: 'Not now' }).click();
   await expect(card).toHaveCount(0);
 

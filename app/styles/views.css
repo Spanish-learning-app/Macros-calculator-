@@ -885,7 +885,7 @@
 }
 
 .backup-card {
-  margin-top: var(--space-4);
+  margin-bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
   box-shadow: none;
   background: var(--surface-2);

@@ -160,7 +160,7 @@ export function mount(container, ctx) {
         tools,
         h('div', { class: 'fab-bar' }, fab),
       ),
-      h('div', { class: 'day-main' }, tipBox, backupBox, prepBox, emptyCard, slotsBox),
+      h('div', { class: 'day-main' }, backupBox, tipBox, prepBox, emptyCard, slotsBox),
     ),
     toast.el,
   );
@@ -1014,6 +1014,7 @@ export function mount(container, ctx) {
     if (!scrollPending) return;
     scrollPending = false;
     if (date !== store.today()) return;
+    if (backupBox.hasChildNodes()) return; // the jump would hide the monthly reminder at the top
     requestAnimationFrame(() => {
       if (userScrolled || !root.isConnected || sheet) return;
       const section = slotsBox.querySelector(`[data-testid="slot-${store.defaultSlot(date)}"]`);
