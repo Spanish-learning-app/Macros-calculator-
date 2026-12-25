@@ -178,6 +178,7 @@ export default {
   cocoa: { src: 'db', foodId: 'intl-cocoa-powder', label: 'Cocoa powder, unsweetened (cacao puro)', buy: { shop: 'super' } },
   'garlic-powder': { src: 'fdc', code: 171325, label: 'Garlic powder (ajo en polvo)', buy: { shop: 'super' } },
   thyme: { src: 'fdc', code: 170938, label: 'Thyme, dried (tomillo)', buy: { shop: 'super' } },
+  'paprika-smoked': { src: 'analogue', of: 'paprika', why: 'the same pepper, dried over smoke', label: 'Smoked paprika (pimentón de la Vera, dulce)', buy: { shop: 'super' } },
   allspice: { src: 'fdc', code: 171315, label: 'Allspice, ground (pimienta de Jamaica)', buy: { shop: 'super' } },
   'curry-powder': { src: 'fdc', code: 170924, label: 'Curry powder (curry en polvo)', buy: { shop: 'super' } },
 

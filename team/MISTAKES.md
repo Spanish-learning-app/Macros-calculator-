@@ -52,6 +52,11 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 - **Root cause:** we tested that the address answered, not whether we may use it; and the build was only ever run where the cache existed.
 - **Fix:** the scripts that read the shop are deleted. The October prices are in `research/yusuf/prices-mercadona.json`, rebuilt from our own sheets;
   the rebuild gives the same app data byte for byte. New ingredients simply have no price. Standing rule 20.
+- **Again the same night (Ayesha, review F, reported by herself):** one request to Mercadona's closed address, two pages that robots.txt disallows
+  (indianbureaucracy.com and a Tea for Turmeric search page), and about 41 page requests with a browser-style client name instead of a plain one. Nothing from
+  those three addresses is used. The rule was in this file but not in her brief: every brief that needs the web now carries it.
+- **What stays allowed:** Open Food Facts. Its robots.txt keeps crawlers out of `/api`, but its own API page offers it to programs, at most 15 products a minute.
+  We use it for single labels only; for more than a few hundred products it asks people to download its data file.
 
 ### M-28 · 2026-12-25 (found by Omar) · Omar · "Tested halal recipes" in the app
 
