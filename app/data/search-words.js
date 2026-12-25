@@ -62,7 +62,8 @@ export default {
   // Dairy
   'intl-milk-whole': 'leche, llet, milk',
   'intl-milk-lactose-free': 'leche sin lactosa, llet sense lactosa',
-  'intl-cream-cooking': 'heavy cream, nata para cocinar, crème fraîche',
+  'intl-cream-cooking': 'heavy cream, crème fraîche',
+  'intl-carrot': '!carrot sticks, baby carrots, palitos de zanahoria',
   'intl-skyr': 'skyr natural',
   'es-batido-proteinas': '!batido de proteínas, !protein drink, batido proteico',
   'es-yogur-griego': '!greek yogurt, !greek yoghurt',

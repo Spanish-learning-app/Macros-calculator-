@@ -3030,7 +3030,7 @@ export default [
     id: 'intl-buffalo-chicken-dip-box',
     name: 'Buffalo chicken dip with raw carrot and celery (snack box)',
     shortName: 'Buffalo chicken dip',
-    aliases: ['Crema de pollo picante (buffalo) con palitos de zanahoria y apio', 'Crema de pollastre picant (buffalo) amb bastonets de pastanaga i api', 'buffalo chicken dip', 'buffalo dip', 'spicy chicken dip', 'hot sauce chicken', 'high protein dip', 'dip de pollo', 'dip de pollo picante', 'pollo buffalo', 'crema de pollo', 'merienda proteica', 'carrot and celery sticks'],
+    aliases: ['Crema de pollo picante (buffalo) con palitos de zanahoria y apio', 'Crema de pollastre picant (buffalo) amb bastonets de pastanaga i api', 'buffalo chicken dip', 'buffalo dip', 'spicy chicken dip', 'hot sauce chicken', 'high protein dip', 'dip de pollo', 'dip de pollo picante', 'pollo buffalo', 'crema de pollo', 'merienda proteica'],
     group: 'lunchbox',
     state: 'prepared, one snack box as eaten (buffalo chicken dip 138 g, carrot and celery sticks 140 g)',
     per100g: {

@@ -39,7 +39,7 @@ Salt aim: about 1,200 mg sodium a box or less (the first 64 are mostly 900 to 1,
 - **77 and 68 stay `check`:** wheat wraps list E-471 or E-422 with no origin, as in sheet 63 and the wrap record.
 - **80 and 89 are `halal`:** cream cheese labels list milk, cream, salt and gums (Philadelphia read again today: "origen vegetal y alga"); the grated mix has microbial coagulant, as in sheets 57, 60 and 64.
 - **Soy sauce (65, 66, 70, 71, 72, 88):** halal only with a halal-certified bottle, same wording as sheets 49 and 51.
-- **`intl-cream-cooking` is now `check`**, with a reason (`research/everyday/spec-yusuf.mjs`). Open Food Facts labels read 2026-12-25:
+- **Cooking cream has its own record since this review, `es-nata-cocinar`, and it is `check`;** `intl-cream-cooking` is now only the 35 % cream, `halal` with a reason (`research/everyday/spec-yusuf.mjs`). Open Food Facts labels read 2026-12-25:
   - Cooking cream, all five list E-471 with no origin: Hacendado 8480000101990, Puleva 84117830, Kaiku 8410981992348, Alteza 8480024648006, Président 3155250329115.
   - Whipping cream 35 %, none of six lists it: Hacendado 8480000102751, Milbona 4056489355212 and 20578572, Alipende 8421691672734, Carrefour 8431876251678, El Corte Inglés 8433329109390.
 - Other creams unchanged: spray cream `check` (E-472b), sour cream `halal` (one Spanish label read, Carrefour 3560071175115: cream and cultures). No sheet uses the `cream` ingredient, so it needs no label note.
@@ -49,4 +49,4 @@ Salt aim: about 1,200 mg sodium a box or less (the first 64 are mostly 900 to 1,
 1. **75 and 79, frozen yogurt sauce:** safe, but it may turn grainy (University of Missouri Extension GH1501: milk sauces may curdle or separate). 79 freezes one portion of four. 75 freezes three because of the rice, so it has a tip: stir the second yogurt in on the night.
 2. **88:** no published figure for how much soy an egg takes up (web and PubMed searched). If the salt spread evenly through all the water, about 60 % could go into the eggs: about 650 mg, not 1,011. The app keeps the high number.
 3. **68:** 11 g saturated fat (beef, cheese, wrap), about half of a day's 22 g on 2,000 kcal. 160 g cheese instead of 200 g saves only 1 g, so I left it.
-4. **Cooking cream** has 50 to 60 % of the calories of the 35 % cream but shares its record. It needs a record of its own later.
+4. Cooking cream had shared the 35 % cream's record, at about twice its calories. Closed the same day: `es-nata-cocinar`, 194 kcal per 100 g (Puleva 18 %, the middle of the five labels).

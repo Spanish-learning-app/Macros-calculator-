@@ -17,7 +17,7 @@ export default {
     es: 'Crema de pollo picante (buffalo) con palitos de zanahoria y apio',
     ca: 'Crema de pollastre picant (buffalo) amb bastonets de pastanaga i api',
   },
-  aliases: ['buffalo chicken dip', 'buffalo dip', 'spicy chicken dip', 'hot sauce chicken', 'high protein dip', 'dip de pollo', 'dip de pollo picante', 'pollo buffalo', 'crema de pollo', 'merienda proteica', 'carrot and celery sticks'],
+  aliases: ['buffalo chicken dip', 'buffalo dip', 'spicy chicken dip', 'hot sauce chicken', 'high protein dip', 'dip de pollo', 'dip de pollo picante', 'pollo buffalo', 'crema de pollo', 'merienda proteica'],
   pitch: 'Pulled chicken in a creamy hot sauce, scooped up with crunchy carrot and celery. Made in one pot, good cold or warm.',
   eat: 'either',
   tags: ['international', 'meal-prep', 'eat-cold'],
