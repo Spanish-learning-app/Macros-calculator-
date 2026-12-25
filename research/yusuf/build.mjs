@@ -882,29 +882,6 @@ const WEEKS = {
       { day: 'Friday', breakfast: 'intl-banana-oat-smoothie-jar', lunch: 'es-lentejas-atun-burgos-salad-box', dinner: 'pk-microwave-chana-masala-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('es-yogur-proteinas-natural', 'pot', 1, 'protein-yogurt')] },
     ],
   },
-  // Budget v2 (Sprint 3, 2026-10-15), RETIRED 2026-10-16 (MISTAKES M-15): it cost more at the till than the low-cook
-  // week. Kept only so the page can say what v3 saved (computed, never typed); it is not published as a plan.
-  budgetV2: {
-    buy: { egg: { id: 31540, units: 6 } }, // the box of 6 large eggs, not 12
-    batches: [
-      { id: 'intl-tuna-tomato-pasta-box', when: 'Sunday', make: 2, scale: true },
-      { id: 'intl-chicken-spinach-pasta-bake-portion', when: 'Sunday', make: 4 },
-      { id: 'med-shakshuka-garbanzos-portion', when: 'Sunday', make: 2, scale: true },
-      { id: 'intl-overnight-oats-protein-jar', when: 'Sunday', make: 3 },
-      { id: 'es-bocadillo-pollo-piquillo-box', when: 'Monday night', make: 2 },
-      { id: 'med-lentil-rice-burgos-bowl-box', when: 'Wednesday night', make: 1 },
-      { id: 'med-menemen-portion', when: 'Wednesday night', make: 2 },
-      { id: 'intl-chicken-caesar-salad-box', when: 'Thursday night', make: 1, scale: true },
-      { id: 'pk-microwave-chana-masala-portion', when: 'Friday', make: 2 },
-    ],
-    days: [
-      { day: 'Monday', breakfast: 'intl-overnight-oats-protein-jar', lunch: 'intl-tuna-tomato-pasta-box', dinner: 'intl-chicken-spinach-pasta-bake-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('intl-apple', 'medium', 1, 'apple')] },
-      { day: 'Tuesday', breakfast: 'intl-overnight-oats-protein-jar', lunch: 'es-bocadillo-pollo-piquillo-box', dinner: 'med-shakshuka-garbanzos-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('intl-apple', 'medium', 1, 'apple')] },
-      { day: 'Wednesday', breakfast: 'intl-overnight-oats-protein-jar', lunch: 'es-bocadillo-pollo-piquillo-box', dinner: 'intl-chicken-spinach-pasta-bake-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('intl-kinnow', 'medium', 1, 'mandarin')] },
-      { day: 'Thursday', breakfast: 'med-menemen-portion', lunch: 'med-lentil-rice-burgos-bowl-box', dinner: 'med-shakshuka-garbanzos-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('es-yogur-proteinas-natural', 'pot', 1, 'protein-yogurt')] },
-      { day: 'Friday', breakfast: 'med-menemen-portion', lunch: 'intl-chicken-caesar-salad-box', dinner: 'pk-microwave-chana-masala-portion', ready: [R('intl-banana', 'medium', 1, 'banana'), R('intl-apple', 'medium', 1, 'apple')] },
-    ],
-  },
 };
 const PANTRY = new Set(['salt', 'black-pepper', 'cumin', 'paprika', 'turmeric', 'chilli-powder', 'cinnamon', 'oregano', 'bay-leaf', 'garam-masala', 'chaat-masala', 'coriander-seed', 'oil-olive', 'oil-sunflower', 'sugar']);
 // Javier's pack label (Meeting 004 `pack`) for a Mercadona line, when his record is the same pack we price.
@@ -1329,7 +1306,7 @@ function weekMd(rows) {
 function budgetWeekMd(rows) {
   const W = WEEKS.budget;
   const P = planWeek(rows, W);
-  const old = planWeek(rows, WEEKS.budgetV2); // retired; only for the "what changed" line
+  const old = { till: 77.17, packs: 43 }; // version 2 as published on 2026-10-15; only for the "what changed" line
   const low = WEEK_RESULT.v3; // weekMd runs first
   if (!low) throw new Error('budget week: the low-cook week must be computed first');
   const L = [];
@@ -1340,7 +1317,7 @@ function budgetWeekMd(rows) {
   const halal = ['chicken from the halal butcher', uses('mozzarella-light') ? 'mozzarella with microbial coagulant' : null, uses('burgos-0') ? 'queso de Burgos with *cuajo microbiano*' : null, 'no cheese with unstated rennet'].filter(Boolean);
   L.push('## A budget low-cook week', '');
   L.push(`The same idea for less: **${eur(P.till)} at the till** for Monday to Friday, ${ok ? `under the ${BUDGET_EUR} € target` : `**over** the ${BUDGET_EUR} € target`} and ${vsLow >= 0 ? `${eur(vsLow)} less than` : `${eur(-vsLow)} more than`} the low-cook week (both priced at Mercadona on ${WEEK_SNAP}). One Sunday cook (${P.mins.Sunday} minutes hands-on), short jobs on weekday evenings (${P.mins.other} minutes in all), and the same cheap staples in every prep: halal chicken breast, eggs, protein yogurt, oats, bananas, jarred lentils and chickpeas, wholewheat pasta and tomato. The days come to ${spanText(P, 'kcal')} kcal and ${spanText(P, 'protein')} g protein. All halal: ${andList(halal)}.`, '');
-  L.push(`**Version 3** (2026-10-16). Version 2 came to ${eur(old.till)} at the till${old.till > low.till ? ', more than the low-cook week,' : ''} while this page said "${BUDGET_EUR} € or less" (MISTAKES M-15). Version 3 buys ${P.groups.mercadona.length} different Mercadona packs instead of ${old.groups.mercadona.length} because the preps share their staples; ${small.length} packs are still bought for less than a quarter of their contents (${eur(small.reduce((a, x) => a + x.cost, 0))} of the till: ${andList(small.map((x) => lc(shortLabel(x.ingId).replace(/\s*\(.*\)/, '').replace(/,.*$/, ''))))}): that is the price of buying for one week only. Lunches: ${slotText(P, 1)}: ${lunchRules(P)}. Dinners: ${slotText(P, 2)}. Breakfasts: ${slotText(P, 0)}.`, '');
+  L.push(`**Version 3** (2026-10-16). Version 2 came to ${eur(old.till)} at the till${old.till > low.till ? ', more than the low-cook week,' : ''} while this page said "${BUDGET_EUR} € or less" (MISTAKES M-15). Version 3 buys ${P.groups.mercadona.length} different Mercadona packs instead of ${old.packs} because the preps share their staples; ${small.length} packs are still bought for less than a quarter of their contents (${eur(small.reduce((a, x) => a + x.cost, 0))} of the till: ${andList(small.map((x) => lc(shortLabel(x.ingId).replace(/\s*\(.*\)/, '').replace(/,.*$/, ''))))}): that is the price of buying for one week only. Lunches: ${slotText(P, 1)}: ${lunchRules(P)}. Dinners: ${slotText(P, 2)}. Breakfasts: ${slotText(P, 0)}.`, '');
   weekDaysMd(L, P);
   L.push(`**Variety:** lunches ${mix(P, 1)}; dinners ${mix(P, 2)}.`, '');
   weekShopMd(L, P);
@@ -1350,7 +1327,7 @@ function budgetWeekMd(rows) {
   const bought = new Set([...P.groups.mercadona, ...P.groups.butcher].map((x) => x.ingId));
   const staples = Object.entries(STAPLES).filter(([, ids]) => ids.some((i) => bought.has(i))).map(([w]) => w);
   planData('budget-week', 'Budget week', `${ok ? `Under ${BUDGET_EUR} € at the till` : 'Our cheapest week'}: one Sunday cook (${P.mins.Sunday} min hands-on) from the same few staples (${staples.join(', ')}), ${weekdayJobsText(P)}, ${spanText(P, 'protein')} g protein a day.`, P, W);
-  WEEK_RESULT.budget = { snap: WEEK_SNAP, target: BUDGET_EUR, totals: P.totals.map(({ day, kcal, protein, fiber, meals }) => ({ day, kcal, protein, fiber, breakfast: meals[0].s.id, lunch: meals[1].s.id, dinner: meals[2].s.id, lunchCuisine: meals[1].s.cuisine, dinnerCuisine: meals[2].s.cuisine })), sundayMinutes: P.mins.Sunday, weekdayMinutes: P.mins.other, till: P.till, eaten: P.eaten, tillPerDay: P.till / 5, eatenPerDay: P.eaten / 5, unpriced: P.unpriced, mercadonaPacks: P.groups.mercadona.length, v2Till: old.till, v2MercadonaPacks: old.groups.mercadona.length };
+  WEEK_RESULT.budget = { snap: WEEK_SNAP, target: BUDGET_EUR, totals: P.totals.map(({ day, kcal, protein, fiber, meals }) => ({ day, kcal, protein, fiber, breakfast: meals[0].s.id, lunch: meals[1].s.id, dinner: meals[2].s.id, lunchCuisine: meals[1].s.cuisine, dinnerCuisine: meals[2].s.cuisine })), sundayMinutes: P.mins.Sunday, weekdayMinutes: P.mins.other, till: P.till, eaten: P.eaten, tillPerDay: P.till / 5, eatenPerDay: P.eaten / 5, unpriced: P.unpriced, mercadonaPacks: P.groups.mercadona.length, v2Till: old.till, v2MercadonaPacks: old.packs };
   return L;
 }
 const WEEK_RESULT = {};

@@ -2,7 +2,6 @@
 // Lunch-box calculator (EuroFIR-style standard-recipe method, NUTRITION.md §6). Owner: Yusuf Benali.
 //
 //   node research/yusuf/fetch.mjs          # once: resolve ingredient values → ingredients.json
-//   node research/yusuf/mercadona.mjs fetch # refresh Mercadona Barcelona prices (optional)
 //   node research/yusuf/calc.mjs           # all sheets in research/yusuf/recipes/*.mjs → out/results.json
 //   node research/yusuf/calc.mjs <id|n>    # one sheet, verbose
 //
@@ -29,7 +28,6 @@ const root = path.join(here, '..', '..');
 const ING = JSON.parse(fs.readFileSync(path.join(here, 'ingredients.json'), 'utf8'));
 const RULES = (await import(pathToFileURL(path.join(root, 'app', 'data', 'rules.js')).href)).default;
 const usda = JSON.parse(fs.readFileSync(path.join(root, 'research', 'cache', 'usda', 'index.json'), 'utf8'));
-const MERC = path.join(root, 'research', 'cache', 'yusuf', 'mercadona');
 
 // ------------------------------------------------------------------ yields (cooked ÷ raw weight)
 const usdaP = (id) => {
@@ -101,38 +99,16 @@ export const PROPOSED_STORAGE = {
 };
 
 // ------------------------------------------------------------------ prices
-const MERC_META = JSON.parse(fs.readFileSync(path.join(MERC, 'fetched.json'), 'utf8'));
-function mercadonaIndex() {
-  const idx = new Map();
-  for (const f of fs.readdirSync(MERC).filter((n) => n.startsWith('cat_'))) {
-    const catDate = MERC_META.extra?.[f.slice(4, -5)] ?? MERC_META.date;
-    const walk = (c) => {
-      for (const p of c.products || []) if (!idx.has(p.id) || catDate === MERC_META.date) idx.set(p.id, { ...p, _date: catDate });
-      for (const s of c.categories || []) walk(s);
-    };
-    walk(JSON.parse(fs.readFileSync(path.join(MERC, f), 'utf8')));
-  }
-  return idx;
-}
-const MERC_IDX = mercadonaIndex();
-const MERC_DATE = MERC_META.date;
-// Dated snapshots (research/yusuf/mercadona.mjs snap): one read date for every category in the folder.
-const SNAP_ROOT = path.join(root, 'research', 'cache', 'yusuf', 'mercadona-snap');
-const SNAPS = new Map();
-function snapIndex(date) {
-  if (SNAPS.has(date)) return SNAPS.get(date);
-  const dir = path.join(SNAP_ROOT, date);
-  if (!fs.existsSync(dir)) throw new Error(`Mercadona snapshot ${date} missing: run node research/yusuf/mercadona.mjs snap`);
-  const idx = new Map();
-  for (const f of fs.readdirSync(dir).filter((n) => n.startsWith('cat_'))) {
-    const walk = (c) => {
-      for (const p of c.products || []) if (!idx.has(String(p.id))) idx.set(String(p.id), { ...p, _date: date });
-      for (const sc of c.categories || []) walk(sc);
-    };
-    walk(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
-  }
-  SNAPS.set(date, idx);
-  return idx;
+// Mercadona prices are facts we read in October 2026, kept in prices-mercadona.json: product → price and pack per read
+// date. The shop asks automated readers to stay out of its data address, so nothing here downloads them again. A product
+// without a price says so on the sheet.
+const MERC = JSON.parse(fs.readFileSync(path.join(here, 'prices-mercadona.json'), 'utf8'));
+const MERC_DATE = MERC.date;
+function mercadonaPrice(id, snap) {
+  const m = MERC.products[id];
+  if (!m) return null;
+  const date = snap && m.prices[snap] ? snap : Object.keys(m.prices).sort()[0];
+  return { id, name: m.name, date, ...m.prices[date] };
 }
 
 // opts.snap = 'YYYY-MM-DD': price every Mercadona item from that snapshot (the low-cook week), else each
@@ -142,26 +118,24 @@ export function priceOf(ingId, opts = {}) {
   if (!buy) return { shop: 'none', eurPerG: null, why: 'not bought separately' };
   if (buy.shop === 'bakery') return { shop: 'bakery', name: REG[ingId].label, eurPerG: null, note: 'bakery (forn) price not looked up' };
   if (buy.shop === 'mercadona') {
-    const snap = opts.snap ?? buy.snap;
     const pid = String(opts.id ?? buy.id); // opts.id: a smaller pack of the same food (the week list)
-    const p = (snap ? snapIndex(snap).get(pid) : null) ?? MERC_IDX.get(pid);
-    if (!p) return { shop: 'mercadona', eurPerG: null, why: `Mercadona product ${pid} not in the cache` };
-    const pi = p.price_instructions;
-    const price = Number(pi.unit_price);
+    const p = mercadonaPrice(pid, opts.snap ?? buy.snap);
+    if (!p) return { shop: 'mercadona', id: pid, name: REG[ingId].label.replace(/\s*\(.*$/, ''), eurPerG: null, why: `no price read for Mercadona product ${pid}` };
     let grams;
     let pack;
     if (buy.perUnitG) {
-      const units = opts.units ?? buy.units ?? pi.total_units ?? 1; // opts.units: a smaller box of the same food (the week list)
+      const units = opts.units ?? buy.units ?? 1; // opts.units: a smaller box of the same food (the week list)
       grams = units * buy.perUnitG;
       pack = `${units} × ${buy.perUnitG} g edible`;
-    } else if (pi.size_format === 'l') {
-      grams = pi.unit_size * 1000 * (buy.densityGPerMl ?? 1);
-      pack = `${pi.unit_size} l`;
+    } else if (p.unit === 'l') {
+      grams = p.size * 1000 * (buy.densityGPerMl ?? 1);
+      pack = `${p.size} l`;
     } else {
-      grams = (pi.drained_weight || pi.unit_size) * 1000;
-      pack = pi.drained_weight ? `${pi.unit_size * 1000} g (${pi.drained_weight * 1000} g drained)` : `${Math.round(pi.unit_size * 1000)} g`;
+      grams = (p.drained || p.size) * 1000;
+      pack = p.drained ? `${p.size * 1000} g (${p.drained * 1000} g drained)` : `${Math.round(p.size * 1000)} g`;
     }
-    return { shop: 'mercadona', id: p.id, name: p.display_name, packPrice: price, packG: grams, pack, eurPerG: price / grams, url: `https://tienda.mercadona.es/product/${p.id}/`, date: p._date };
+    if (!(p.price > 0 && grams > 0)) throw new Error(`${ingId}: Mercadona product ${pid} has no price or pack size in prices-mercadona.json`);
+    return { shop: 'mercadona', id: p.id, name: p.name, packPrice: p.price, packG: grams, pack, eurPerG: p.price / grams, url: `https://tienda.mercadona.es/product/${p.id}/`, date: p.date };
   }
   if (buy.shop === 'butcher') {
     const it = BUTCHER.items[buy.item];

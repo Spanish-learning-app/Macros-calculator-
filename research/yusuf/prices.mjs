@@ -1,6 +1,6 @@
 // Prices for items not bought at Mercadona (halal butcher, Pakistani/Moroccan grocery).
-// Owner: Yusuf Benali. Mercadona prices are NOT typed here: calc.mjs reads them from the live shop cache
-// (research/yusuf/mercadona.mjs fetch). Every number below was read on the page named, on the date given.
+// Owner: Yusuf Benali. Mercadona prices are not here: they are in prices-mercadona.json (read in October 2026)
+// and the shop is not read again. Every number below was read on the page named, on the date given.
 // eurPerKg null = no current price found; the cost per box then says what is missing.
 
 export const PRICE_DATE = '2026-10-13';

@@ -40,8 +40,18 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 17. **Read the clock (`date -u`) before writing any time** in a record or on the dashboard; never estimate it. (M-26)
 18. **Nothing about the Boss or the project goes out in a web request,** the app's name included: use a neutral client name. (M-27)
 19. **Never write "tested" for food nobody cooked.** Our recipes are worked out from published ones; say that. (M-28)
+20. **Before a script reads a website, read the site's robots.txt; and commit every input a build needs.** A folder that is not in the repo does not
+    exist tomorrow. (M-29)
 
 ## Log
+
+### M-29 · 2026-12-25 (found by Mariam and Omar) · Omar, Yusuf, Javier · Shop prices from a closed address, kept in a folder that vanished
+
+- **What happened:** in October our scripts read Mercadona's prices and labels from the shop's data address. Its robots.txt keeps automated readers
+  out of that address; nobody had looked. And the answers were only in an uncommitted cache, so on a new machine the meal-prep build could not run at all.
+- **Root cause:** we tested that the address answered, not whether we may use it; and the build was only ever run where the cache existed.
+- **Fix:** the scripts that read the shop are deleted. The October prices are in `research/yusuf/prices-mercadona.json`, rebuilt from our own sheets;
+  the rebuild gives the same app data byte for byte. New ingredients simply have no price. Standing rule 20.
 
 ### M-28 · 2026-12-25 (found by Omar) · Omar · "Tested halal recipes" in the app
 
