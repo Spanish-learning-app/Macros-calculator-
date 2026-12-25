@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { backupReminder } from '../../../app/core/backup.js';
 import {
   buildSearchIndex,
+  withSearchWords,
   isUncooked,
   searchClosest,
   typedAmount,
@@ -311,4 +312,52 @@ test('salt and spices are not searched for: one line says they do not count', as
   for (const q of ['salt', 'namak', 'haldi', 'canela', 'yeast'])
     assert.equal(isNotCounted(q), true, q);
   for (const q of ['salted butter', 'sal', 'masala dosa']) assert.equal(isNotCounted(q), false, q);
+});
+
+test('search: a "!" word marks the food people mean, below their own recipe and their habits', () => {
+  const food = (id, name, more = {}) => ({
+    id,
+    name,
+    group: 'daal-legume',
+    aliases: ['daal'],
+    ...more,
+  });
+  const foods = withSearchWords(
+    [
+      food('a', 'Daal mash'),
+      food('b', 'Masoor daal, red lentils'),
+      food('c', 'Mine', { userRecipe: true }),
+    ],
+    { b: '!daal, dhal' },
+  );
+  assert.deepEqual(foods[1].aliases, ['daal', 'dhal'], 'the mark is not part of the word');
+  assert.deepEqual(foods[1].firstFor, ['daal']);
+  const index = buildSearchIndex(foods);
+  const ids = (options) => searchClosest(index, 'dal', options).hits.map((x) => x.food.id);
+  assert.deepEqual(ids(), ['c', 'b', 'a']);
+  assert.deepEqual(ids({ hints: ['a'] }), ['c', 'b', 'a'], 'a meal hint does not undo it');
+  assert.deepEqual(ids({ boosts: { a: 1 } }), ['c', 'a', 'b'], 'what someone logs often does');
+});
+
+test('search: "X with Y" that is no dish shows X and Y, not one of them (Meeting 007)', async () => {
+  const { FOODS } = await import('../../../app/data/index.js');
+  const index = buildSearchIndex(FOODS);
+  const want = {
+    'pollo a la plancha con patatas': ['intl-chicken-breast-roasted', 'intl-potato-boiled'],
+    'grilled salmon with green beans': ['intl-salmon-fillet-cooked', 'intl-green-beans-boiled'],
+    'scrambled eggs and brown bread': ['intl-egg-scrambled', 'es-pan-integral'],
+    'greek yogurt + honey, with walnuts': ['es-yogur-griego', 'intl-walnuts'],
+  };
+  for (const [q, expected] of Object.entries(want)) {
+    const { hits, closest } = searchClosest(index, q);
+    assert.ok(closest.length >= 2, q);
+    for (const id of expected)
+      assert.ok(
+        hits.some((x) => x.food.id === id),
+        `${q}: ${id}`,
+      );
+  }
+  // A dish with "with" or "and" in its name is still one food.
+  assert.equal(searchClosest(index, 'fish and chips').closest, null);
+  assert.equal(searchClosest(index, 'roti with ghee').hits[0].food.id, 'pk-roti-ghee');
 });

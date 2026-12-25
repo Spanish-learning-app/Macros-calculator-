@@ -1,7 +1,8 @@
 // Extra search words for foods that already exist (Sprint 4). Hand-written; owner: Omar.
 // Food records are generated from the Lab's files; this is the one place to teach search a word people
 // type ("arroz", "chkn breast") without touching a record. app/data/index.js adds the words to the
-// food's aliases. Every id must exist and every word must find its food: tests/data/search-words.test.js.
+// food's aliases. "!word" also puts that food first when several share the word ("daal" is masoor, in Spain
+// "greek yogurt" is the full-fat griego). Every id must exist and every word must find its food: tests/data/search-words.test.js.
 
 export default {
   // Rice, bread, pasta
@@ -15,11 +16,13 @@ export default {
   'intl-atta-wholemeal': 'whole wheat flour, harina integral',
   'intl-flour-white': 'harina, flour, wheat flour, harina de trigo',
   'intl-pasta-cooked': 'orzo',
+  'intl-spaghetti-bolognese': '!macarrones con carne, macarrones a la boloñesa, pasta with meat sauce, pasta con carne',
   'intl-pancakes': 'crepe, crêpe, crepes, crep',
   'es-pan-integral': 'bran bread',
   // Eggs
   'intl-egg-boiled': 'egs, eg, huevo, huevos, ou, ous, ou dur, poached egg, poached eggs, huevo poché, huevos cocidos',
-  'intl-egg-fried': 'egs, huevo, huevos, huevos fritos, ous ferrats, sunny side up',
+  'intl-egg-fried': 'half fry, half fry anda, egs, huevo, huevos, huevos fritos, ous ferrats, sunny side up',
+  'intl-egg-whites-liquid': 'anday ka white, anda white, ande ka white, clara de huevo',
   // Chicken, turkey, meat
   'intl-chicken-breast-roasted':
     'pollo, pollastre, pechuga, pechuga a la plancha, pollo a la plancha, pit de pollastre, chkn, chkn breast, chicken, grilled chicken breast',
@@ -35,7 +38,9 @@ export default {
   'pk-kaleji': 'chicken liver, beef liver, hígado, higaditos',
   'intl-fried-chicken': 'kfc chicken, crispy chicken',
   'intl-burger-beef': 'hamburger, hamburguesa de ternera, homemade burger',
+  'med-doner-kebab': '!kebab wrap, chicken kebab wrap, kebab roll',
   // Fish
+  'intl-prawns-cooked': '!gambas, !prawns, !shrimp, gambas a la plancha, gambas cocidas',
   'intl-surimi-sticks': 'palitos de cangrejo, crab',
   'es-calamar-plancha': 'calamares, squid',
   // Vegetables and fruit
@@ -58,6 +63,8 @@ export default {
   'intl-milk-lactose-free': 'leche sin lactosa, llet sense lactosa',
   'intl-cream-cooking': 'heavy cream, nata para cocinar, crème fraîche',
   'intl-skyr': 'skyr natural',
+  'es-yogur-griego': '!greek yogurt, !greek yoghurt',
+  'es-yogur-proteinas-natural': '!yogur proteico, yogur proteico mercadona, yogur de proteínas mercadona, protein yogurt mercadona',
   'intl-dahi': 'yogur natural, iogurt natural, plain yogurt, plain yoghurt',
   // Snacks, nuts, sweets
   'intl-mixed-nuts': 'frutos secos, mix frutos secos, cóctel de frutos secos, fruits secs, trail mix',
@@ -74,6 +81,10 @@ export default {
   'intl-soda-lemon-lime': 'tónica, tonic, lemon soda, 7 up',
   'es-zumo-naranja-natural': 'zumo, juice',
   // Pakistani
+  'pk-masoor-daal-home': '!daal, !lentils curry, !lentil curry',
+  'pk-aloo-bhujia': 'aloo sabzi, aloo ki sabzi, alu sabzi',
+  'pk-keema-home': '!qeema, !keema, beef qeema, beef keema, qeema curry',
+  'pk-puri': '!halwa puri',
   'pk-chicken-biryani-home': 'biriyani, briyani, biryani rice',
   'pk-chicken-salan-home': 'chicken curry, salan, murgh salan, curry chicken',
   'pk-besan-ladoo': 'laddu, motichoor',

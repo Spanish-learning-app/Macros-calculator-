@@ -96,15 +96,20 @@ function categoriesOf({ group, tags }) {
 }
 
 /**
- * Foods with their extra search words added to `aliases`, each once (app/data/search-words.js).
- * @param {Food[]} foods @param {Record<string, string>} words id -> "word, other word" @returns {Food[]}
+ * Foods with their extra search words added to `aliases`, each once (app/data/search-words.js). A word
+ * with a "!" in front is what people mean by it: that food also comes first among equal matches
+ * ("!daal" on masoor daal; Meeting 007), kept in `firstFor`.
+ * @param {Food[]} foods @param {Record<string, string>} words id -> "word, !other word" @returns {Food[]}
  */
 export function withSearchWords(foods, words) {
   return foods.map((food) => {
     if (!Object.hasOwn(words, food.id)) return food;
     const known = food.aliases ?? [];
-    const extra = words[food.id].split(',').map((word) => word.trim());
-    return { ...food, aliases: [...known, ...extra.filter((word) => !known.includes(word))] };
+    const marked = words[food.id].split(',').map((word) => word.trim());
+    const extra = marked.map((word) => word.replace(/^!/, ''));
+    const firstFor = extra.filter((_, i) => marked[i].startsWith('!'));
+    const aliases = [...known, ...extra.filter((word) => !known.includes(word))];
+    return firstFor.length ? { ...food, aliases, firstFor } : { ...food, aliases };
   });
 }
 
@@ -136,6 +141,7 @@ export function buildSearchIndex(foods) {
       names,
       sortName: String(food.name ?? ''),
       nameNorm,
+      firstFor: Array.isArray(food.firstFor) ? food.firstFor.map(normalize) : [],
       categories: categoriesOf(food),
     });
   }
@@ -187,13 +193,14 @@ export function singularWord(word) {
 }
 
 /**
- * Shorter `matched`, then style, then plain food before a packet (home rice before the microwave cup),
+ * The food people mean by this very word (`firstFor`), then shorter `matched`, then style, then plain food before a packet (home rice before the microwave cup),
  * then a food whose own name starts with the query (Bilal R3:
  * "salad" lists Salad leaves before a dish that only has "salad" as an alias), then the slot's
  * hints, then name and id (Review 1 order).
  */
 function natural(a, b) {
   return (
+    a.first - b.first ||
     a.uncooked - b.uncooked ||
     a.part - b.part ||
     a.hit.matched.length - b.hit.matched.length ||
@@ -339,7 +346,8 @@ function bestMatch(entry, q, qWords, allowFuzzy, alt = null) {
  * (isUncooked), and it comes after the cooked ones of the same score (Sprint 4).
  * score = TIERS[tier] + BOOST_WEIGHT * clamp(boosts[id] ?? 0, 0, 1). Sort: the person's own
  * recipes first (foodKind 'own', any tier but fuzzy: the only case where a lower score comes
- * first); then score desc, then single foods before preps, then shorter `matched`, then style (everyday or home first, then home-light, restaurant, dhaba,
+ * first); then score desc, then single foods before preps, then the food that is meant by the word
+ * (`firstFor`, Meeting 007), then shorter `matched`, then style (everyday or home first, then home-light, restaurant, dhaba,
  * street: Review 1, home chai before dhaba chai), then foods whose id is in `hints` (the slot's
  * meal hints) first, then name (en). Style variants of one family with the same score form one
  * block at the place of the family's best match, ordered by style inside (Sprint 3). Blank query -> no hits. `matched` = the original (unnormalized) string.
@@ -394,6 +402,8 @@ export function searchFoods(
         kind: KIND_RANK[kind],
         sortName: entry.sortName,
         style: styleRank(entry.food),
+        first:
+          entry.firstFor.includes(q) || (alt !== null && entry.firstFor.includes(alt.q)) ? 0 : 1,
         uncooked: uncooked ? 1 : 0,
         packed: entry.food.tags?.includes?.('packaged') ? 1 : 0,
         hint: hinted.has(entry.food.id) ? 0 : 1,
@@ -484,6 +494,18 @@ const SMALL_WORDS = new Set([
   'y',
 ]);
 
+const JOIN_WORDS = new Set(['with', 'and', 'plus', 'con', 'y', 'amb', 'i', 'aur']); // "X with Y" is two foods
+
+/** The words between "with", "con", "and": "pollo a la plancha con patatas" -> two lists of words. */
+function splitParts(words) {
+  const parts = [[]];
+  for (const w of words) {
+    if (JOIN_WORDS.has(w)) parts.push([]);
+    else parts[parts.length - 1].push(w);
+  }
+  return parts.filter((part) => part.some((w) => !SMALL_WORDS.has(w)));
+}
+
 function withoutAmount(words) {
   let out = words;
   for (const take of [2, 1]) {
@@ -520,7 +542,9 @@ export function typedAmount(query) {
  *   the portion the row offers;
  * - when nothing matches, shop words go ("skyr Hacendado"), then one word at a time ("arroz
  *   blanco" -> "arroz"), and only a food that carries the rest as a name or at its start counts.
- *   `closest` then holds the words that were used: the UI must say these are the closest foods.
+ *   `closest` then holds the words that were used: the UI must say these are the closest foods;
+ * - "X with Y" that is no dish of its own is looked up as X and as Y, and both show (Meeting 007:
+ *   "pasta with tomato sauce" brought ketchup only).
  * `alike` is true when every hit is only spelled like the query: the UI says that too.
  * With `fuzzy: false` (a pork or alcohol word) nothing is relaxed.
  * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null, alike?: boolean,
@@ -554,24 +578,35 @@ export function searchClosest(index, query, options = {}) {
     const plain = run(shopless.join(' '));
     if (plain.hits.length) return { ...plain, closest: [asTyped(shopless)] };
   }
-  const real = shopless.filter((w) => !SMALL_WORDS.has(w));
-  const tries = [
-    ...(real.length > 2 ? real.map((_, i) => real.filter((_w, k) => k !== i)) : []),
-    ...(real.length > 1 ? real.map((w) => [w]) : []),
-  ].filter((list) => list.join('').length > 2);
+  /** The closest foods for some words: the most words that still name a food. */
+  const closestFor = (list, whole = false) => {
+    const real = list.filter((w) => !SMALL_WORDS.has(w));
+    const tries = [
+      ...(whole ? [list, real] : []),
+      ...(real.length > 2 ? real.map((_, i) => real.filter((_w, k) => k !== i)) : []),
+      ...(real.length > 1 ? real.map((w) => [w]) : []),
+    ].filter((words) => words.join('').length > 2);
+    let best = [];
+    for (const words of tries) {
+      const carries = (x) => {
+        const has = normalize(x.matched).split(' ').map(singularWord);
+        return words.every((w) => has.includes(singularWord(w)));
+      };
+      const close = run(words.join(' '), { fuzzy: false }).hits;
+      const hits = close.filter((x) => TIERS[x.tier] >= TIERS.prefix && carries(x));
+      if (!hits.length) continue;
+      const rank = words.length * 1000 + TIERS[hits[0].tier];
+      if (!best.length || rank > best[0].rank) best = [];
+      if (!best.length || rank === best[0].rank) best.push({ rank, hits, text: asTyped(words) });
+    }
+    return best;
+  };
+  const parts = splitParts(shopless);
+  // One word each ("tostada con tomate y aceite") is often one dish: the usual way finds it.
+  const named = parts.some((part) => part.filter((w) => !SMALL_WORDS.has(w)).length > 1);
   let best = [];
-  for (const list of tries) {
-    const whole = (x) => {
-      const has = normalize(x.matched).split(' ').map(singularWord);
-      return list.every((w) => has.includes(singularWord(w)));
-    };
-    const close = run(list.join(' '), { fuzzy: false }).hits;
-    const hits = close.filter((x) => TIERS[x.tier] >= TIERS.prefix && whole(x));
-    if (!hits.length) continue;
-    const rank = list.length * 1000 + TIERS[hits[0].tier];
-    if (!best.length || rank > best[0].rank) best = [];
-    if (!best.length || rank === best[0].rank) best.push({ rank, hits, text: asTyped(list) });
-  }
+  if (parts.length > 1 && named) best = parts.flatMap((p) => closestFor(p, true).slice(0, 1));
+  if (best.length < 2) best = closestFor(shopless);
   if (!best.length) return { ...found, closest: null };
   // "garlic naan": both words name a food, so both show, a few of each.
   const each = best.length > 1 ? 3 : CLOSEST_MAX;
