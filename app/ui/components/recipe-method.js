@@ -764,7 +764,7 @@ export function recipeAbout(recipe) {
       ? h(
           'p',
           { class: 'recipe-tried', 'data-testid': 'recipe-tried' },
-          h('strong', null, 'People who cooked it: '),
+          h('strong', null, 'People who cooked the original: '),
           `${tried.text} `,
           h('a', { href: tried.url, target: '_blank', rel: 'noopener noreferrer' }, tried.title),
         )
