@@ -35,9 +35,20 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     checkout before telling the Boss it works. (M-19)
 15. **Test the app the way it lives on a phone:** two tabs, a page left open for a day, no internet,
     the Back button, and changing something that old days point at. (M-21)
+    Test a search from inside a meal, not on its own: the meal changes the order. (M-25)
 16. **A test run names the commit it tested and proves it:** `npm run test:release` before every publish. (M-23)
 
 ## Log
+
+### M-25 · 2026-12-25 (found by Kenji, re-check of version 6) · Omar · "Egg fixed" was true only outside a meal
+
+- **What happened:** I reported that "egg" and "anda" show a cooked egg first. In breakfast they did. In lunch and dinner the raw egg or the
+  anda curry still came first, and that is in the published version 6. Two more fixes were only half done ("2 roti" opened at 1; "use ¾" still
+  stood beside a list already scaled).
+- **Root cause:** the tests searched without a meal, and in the app each meal moves its usual foods up. Nobody repeated the testers'
+  steps on the finished build before Report #4.
+- **Fix:** version 7. The search tests now pass the lunch hints. All 40 findings were repeated on version 6 (`team/feedback/sprint4-recheck.md`).
+- **Rule:** a finding is closed by repeating the tester's own steps on the build that goes out, not by a test near it.
 
 ### M-24 · 2026-12-24 (found by Omar, before sending) · Omar · A backup file that could not be restored
 

@@ -15,25 +15,23 @@ _Last updated: 2026-12-24 21:44 UTC by Omar._
 
 GitHub: pushing works again since 2026-12-24 21:44 UTC (the Boss reconnected it). It was refused from 2026-12-23 with a 403.
 
-## Where we are: Sprint 4 is delivered
+## Where we are: version 7 is being tested, version 6 is live
 
-The Boss, 2026-12-23: "cross test this app like all together and check for every missing thing … if there
-is anything you think should be updated, should be managed well, do it." Done: version 6 is live.
-Report #4 (`team/reports/004-cross-test.md`) has the result; details are in the files below.
+The Boss, 2026-12-25: "Update anything pending." Every open item that could be closed is in version 7 (commit `45be21d`), which is published when the full test passes.
 
 | Item | Where |
 |---|---|
-| 375 new foods (351 → 726), all reviewed, G19 = 0 | `research/everyday/`, `research/review/sprint4-{a,b,c,d}.md` |
-| Testers: Nasreen 7/10, Mariam 7/10, Bilal 6/10 on the build before the fixes; must-fixes done with tests | `team/feedback/sprint4-*.md` |
-| Own foods from a label, kitchen timer, backup file, target explanation, closest and look-alike search, version card | `docs/ARCHITECTURE.md` §16 |
-| Tests on the live commit: 684 browser, 789 unit × 3 time zones, sweeps clean | `npm run test:release` |
+| 9 new foods (726 → 735): jelly, sugar-free jelly, Thai curry, pasta Alfredo, börek, kibbeh, fattoush, rabri, sohan halwa; Ayesha corrected 7 of them | `research/everyday/spec-omar*.mjs`, `research/review/sprint4-e.md` |
+| Kenji repeated 40 tester findings on version 6: 31 fixed, 7 partly, 2 not. Fixed since: all but B3 (below) | `team/feedback/sprint4-recheck.md` |
+| "egg" and "anda" show a cooked egg first in every meal; "2 roti" fills in 2; a box past its use-by says so before you add it | MISTAKES M-25, `docs/ARCHITECTURE.md` §5.6 |
+| Tests: 791 unit pass; the full browser test is running | `npm run test:release` |
 
 **Open**
 
-1. Small search gaps for the next update: "gelatina" and the typo "egs" find nothing.
-2. Weak numbers to improve when a better source turns up: paella ración (793 kcal, from our recipe), sohan halwa, rabri and
-   thai curry (no usable source), kunafa, zinger roll, Kabuli pulao (estimated weights).
-3. The testers have not scored version 6 itself.
+1. **Estimates that stay estimates** until a better source turns up: weights of kunafa, zinger roll and Kabuli pulao; the kibbeh piece (55 g),
+   the Alfredo plate (300 g), börek baking loss. The app marks them.
+2. **Reloading the hosted page without internet does not work.** The page host decides that; the offline copy is the answer (B3).
+3. Nobody has scored version 7. The best test now is the Boss using it.
 
 **Left out on purpose:** barcode scanner, sync between devices, chain-restaurant items, plain vinegar, a "weight after cooking" box
 for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/DECISIONS.md`).
@@ -43,12 +41,12 @@ for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/
 - **Sprint 1** (logging, targets, Pakistani and Spanish food data): Report #1.
 - **Sprint 2** (halal meal prep, no-cook tier, shopping list, design refresh): Report #2.
 - **Sprint 3** (protein tips, Ramadan mode, weight trend, cooking methods, 64 preps, plans): Report #3, delivered as v5 on 2026-10-18.
-- **Sprint 4** (cross-test, 375 foods, own foods, search, fixes): Report #4, version 6 on 2026-12-24.
+- **Sprint 4** (cross-test, 375 foods, own foods, search, fixes): Report #4, version 6 on 2026-12-24. Reviews `research/review/sprint4-{a,b,c,d}.md`.
 
 ## Orphan check (MISTAKES M-01): everything below is in the app
 
 **Sprint 4, checked 2026-12-24 10:50 UTC on the published version:** all 375 researched foods and all 64 cooking methods are in the app;
-the Big Mac and Whopper are out by decision. Of 40 searches the testers tried, 38 find the right food; "gelatina" and "egs" find nothing.
+the Big Mac and Whopper are out by decision. Of 40 searches the testers tried, 38 found the right food; the other two ("gelatina", "egs") work since version 7.
 
 Full audit on 2026-10-16 at about 01:55 UTC. Each item gets an owner and a plan, or a written decision to leave it
 out (DECISIONS 2026-10-16). When an item reaches the app, move it to "Done" with the commit.
