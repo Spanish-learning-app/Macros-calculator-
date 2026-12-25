@@ -492,9 +492,9 @@ test.describe('search order (Bilal R3 e)', () => {
     await expect(ui.sheet(page)).toBeVisible();
   };
 
-  test('"kela" finds Banana first and nothing else fills in after it', async ({ page }) => {
+  test('"kela" finds Banana first, then only the kela shake', async ({ page }) => {
     await openAdd(page);
-    expect(await ids(page, 'kela')).toEqual(['intl-banana']);
+    expect(await ids(page, 'kela')).toEqual(['intl-banana', 'pk-banana-shake']);
   });
 
   test('"salad" puts the plain salad leaves first, then kachumber, then the Spanish mixed salad', async ({
