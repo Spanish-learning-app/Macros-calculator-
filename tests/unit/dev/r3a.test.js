@@ -309,7 +309,7 @@ test('Bilal (e): search leftovers — name before alias, no fuzzy junk after an 
   const index = buildSearchIndex(FOODS);
   const top = (q) => searchFoods(index, q, { limit: 10 }).hits.map((x) => x.food.id);
   assert.notEqual(top('salad')[0], 'es-ensalada-mixta');
-  assert.deepEqual(top('kela'), ['intl-banana']);
+  assert.deepEqual(top('kela'), ['intl-banana', 'pk-banana-shake']); // "kela shake", a real hit
   assert.deepEqual(top('pulpo'), ['es-pulpo-cocido']);
   assert.ok(top('karhai').length >= 2, 'a real typo still finds karahi');
 });

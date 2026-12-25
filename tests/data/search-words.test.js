@@ -21,21 +21,21 @@ test('search words: every id is a food, and every word lists it in the top 6', (
   assert.deepEqual(bad, []);
 });
 
-test('search words: a "!" word brings its food first, whatever the meal suggests', () => {
-  const others = FOODS.map((f) => f.id);
+test('search words: "!" foods come first for their word, whatever the meal suggests', () => {
+  const marked = new Map(); // word -> the foods that carry it with a "!" (chai: with and without water)
+  for (const [id, text] of Object.entries(words))
+    for (const word of text.split(',').map((w) => w.trim()))
+      if (word.startsWith('!'))
+        marked.set(word.slice(1), [...(marked.get(word.slice(1)) ?? []), id]);
   const bad = [];
-  let count = 0;
-  for (const [id, text] of Object.entries(words)) {
-    for (const marked of text.split(',').map((w) => w.trim())) {
-      if (!marked.startsWith('!')) continue;
-      count += 1;
-      const hints = others.filter((other) => other !== id); // the worst case: every rival is a hint
-      for (const options of [{}, { hints }]) {
-        const { hits } = searchClosest(index, marked.slice(1), { limit: 3, ...options });
-        if (hits[0]?.food.id !== id) bad.push(`${marked}: got ${hits[0]?.food.id}`);
-      }
+  for (const [word, ids] of marked) {
+    const hints = FOODS.map((f) => f.id).filter((id) => !ids.includes(id)); // the worst case
+    for (const options of [{}, { hints }]) {
+      const { hits } = searchClosest(index, word, { limit: ids.length, ...options });
+      const got = hits.map((x) => x.food.id);
+      if (!ids.every((id) => got.includes(id))) bad.push(`${word}: got ${got.join(', ')}`);
     }
   }
-  assert.ok(count >= 10);
+  assert.ok(marked.size >= 10);
   assert.deepEqual(bad, []);
 });

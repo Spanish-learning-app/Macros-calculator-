@@ -74,13 +74,15 @@ export default {
   'intl-ice-cream-vanilla': 'magnum, cornetto, polo, ice lolly',
   'intl-jelly': 'gelatinas, jellies',
   // Drinks
-  'intl-tea-black': 'té negro, te con leche, tea with milk',
+  'intl-tea-black': 'té negro',
   'intl-coffee-americano': 'decaf, descafeinado, café americano, filter coffee',
   'intl-cappuccino': 'flat white, capuchino, chai latte',
   'pk-cold-drink-cola': 'soft drink, refresco, cold drink',
   'intl-soda-lemon-lime': 'tónica, tonic, lemon soda, 7 up',
   'es-zumo-naranja-natural': 'zumo, juice',
   // Pakistani
+  'pk-chai-doodh-patti-1tsp': '!chai, !tea',
+  'pk-chai-half-milk-1tsp': '!chai, !tea, !milk tea, !tea with milk, !té con leche, chai with milk and sugar, chai with sugar, mixed chai',
   'pk-masoor-daal-home': '!daal, !lentils curry, !lentil curry',
   'pk-aloo-bhujia': 'aloo sabzi, aloo ki sabzi, alu sabzi',
   'pk-keema-home': '!qeema, !keema, beef qeema, beef keema, qeema curry',

@@ -15,7 +15,7 @@ const chai = (tsp, extra = {}) => ({
   id: `pk-chai-doodh-patti-${tsp}tsp`,
   recipe: `doodh-patti-${tsp}tsp`,
   name: `Chai, doodh patti (home), ${tsp === 0 ? 'no sugar' : `${tsp} tsp sugar`}`,
-  shortName: tsp === 0 ? 'Chai, no sugar' : `Chai, ${tsp} tsp sugar`,
+  shortName: tsp === 0 ? 'Doodh patti, no sugar' : `Doodh patti, ${tsp} tsp sugar`,
   nameUr: 'دودھ پتی چائے',
   nameRoman: `doodh patti ${tsp === 0 ? 'cheeni ke baghair' : `${tsp} chamach cheeni`}`,
   aliases: uniq(CHAI_ALIASES, tsp === 0 ? ['chai no sugar', 'chai bina cheeni', 'sugar free chai', 'pheeki chai', 'feeki chai'] : [`chai ${tsp} tsp`, `chai ${tsp} chamach`, `${tsp} chamach cheeni`, `chai with ${tsp} sugar`]),
