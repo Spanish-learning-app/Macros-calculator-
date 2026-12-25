@@ -17,7 +17,7 @@ GitHub: pushing works again since 2026-12-24 21:44 UTC (the Boss reconnected it)
 
 ## Where we are: version 7 is being tested, version 6 is live
 
-The Boss, 2026-12-25: "Update anything pending." Every open item that could be closed is in version 7 (commit `45be21d`), which is published when the full test passes.
+The Boss, 2026-12-25: "Update anything pending." Every open item that could be closed is in version 7 (commit `4e44c65`), which is published when the full test passes.
 
 | Item | Where |
 |---|---|

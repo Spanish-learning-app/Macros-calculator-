@@ -48,7 +48,11 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 - **Root cause:** the tests searched without a meal, and in the app each meal moves its usual foods up. Nobody repeated the testers'
   steps on the finished build before Report #4.
 - **Fix:** version 7. The search tests now pass the lunch hints. All 40 findings were repeated on version 6 (`team/feedback/sprint4-recheck.md`).
-- **Rule:** a finding is closed by repeating the tester's own steps on the build that goes out, not by a test near it.
+- **Again the same night:** I moved the backup reminder above the meals and tested "is it in the viewport". The Day jumps to the current
+  meal when it opens, so the card was above the screen, or behind the totals bar with the test still green. The full test caught it on the
+  small screen before publishing. The test now checks that nothing covers the card.
+- **Rule:** a finding is closed by repeating the tester's own steps on the build that goes out, not by a test near it. "Visible" means a
+  picture was looked at.
 
 ### M-24 · 2026-12-24 (found by Omar, before sending) · Omar · A backup file that could not be restored
 
