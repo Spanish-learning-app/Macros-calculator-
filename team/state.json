@@ -83,9 +83,8 @@
   },
   "inFlight": [],
   "checkIn": {
-    "triggerId": "trig_01YYGtucaaFW4EKznQzbesAG",
-    "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
-    "enabled": false
+    "status": "none",
+    "note": "Nothing is scheduled: version 8 is live and the team waits for the Boss."
   },
   "appName": "Katori",
   "next": "Nothing is running. Wait for the Boss (team/STATUS.md, Open).",
