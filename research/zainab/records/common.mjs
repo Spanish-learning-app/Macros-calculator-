@@ -25,6 +25,16 @@ export const D = {
 // Edible density for bone-in curries: the katori holds bones too, which are not eaten.
 export const boneIn = (density, res) => +(density * (1 - (res?.boneShareServed || 0))).toFixed(3);
 
+// One full plate of biryani, edible part (Yusuf, 2026-12-25). Id `full-plate`, not `plate`: the weight is
+// published, not a Lab assumption (NUTRITION.md §5.5, gate G23). 350 g = the median one-person portion on 22
+// chicken biryani labels (Open Food Facts, read 2026-12-25; middle half 294-400 g) and the chicken biryani in
+// the Indian Railways rate list (Business Connect India: "Chicken Biryani 350 gram"; an older list on
+// etrain.info gives 270 g of biryani with 80 g of curd beside it).
+export const BIRYANI_FULL_PLATE = { id: 'full-plate', label: '1 full plate (350 g), edible part', labelUr: 'ایک پوری پلیٹ', grams: 350 };
+export const BIRYANI_PLATE_WHY = 'Full plate 350 g: median one-person portion of 22 chicken biryani labels (Open Food Facts, 250-740 g, read 2026-12-25) and the Indian Railways portion (350 g, https://businessconnectindia.in/?p=79391; an older list says 270 g plus 80 g curd).';
+/** Katori servings with the full plate after the large katori (the tablespoon stays last). */
+export const withFullPlate = (set) => [...set.slice(0, -1), { ...BIRYANI_FULL_PLATE }, ...set.slice(-1)];
+
 // WhatsApp-style spellings (NUTRITION.md §4.6) to splice into alias lists.
 export const SP = {
   salan: ['salan', 'saalan', 'salaan', 'curry', 'shorba'],

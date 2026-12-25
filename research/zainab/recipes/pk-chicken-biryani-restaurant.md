@@ -76,4 +76,5 @@ kcal = round(4P + 4C + 9F + 2·fibre) = 173 (NUTRITION.md §6 step 7). Sum of th
 ## Assumptions and confidence
 
 - Shan pack proportions (1 kg chicken on bone : 750 g rice), Karachi style with potatoes; 300 g fat per 750 g rice.
+- Full plate 350 g: median one-person portion of 22 chicken biryani labels (Open Food Facts, 250-740 g, read 2026-12-25) and the Indian Railways portion (350 g, https://businessconnectindia.in/?p=79391; an older list says 270 g plus 80 g curd).
 - Confidence **C**: recipe with assumed oil and/or yield.

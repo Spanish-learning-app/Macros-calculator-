@@ -1,5 +1,5 @@
 // Record specs: Pakistani restaurant, dhaba and street food → app/data/foods-pk-restaurant.js.
-import { PK, PKV, PKVG, MEAL, D, boneIn, SP, uniq } from './common.mjs';
+import { PK, PKV, PKVG, MEAL, D, boneIn, SP, uniq, withFullPlate, BIRYANI_PLATE_WHY } from './common.mjs';
 
 const BONE_STATE = 'cooked, as served with masala/gravy, edible portion (bones removed)';
 
@@ -166,12 +166,12 @@ export default [
     style: 'restaurant',
     family: 'chicken-biryani',
     state: 'cooked, as served, edible portion (bones removed)',
-    servings: ({ katoriSet, res }) => katoriSet(boneIn(D.biryani, res), { suffix: ', edible part' }),
+    servings: ({ katoriSet, res }) => withFullPlate(katoriSet(boneIn(D.biryani, res), { suffix: ', edible part' })),
     tags: PK,
     slots: MEAL,
     crossCheck: [{ src: 'cofid', code: '19-454', note: 'UK takeaway chicken biryani (10 samples).' }, { src: 'fndds', code: '2706538', note: 'Why: the US biryani recipe uses little oil (F 2.4 g); the UK takeaway biryani (10 samples) is within 6%. Explained (Ayesha, 2026-10-14).' }],
-    assumptions: ['Shan pack proportions (1 kg chicken on bone : 750 g rice), Karachi style with potatoes; 300 g fat per 750 g rice.'],
-    source: { confidence: 'C', notes: 'No published "plate" weight (NUTRITION.md §5.4): use katori servings.' },
+    assumptions: ['Shan pack proportions (1 kg chicken on bone : 750 g rice), Karachi style with potatoes; 300 g fat per 750 g rice.', BIRYANI_PLATE_WHY],
+    source: { confidence: 'C', notes: 'A takeaway box can weigh twice a full plate (UK vegetable biryani with its sauce: median 834 g, 10 samples).' },
   },
   {
     id: 'pk-chicken-pulao-restaurant',
@@ -283,11 +283,13 @@ export default [
     state: 'pan-fried in fat, as served',
     servings: ({ res }) => [
       { id: 'piece', label: '1 chapli kebab', labelUr: 'ایک چپلی کباب', grams: Math.round(res.cookedG / 22), default: true },
+      // 9 kababs per kg of mince: Desi Cookbook 1 kg → 8, Sahar Habib Ghazi 900 g → 8-10 (Yusuf, 2026-12-25)
+      { id: 'large', label: '1 large chapli kebab (dhaba)', labelUr: 'ایک بڑا چپلی کباب', grams: Math.round(res.cookedG / 9) },
     ],
     tags: ['pakistani', 'contains-egg', 'fried'],
     slots: ['dinner'],
     crossCheck: [{ src: 'cofid', code: '19-642', note: 'UK homemade beef kofta (fried mince patty), the closest analysed-recipe analogue.' }],
-    assumptions: ['TfT: 10 kababs per lb of mince (≈ 90 g raw each) → piece = cooked ÷ 22 per kg; Peshawar kababs are often larger.', 'Frying fat taken up 6 g per 100 g raw patty (Bognár); 43% of mince fat renders out (USDA pan-broiled patty).'],
+    assumptions: ['TfT: 10 kababs per lb of mince (≈ 90 g raw each) → piece = cooked ÷ 22 per kg.', 'Large (dhaba) kabab: 9 per kg of mince (Desi Cookbook 8 per kg, https://www.desicookbook.com/?p=6316; Sahar Habib Ghazi 8-10 per 900 g, https://saharhabibghazi.substack.com/i/174633456). A Taru Jabba shop serves kababs of 250 g each (Dawn Images 2016, https://images.dawn.com/news/1175050): log 2 large.', 'Frying fat taken up 6 g per 100 g raw patty (Bognár); 43% of mince fat renders out (USDA pan-broiled patty).'],
     source: { confidence: 'C' },
   },
   {

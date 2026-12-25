@@ -159,14 +159,16 @@ export default [
     style: 'dhaba',
     family: 'paratha',
     state: 'cooked on a tawa, layered and fried in plenty of ghee',
-    servings: [
+    servings: ({ res }) => [
       { id: 'piece', label: '1 paratha (70 g)', labelUr: 'ایک پراٹھا', grams: 70, default: true },
+      // 120 g dough ball (Tea for Turmeric: 90-120 g) × cooked ÷ dough of this sheet (atta 40 + water 40 + salt 0.3)
+      { id: 'large', label: '1 large paratha (from a 120 g dough ball)', labelUr: 'ایک بڑا پراٹھا', grams: Math.round((120 / 80.3) * res.cookedG) },
       { id: 'half', label: '½ paratha', labelUr: 'آدھا پراٹھا', grams: 35 },
     ],
     tags: PKV,
     slots: ['breakfast'],
     crossCheck: [{ src: 'cofid', code: '11-1104' }],
-    assumptions: ['19 g ghee per paratha of 40 g atta (TfT lachha paratha load).', 'Weight 70 g (FNDDS); dhaba parathas are often bigger — log 1.5 if so.'],
+    assumptions: ['19 g ghee per paratha of 40 g atta (TfT lachha paratha load).', 'Weight 70 g (FNDDS 2707715).', 'Large paratha: a 120 g dough ball, the top of the 90-120 g in the TfT lachha recipe and the notified dough weight of a naan; with its ghee it cooks to 118 g.'],
     source: { confidence: 'C' },
   },
   {

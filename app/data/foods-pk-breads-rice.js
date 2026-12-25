@@ -313,6 +313,12 @@ export default [
     addedFatPer100g: 24.1,
     servings: [
       { id: 'piece', label: '1 paratha (70 g)', labelUr: 'ایک پراٹھا', grams: 70, default: true },
+      {
+        id: 'large',
+        label: '1 large paratha (from a 120 g dough ball)',
+        labelUr: 'ایک بڑا پراٹھا',
+        grams: 118,
+      },
       { id: 'half', label: '½ paratha', labelUr: 'آدھا پراٹھا', grams: 35 },
     ],
     tags: ['pakistani', 'vegetarian'],

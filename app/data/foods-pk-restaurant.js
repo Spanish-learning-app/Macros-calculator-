@@ -489,6 +489,12 @@ export default [
         labelUr: 'بڑی کٹوری',
         grams: 281,
       },
+      {
+        id: 'full-plate',
+        label: '1 full plate (350 g), edible part',
+        labelUr: 'ایک پوری پلیٹ',
+        grams: 350,
+      },
       { id: 'tbsp', label: '1 tablespoon (chamach)', labelUr: 'بڑا چمچ', grams: 11.7 },
     ],
     tags: ['pakistani'],
@@ -500,7 +506,7 @@ export default [
       confidence: 'C',
       reviewer: 'ayesha',
       date: '2026-10-14',
-      notes: 'No published "plate" weight (NUTRITION.md §5.4): use katori servings. Cooked yield 0.808; added fat 7.7 g/100 g. Cross-check: CoFID 2021 19-454 163 kcal (+6%); USDA FDC FNDDS 2706538 104 kcal (+66%).',
+      notes: 'A takeaway box can weigh twice a full plate (UK vegetable biryani with its sauce: median 834 g, 10 samples). Cooked yield 0.808; added fat 7.7 g/100 g. Cross-check: CoFID 2021 19-454 163 kcal (+6%); USDA FDC FNDDS 2706538 104 kcal (+66%).',
     },
   },
   {
@@ -798,6 +804,7 @@ export default [
     addedFatPer100g: 7.3,
     servings: [
       { id: 'piece', label: '1 chapli kebab', labelUr: 'ایک چپلی کباب', grams: 56, default: true },
+      { id: 'large', label: '1 large chapli kebab (dhaba)', labelUr: 'ایک بڑا چپلی کباب', grams: 137 },
     ],
     tags: ['pakistani', 'contains-egg', 'fried'],
     slots: ['dinner'],

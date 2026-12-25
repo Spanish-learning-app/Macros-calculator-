@@ -77,4 +77,5 @@ kcal = round(4P + 4C + 9F + 2·fibre) = 130 (NUTRITION.md §6 step 7). Sum of th
 - Servings are the home record's own katori weights: a katori of the lighter dish holds the same food.
 - Home: Shan pack proportions (1 kg chicken on bone : 750 g basmati); 150 g oil per 750 g rice (median of TfT, F&S, Shan); some potato (half the Karachi load).
 - Home: Rice water from CoFID basmati raw → boiled.
+- Home: Full plate 350 g: median one-person portion of 22 chicken biryani labels (Open Food Facts, 250-740 g, read 2026-12-25) and the Indian Railways portion (350 g, https://businessconnectindia.in/?p=79391; an older list says 270 g plus 80 g curd).
 - Confidence **C**: recipe with assumed oil and yield, as its home record.

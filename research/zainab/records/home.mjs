@@ -1,5 +1,5 @@
 // Record specs: Pakistani home cooking → app/data/foods-pk-home.js (built by research/zainab/build.mjs).
-import { PK, PKV, PKVG, MEAL, D, boneIn, SP, uniq } from './common.mjs';
+import { PK, PKV, PKVG, MEAL, D, boneIn, SP, uniq, withFullPlate, BIRYANI_PLATE_WHY } from './common.mjs';
 import { KAM_TEL } from '../kam-tel-rule.mjs';
 
 const BONE_STATE = 'cooked, as served with masala/gravy, edible portion (bones removed)';
@@ -230,11 +230,11 @@ const SPECS = [
     style: 'home',
     family: 'chicken-biryani',
     state: 'cooked, as served, edible portion (bones removed)',
-    servings: ({ katoriSet, res }) => katoriSet(boneIn(D.biryani, res), { suffix: ', edible part' }),
+    servings: ({ katoriSet, res }) => withFullPlate(katoriSet(boneIn(D.biryani, res), { suffix: ', edible part' })),
     tags: ['pakistani', 'meal-prep'],
     slots: MEAL,
     crossCheck: [{ src: 'cofid', code: '19-454', note: 'UK takeaway chicken biryani.' }, { src: 'cofid', code: '19-591', note: 'Homemade lamb biryani.' }],
-    assumptions: ['Shan pack proportions (1 kg chicken on bone : 750 g basmati); 150 g oil per 750 g rice (median of TfT, F&S, Shan); some potato (half the Karachi load).', 'Rice water from CoFID basmati raw → boiled.'],
+    assumptions: ['Shan pack proportions (1 kg chicken on bone : 750 g basmati); 150 g oil per 750 g rice (median of TfT, F&S, Shan); some potato (half the Karachi load).', 'Rice water from CoFID basmati raw → boiled.', BIRYANI_PLATE_WHY],
     source: { confidence: 'C' },
   },
   {

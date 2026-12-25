@@ -8,7 +8,7 @@ export default [
   {
     id: 'pk-chai-doodh-patti-0tsp',
     name: 'Chai, doodh patti (home), no sugar',
-    shortName: 'Chai, no sugar',
+    shortName: 'Doodh patti, no sugar',
     nameUr: 'دودھ پتی چائے',
     nameRoman: 'doodh patti cheeni ke baghair',
     aliases: [
@@ -56,7 +56,7 @@ export default [
   {
     id: 'pk-chai-doodh-patti-1tsp',
     name: 'Chai, doodh patti (home), 1 tsp sugar',
-    shortName: 'Chai, 1 tsp sugar',
+    shortName: 'Doodh patti, 1 sugar',
     nameUr: 'دودھ پتی چائے',
     nameRoman: 'doodh patti 1 chamach cheeni',
     aliases: [
@@ -103,7 +103,7 @@ export default [
   {
     id: 'pk-chai-doodh-patti-2tsp',
     name: 'Chai, doodh patti (home), 2 tsp sugar',
-    shortName: 'Chai, 2 tsp sugar',
+    shortName: 'Doodh patti, 2 sugars',
     nameUr: 'دودھ پتی چائے',
     nameRoman: 'doodh patti 2 chamach cheeni',
     aliases: [

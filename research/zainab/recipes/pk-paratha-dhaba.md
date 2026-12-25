@@ -51,5 +51,6 @@ kcal = round(4P + 4C + 9F + 2·fibre) = 387 (NUTRITION.md §6 step 7). Sum of th
 ## Assumptions and confidence
 
 - 19 g ghee per paratha of 40 g atta (TfT lachha paratha load).
-- Weight 70 g (FNDDS); dhaba parathas are often bigger — log 1.5 if so.
+- Weight 70 g (FNDDS 2707715).
+- Large paratha: a 120 g dough ball, the top of the 90-120 g in the TfT lachha recipe and the notified dough weight of a naan; with its ghee it cooks to 118 g.
 - Confidence **C**: recipe with assumed oil and/or yield.

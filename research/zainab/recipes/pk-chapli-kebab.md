@@ -61,6 +61,7 @@ kcal = round(4P + 4C + 9F + 2·fibre) = 259 (NUTRITION.md §6 step 7). Sum of th
 
 ## Assumptions and confidence
 
-- TfT: 10 kababs per lb of mince (≈ 90 g raw each) → piece = cooked ÷ 22 per kg; Peshawar kababs are often larger.
+- TfT: 10 kababs per lb of mince (≈ 90 g raw each) → piece = cooked ÷ 22 per kg.
+- Large (dhaba) kabab: 9 per kg of mince (Desi Cookbook 8 per kg, https://www.desicookbook.com/?p=6316; Sahar Habib Ghazi 8-10 per 900 g, https://saharhabibghazi.substack.com/i/174633456). A Taru Jabba shop serves kababs of 250 g each (Dawn Images 2016, https://images.dawn.com/news/1175050): log 2 large.
 - Frying fat taken up 6 g per 100 g raw patty (Bognár); 43% of mince fat renders out (USDA pan-broiled patty).
 - Confidence **C**: recipe with assumed oil and/or yield.
