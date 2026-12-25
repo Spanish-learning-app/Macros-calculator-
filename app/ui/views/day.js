@@ -72,7 +72,7 @@ export function mount(container, ctx) {
   );
   const totals = createTotalsBar({ store, router, rules });
   const slotsBox = h('div', { class: 'slots' });
-  const backupBox = h('div', { class: 'day-backup' }); // "save a copy", below the meals (Sprint 4)
+  const backupBox = h('div', { class: 'day-backup' }); // "save a copy", above the meals: below them no one saw it
   const tipBox = h('div', { class: 'day-tips' }); // the Ramadan line and today's protein tip
   const prepBox = h('div', { class: 'day-prep' });
   const copyYesterdayBtn = h(
@@ -160,7 +160,7 @@ export function mount(container, ctx) {
         tools,
         h('div', { class: 'fab-bar' }, fab),
       ),
-      h('div', { class: 'day-main' }, tipBox, prepBox, emptyCard, slotsBox, backupBox),
+      h('div', { class: 'day-main' }, tipBox, backupBox, prepBox, emptyCard, slotsBox),
     ),
     toast.el,
   );
@@ -631,7 +631,7 @@ export function mount(container, ctx) {
     });
   }
 
-  /** Once a month at most, under today's meals: the diary is only in this browser. */
+  /** Once a month at most, above today's meals: the diary is only in this browser. */
   function renderBackup(due) {
     if (backupBox.hasChildNodes() === due) return;
     mountChildren(

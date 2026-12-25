@@ -201,7 +201,7 @@ test('backup: saved as a file that restores; the reminder comes after ten days a
   await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+01:00'));
   await open(page, '#/day', { days });
   const card = page.getByTestId('backup-reminder');
-  await expect(card).toBeVisible();
+  await expect(card.getByText('Save a copy of your diary')).toBeInViewport({ ratio: 1 }); // Nasreen 13
   await card.getByRole('button', { name: 'Not now' }).click();
   await expect(card).toHaveCount(0);
 
@@ -226,7 +226,40 @@ test('search with no match shows the closest foods, says so, and adds one', asyn
   await expect(sheet.getByTestId('food-row').first()).toContainText('Skyr');
   await sheet.getByRole('searchbox').fill('2 roti');
   await expect(sheet.getByTestId('closest')).toHaveCount(0);
-  await expect(sheet.getByTestId('food-row').first()).toContainText('Roti');
+  const roti = sheet.getByTestId('food-row').first();
+  await expect(roti).toContainText('Roti');
+  await expect(roti.locator('.food-portion')).toContainText(/^2 /);
+  await roti.locator('.btn-plus').click();
+  await expect(sheet.locator('.sheet-status')).toContainText(/Added Roti.*, 2 /);
+  await sheet.getByRole('searchbox').fill('150 g chicken breast');
+  await expect(sheet.getByTestId('food-row').first().locator('.food-portion')).toContainText(
+    /^150 g/,
+  );
+});
+
+test('a meal-prep box past its use-by says so in the add sheet, before and after adding', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-21T12:00:00+01:00') });
+  await open(page, '#/prep');
+  // A salad that keeps in the fridge only, so no frozen box can stand in.
+  const card = page.locator(
+    '[data-testid="library-row"][data-food-id="es-garbanzos-atun-salad-box"]',
+  );
+  await card.getByTestId('library-cook').click();
+  await page.locator('dialog[open] .dlg-actions .btn-primary').click();
+  await expect(page.getByTestId('batch-card')).toBeVisible();
+  const rowOn = async (date) => {
+    await page.goto(`/#/day/${date}`);
+    await page.getByRole('button', { name: /add to lunch/i }).click();
+    return page.getByTestId('add-sheet').getByTestId('prep-box-row');
+  };
+  await expect(await rowOn('2026-12-22')).toContainText('left · meal prep');
+  await page.keyboard.press('Escape');
+  const row = await rowOn('2026-12-30');
+  await expect(row).toContainText('past its use-by that day');
+  await row.locator('.btn-plus').click();
+  await expect(page.locator('.sheet-status')).toContainText('Best not to eat it.');
 });
 
 test('320 px: the targets table on Profile fits', async ({ page }) => {
@@ -308,6 +341,7 @@ test('Mariam: fewer boxes list their own amounts; a planned box says how to warm
   const steps = page.getByTestId('method-stepper');
   await expect(steps.getByTestId('stepper-weigh')).toContainText('Weigh out for 3 boxes');
   await expect(steps.getByTestId('stepper-weigh')).toContainText('Carrot · 225 g');
+  await expect(steps).toContainText('use what you weighed out, not the amounts in the steps');
   await steps.getByTestId('stepper-close').click();
   await cook.locator('.dlg-actions .btn-primary').click();
   await page

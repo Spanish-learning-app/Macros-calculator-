@@ -37,40 +37,15 @@ export function pluralWord(word) {
   return word.endsWith('x') || word.endsWith('ch') ? `${word}es` : `${word}s`;
 }
 
-/** 1.25 → "1¼", 0.5 → "½", 5/3 → "1⅔", 1.7 → "1.7": a scale factor in kitchen words. */
-export function factorText(x) {
-  if (!(Number.isFinite(x) && x > 0)) return '';
-  const whole = Math.floor(x + 1e-9);
-  const rest = x - whole;
-  const parts = [
-    [0, ''],
-    [1 / 4, '¼'],
-    [1 / 3, '⅓'],
-    [1 / 2, '½'],
-    [2 / 3, '⅔'],
-    [3 / 4, '¾'],
-    [1, ''],
-  ];
-  for (const [v, sign] of parts) {
-    if (Math.abs(rest - v) < 0.02) {
-      const w = v === 1 ? whole + 1 : whole;
-      return `${w || !sign ? w : ''}${sign}`;
-    }
-  }
-  return String(Math.round(x * 10) / 10);
-}
-
 /**
  * The method's amounts line (Nasreen R3 #2, Mariam should-fix 1): "Amounts are for 4 portions."
- * and, when you make another number, how to scale them.
+ * and, step by step for another number of boxes, that the weighed-out amounts count (a "use ¾ of each
+ * amount" beside a list that is already scaled made people scale it twice).
  * @param {number} base the recipe's boxes @param {number} boxes what you make @param {string} word
  */
 export function amountsText(base, boxes, word) {
-  const head = `Amounts are for ${plural(base, word)}.`;
-  if (!(boxes > 0) || boxes === base) return head;
-  const f = boxes / base;
-  const use = f < 1 ? `${factorText(f)} of each amount` : `${factorText(f)} times each amount`;
-  return `${head} You are making ${plural(boxes, word)}: use ${use}.`;
+  if (!(boxes > 0) || boxes === base) return `Amounts are for ${plural(base, word)}.`;
+  return `You are making ${plural(boxes, word)}. The steps are written for ${base}: use what you weighed out, not the amounts in the steps.`;
 }
 
 /**

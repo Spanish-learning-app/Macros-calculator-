@@ -6,6 +6,7 @@ import {
   buildSearchIndex,
   isUncooked,
   searchClosest,
+  typedAmount,
   searchFoods,
 } from '../../../app/core/search.js';
 import { targetMathLines } from '../../../app/ui/components/target-math.js';
@@ -99,6 +100,25 @@ test('search: an amount typed with the food is ignored, a number in a name is no
   assert.equal(top('7up').hits[0].food.id, 'intl-soda-lemon-lime');
   assert.equal(top('raw onion').hits[0].food.id, 'intl-onion');
   assert.equal(top('onion raw').hits[0].food.id, 'intl-onion');
+});
+
+test('search: the typed amount is kept for the portion; an egg is a cooked egg first', () => {
+  const amount = (q) => searchClosest(REAL_INDEX, q).amount ?? null;
+  for (const q of ['2 roti', 'roti 2', 'roti x2', '2 x roti', '2 anday']) {
+    assert.deepEqual(amount(q), { count: 2 }, q);
+  }
+  assert.deepEqual(amount('100 g chicken breast'), { grams: 100 });
+  assert.deepEqual(amount('chicken breast 150g'), { grams: 150 });
+  assert.deepEqual(typedAmount('2 kg chicken'), { grams: 2000 });
+  for (const q of ['roti', '1000 roti', '2% milk', '250 ml milk', '0 roti', '7up', '']) {
+    assert.equal(amount(q), null, q);
+  }
+  const hints = ['intl-egg-raw', 'pk-anda-curry']; // lunch's hints put these first (Nasreen 3)
+  for (const q of ['egg', 'eggs', 'egs', 'huevo', 'anda', 'anday', '2 anday']) {
+    const ids = searchClosest(REAL_INDEX, q, { hints, limit: 3 }).hits.map((x) => x.food.id);
+    assert.deepEqual(ids.slice(0, 2), ['intl-egg-boiled', 'intl-egg-fried'], q);
+    if (q !== 'egs') assert.equal(ids[2], 'intl-egg-raw', `${q}: raw is still easy to find`);
+  }
 });
 
 test('search: with no match, the closest foods come with the words that were used', () => {

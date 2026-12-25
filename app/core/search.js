@@ -153,7 +153,7 @@ export function foodKind(food) {
   return food?.group === 'lunchbox' ? 'prep' : 'single';
 }
 
-const COOKED_GROUPS = new Set(['meat-fish', 'dry-staple']); // eaten cooked, sold raw or dry
+const COOKED_GROUPS = new Set(['meat-fish', 'dry-staple', 'egg']); // eaten cooked, sold raw or dry
 const COOKED_VEG = /\b(potato|broccoli|courgette|cassava|frozen)\b/i; // the rest are salad too
 const UNCOOKED_STATE = /\b(raw|dry|uncooked|before cooking)\b/i;
 // Flour has no cooked record of its own to come first ("harina" is flour, not a bread).
@@ -381,8 +381,8 @@ export function searchFoods(
       // A Lab prep's match counts one tier lower ("roti" lists rotis before roti boxes).
       // So does a raw or dry one ("quinoa" lists the cooked record before the dry one).
       const uncooked = isUncooked(entry.food);
-      // A raw potato only comes last among its equals: potatoes are bought raw and searched for.
-      const lower = uncooked && entry.food.group !== 'vegetable';
+      // A raw potato or egg only comes last among its equals: both are bought raw and searched for.
+      const lower = uncooked && !['vegetable', 'egg'].includes(entry.food.group);
       if (kind === 'prep' || lower) best.tier = TIER_BELOW[best.tier] ?? best.tier;
       const boost = clamp01(boosts?.[entry.food.id] ?? 0);
       const { tier, matched } = best;
@@ -449,7 +449,13 @@ export function searchFoods(
 }
 
 // "2 roti", "eggs 3", "100 g chicken", "250ml milk": an amount someone typed with the food.
-const AMOUNT = /^\d+(?: ?(?:g|gm|gr|gram|grams|gramos|kg|ml|l|cl|oz|x))?$/;
+const AMOUNT = /^(?:x ?\d+|\d+(?: ?(?:g|gm|gr|gram|grams|gramos|kg|ml|l|cl|oz|x))?)$/;
+// The same amount as a number, from the text as typed ("2% milk" is a kind of milk, not two).
+const TYPED = '(x ?)?(\\d+(?:[.,]\\d+)?)(?: ?(x|g|gm|gr|grams?|gramos|kg|ml|cl|l|oz))?';
+const TYPED_FIRST = new RegExp(`^${TYPED}\\s+(?=\\D)`, 'i');
+const TYPED_LAST = new RegExp(`\\D\\s+${TYPED}$`, 'i');
+const MAX_COUNT = 20;
+const MAX_GRAMS = 2000;
 // Shop and chain names the records do not carry, and words that say nothing about the food.
 const SHOP_WORDS = new Set(
   `hacendado mercadona carrefour lidl aldi dia consum bonpreu esclat caprabo eroski alcampo condis bonarea
@@ -488,15 +494,37 @@ function withoutAmount(words) {
 }
 
 /**
+ * The amount typed with a food (Bilal 8): "2 roti", "roti x2" -> 2 pieces, "100 g chicken" -> 100 g.
+ * Null for no amount, a volume, or a number no one eats ("1000 roti").
+ * @param {string} query @returns {{ count: number }|{ grams: number }|null}
+ */
+export function typedAmount(query) {
+  const text = String(query ?? '').trim();
+  const m = text.match(TYPED_FIRST) ?? text.match(TYPED_LAST);
+  if (!m) return null;
+  const n = Number(m[2].replace(',', '.'));
+  if (!(n > 0)) return null;
+  const unit = (m[3] ?? 'x').toLowerCase();
+  if (/^(ml|cl|l|oz)$/.test(unit)) return null;
+  if (unit !== 'x') {
+    const grams = unit === 'kg' ? n * 1000 : n;
+    return grams <= MAX_GRAMS ? { grams } : null;
+  }
+  return n <= MAX_COUNT ? { count: n } : null;
+}
+
+/**
  * searchFoods that never leaves a real food behind a detail (Sprint 4):
  * - an amount in the query is ignored when no single food carries it in its name ("2 roti" is roti,
- *   not the freezer dinner "with 2 rotis"; "0% yogurt" stays as typed);
+ *   not the freezer dinner "with 2 rotis"; "0% yogurt" stays as typed); `amount` then holds it, for
+ *   the portion the row offers;
  * - when nothing matches, shop words go ("skyr Hacendado"), then one word at a time ("arroz
  *   blanco" -> "arroz"), and only a food that carries the rest as a name or at its start counts.
  *   `closest` then holds the words that were used: the UI must say these are the closest foods.
  * `alike` is true when every hit is only spelled like the query: the UI says that too.
  * With `fuzzy: false` (a pork or alcohol word) nothing is relaxed.
- * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null, alike?: boolean }}
+ * @returns {{ hits: SearchHit[], hidden: SearchHit[], closest: string[]|null, alike?: boolean,
+ *   amount?: { count: number }|{ grams: number } }}
  */
 export function searchClosest(index, query, options = {}) {
   const run = (text, more = {}) => searchFoods(index, text, { ...options, ...more });
@@ -507,7 +535,8 @@ export function searchClosest(index, query, options = {}) {
   const bare = withoutAmount(words);
   if (bare.length < words.length && !found.hits.some((x) => foodKind(x.food) !== 'prep')) {
     const plain = run(bare.join(' '));
-    if (plain.hits.length) found = plain;
+    const amount = typedAmount(query);
+    if (plain.hits.length) found = amount ? { ...plain, amount } : plain;
   }
   if (found.hits.length || found.hidden.length || options.fuzzy === false) {
     // Only look-alikes ("poha" finds apple's "poma"): the UI must not pass them off as the food.

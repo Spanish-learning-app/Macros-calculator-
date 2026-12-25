@@ -146,7 +146,7 @@ export function unitName(serving) {
 }
 
 /** True when the label names one unit ("1 cup", "per egg"), so a quantity can go in front. */
-function countable(serving) {
+export function countable(serving) {
   return /^(1\s|per\s)/i.test(String(serving.label));
 }
 
@@ -197,7 +197,7 @@ const PLURALS = new Map(
     jamun: 'jamuns',
     jar: 'jars',
     kebab: 'kebabs',
-    kinnow: 'kinnows',
+    mandarin: 'mandarins',
     kiwi: 'kiwis',
     kulfi: 'kulfis',
     leaf: 'leaves',

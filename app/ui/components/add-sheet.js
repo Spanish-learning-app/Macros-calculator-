@@ -26,6 +26,8 @@ import { boxWord } from './prep-bits.js';
 import { normalize, foodKind } from '../../core/search.js';
 import { alikeText, closestText, isNotCounted, searchNoteText } from './search-notes.js';
 import {
+  countable,
+  defaultServingOf,
   fmtKcal,
   fmtGrams,
   portionText,
@@ -281,7 +283,17 @@ export function createAddSheet(props) {
     return id;
   }
 
-  function foodRow(food, { servingId, qty }) {
+  /** "2 roti" offers two, "100 g chicken" 100 g (Bilal 8); null when nothing countable was typed. */
+  function typedPortion(food, amount) {
+    if (!amount || foodKind(food) === 'prep') return null;
+    if (amount.grams) return { servingId: 'g', qty: amount.grams };
+    const usual = servingOf(food, store.portionFor(food.id).servingId);
+    const serving = [usual, defaultServingOf(food)].find((s) => s && s.id !== 'g' && countable(s));
+    return serving ? { servingId: serving.id, qty: amount.count } : null;
+  }
+
+  function foodRow(food, { servingId, qty }, typed = null) {
+    if (typed) ({ servingId, qty } = typed);
     const halal = halalChip(food, rules);
     const style = styleLabel(food, rules);
     const kind = kindTag(food);
@@ -293,7 +305,7 @@ export function createAddSheet(props) {
         class: 'btn-plus',
         'aria-label': `Add ${food.name}`,
         onclick: () => {
-          addNow(food);
+          addNow(food, typed);
           plus.classList.add('is-added');
           plus.replaceChildren(iconEl('check', 22));
           setTimeout(() => {
@@ -437,7 +449,9 @@ export function createAddSheet(props) {
         ? h(
             'ul',
             { class: 'food-list', role: 'list' },
-            shown.map((food) => foodRow(food, store.portionFor(food.id))),
+            shown.map((food) =>
+              foodRow(food, store.portionFor(food.id), typedPortion(food, found.amount)),
+            ),
           )
         : hidden.length || help
           ? null
@@ -588,22 +602,27 @@ export function createAddSheet(props) {
           const food = store.food(batch.recipeId);
           const word = boxWord(food, rules);
           const name = store.batchName(batch);
+          // The store takes a box that is still good first, so this is about the best one left.
+          const past = store
+            .boxRows(batch.id, date)
+            .filter((r) => r.box.status === 'available')
+            .every((r) => r.box.storage === 'fridge' && r.today === 'past');
           return row({
             testid: 'prep-box-row',
             id: batch.id,
             name,
-            line: `1 ${word} · ${left} left · meal prep`,
+            line: `1 ${word} · ${left} left · ${past ? 'past its use-by that day' : 'meal prep'}`,
             label: `Add a ${word} of ${name}`,
             tags: serveChip(
               food,
               store.library().find((l) => l.food.id === batch.recipeId)?.recipe,
             ),
             onAdd: () => {
-              store.placeBox({ batchId: batch.id, date, slot });
+              const { warning } = store.placeBox({ batchId: batch.id, date, slot });
               addedCount += 1;
               setText(
                 status,
-                `Added a ${word} of ${name} to ${store.slotLabel(slot)}. ${left - 1} left.`,
+                `Added a ${word} of ${name} to ${store.slotLabel(slot)}. ${warning === 'past-use-by' ? 'It is past its use-by that day. Best not to eat it. ' : ''}${left - 1} left.`,
               );
             },
           });

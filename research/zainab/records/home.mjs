@@ -180,7 +180,7 @@ const SPECS = [
     shortName: 'Desi omelette',
     nameUr: 'دیسی آملیٹ',
     nameRoman: 'desi omelette',
-    aliases: uniq(SP.anda, ['omelette', 'omelet', 'omlet', 'amlet', 'amlate', 'masala omelette', 'desi omelet', 'anday ka omelette', 'anda omelette', 'lahori omelette', 'آملیٹ', 'انڈا']),
+    aliases: uniq(['omelette', 'omelet', 'omlet', 'amlet', 'amlate', 'masala omelette', 'desi omelet', 'anday ka omelette', 'anda omelette', 'lahori omelette', 'آملیٹ', 'انڈا']),
     group: 'egg',
     state: 'cooked (pan-fried, about 1½ tsp oil per egg), with onion, tomato and green chilli',
     servings: ({ res }) => {
@@ -396,7 +396,7 @@ const SPECS = [
     shortName: 'Anda curry',
     nameUr: 'انڈے کا سالن',
     nameRoman: 'anday ka salan',
-    aliases: uniq(SP.anda, ['anda curry', 'anday ka salan', 'aloo anday', 'anda aloo', 'egg curry', 'egg salan', 'anday aloo ka salan', 'انڈے کا سالن']),
+    aliases: uniq(['anda curry', 'anday ka salan', 'aloo anday', 'anda aloo', 'egg curry', 'egg salan', 'anday aloo ka salan', 'انڈے کا سالن']),
     group: 'egg',
     state: 'cooked, as served with shorba and potato',
     servings: ({ katoriSet }) => katoriSet(D.curry).filter((s) => s.id !== 'katori-large'), // egg group: servings ≤ 350 g
@@ -449,7 +449,7 @@ const SPECS = [
     name: 'Anda bhurji / khageena',
     nameUr: 'انڈا بھرجی',
     nameRoman: 'anda bhurji',
-    aliases: uniq(SP.anda, ['anda bhurji', 'egg bhurji', 'khageena', 'khagina', 'bhurji', 'scrambled eggs', 'masala scrambled eggs', 'anday ki bhurji', 'انڈا بھرجی', 'خاگینہ']),
+    aliases: uniq(['anda bhurji', 'egg bhurji', 'khageena', 'khagina', 'bhurji', 'scrambled eggs', 'masala scrambled eggs', 'anday ki bhurji', 'انڈا بھرجی', 'خاگینہ']),
     group: 'egg',
     state: 'scrambled in oil with onion, tomato and green chilli',
     servings: ({ res }) => {

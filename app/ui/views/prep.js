@@ -161,7 +161,7 @@ export function mount(container, ctx) {
     );
   }
 
-  /** "Amounts are for 4 boxes." and, for another number, how to scale (the steps keep the recipe's). */
+  /** "Amounts are for 4 boxes." and, for another number, which amounts count (the steps keep 4). */
   function amountsNote(recipeId, boxes = null, text = amountsText) {
     const food = store.food(recipeId);
     const r = recipeOf(recipeId);

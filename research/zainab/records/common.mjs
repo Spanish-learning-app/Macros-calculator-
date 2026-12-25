@@ -32,7 +32,6 @@ export const SP = {
   chawal: ['chawal', 'chaawal', 'chawl', 'rice'],
   roti: ['roti', 'rotti', 'rooti', 'chapati', 'chapatti', 'phulka'],
   chai: ['chai', 'chaye', 'chae', 'chay', 'cha', 'chaai', 'tea'],
-  anda: ['anda', 'anday', 'ande', 'aanda', 'egg'],
   aloo: ['aloo', 'alu', 'aaloo', 'potato'],
   gosht: ['gosht', 'ghosht', 'meat'],
   murgh: ['murgh', 'murg', 'chicken', 'chikan'],

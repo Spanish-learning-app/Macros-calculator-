@@ -49,7 +49,6 @@ Not checked: timer sound and vibration, a real phone, the published page itself 
 
 ## New faults met on the way
 
-1. Own food saved with no serving weight offers two identical "100 g" choices. Steps: Add food, search a new name, New food from a label,
-   fill kcal and macros per 100 g, leave serving empty, Save and add: the Portion row shows "100 g" twice.
-2. The add sheet puts a past-use-by box on a day without saying so. Steps: date 27 Dec, cook 2 boxes of Chickpea and tuna salad,
-   open 31 Dec, Add to Lunch, "+" on the salad under meal prep: status only says "Added a box... 1 left". The warning appears after closing.
+1. The add sheet puts a past-use-by box on a day without saying so. Steps: date 27 Dec, cook 2 boxes of Chickpea and tuna salad,
+   open 31 Dec, Add to Lunch, "+" on the salad under meal prep: the status only says "Added a box... 1 left". The warning
+   ("past use-by, best not to eat") shows on Day after closing.

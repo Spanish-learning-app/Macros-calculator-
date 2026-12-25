@@ -94,7 +94,8 @@ const CONTRACT = {
       recencyBoosts: 2,
       recentForSlot: 2,
       foodKind: 1, // Review 2 (meeting 004 A1): own / single / prep ranking
-      singularWord: 1, // Review 2 (A2): plural queries
+      singularWord: 1,
+      typedAmount: 1, // Review 2 (A2): plural queries
     },
     constants: ['TIERS', 'BOOST_WEIGHT'],
   },

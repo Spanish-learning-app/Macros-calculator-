@@ -167,7 +167,7 @@ test.describe("M4 the week's shopping covers the whole plan", () => {
   const READY_FOODS = [
     /Protein yogurt/,
     /Banana: /,
-    /Kinnow/,
+    /Mandarin/,
     /Almonds: /,
     /Queso fresco de Burgos/,
     /Apple/,

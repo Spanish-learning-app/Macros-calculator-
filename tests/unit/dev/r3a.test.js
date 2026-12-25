@@ -9,7 +9,6 @@ import { createStore } from '../../../app/ui/store.js';
 import { boxUseBy, storagePlan, shoppingList } from '../../../app/core/mealprep.js';
 import { buildFoodIndex } from '../../../app/core/foods.js';
 import {
-  factorText,
   amountsText,
   boxWord,
   pluralWord,
@@ -226,13 +225,12 @@ test('Nasreen #7: a family pot cooks in katori, and its shopping scales by the p
 });
 
 test('Nasreen #2 and Mariam should-fix: amounts lines, factors, Done when, spices, merienda words', () => {
-  assert.equal(factorText(5 / 4), '1¼');
-  assert.equal(factorText(1 / 2), '½');
-  assert.equal(factorText(5 / 3), '1⅔');
-  assert.equal(factorText(2), '2');
   assert.equal(amountsText(4, 4, 'portion'), 'Amounts are for 4 portions.');
-  assert.match(amountsText(4, 5, 'portion'), /making 5 portions: use 1¼ times each amount/);
-  assert.match(amountsText(2, 1, 'box'), /making 1 box: use ½ of each amount/);
+  assert.match(
+    amountsText(4, 5, 'portion'),
+    /making 5 portions.*written for 4: use what you weighed/,
+  );
+  assert.doesNotMatch(amountsText(4, 3, 'box'), /¾/, 'never scaled twice');
   assert.equal(refersToDone('Check the biggest piece (see "Done when").'), true);
   assert.equal(refersToDone('Stir until done.'), false);
   for (const q of ['salt', 'haldi', 'zeera', 'garam masala', 'glass pani', 'lal mirch']) {

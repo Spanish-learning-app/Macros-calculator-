@@ -142,11 +142,11 @@ const basics = [
     tags: ['international', 'vegetarian', 'vegan'], slots: ['evening', 'snacks'], halal: HALAL,
   },
   {
-    id: 'intl-kinnow', name: 'Kinnow (mandarin)', nameUr: 'کینو', nameRoman: 'kinnow',
+    id: 'intl-kinnow', name: 'Mandarin (kinnow)', nameUr: 'کینو', nameRoman: 'kinnow',
     aliases: ['kinnow', 'kinno', 'keenu', 'kino', 'mandarin', 'tangerine', 'mandarina', 'mandarina (fruta)'],
     group: 'fruit', state: 'raw, peeled segments',
     ...fromUsda(169105, 'B', 'Analogue: kinnow is a mandarin hybrid; USDA tangerine (mandarin) values. Servings: USDA portions.'),
-    servings: [sv('small', '1 small kinnow', 76), sv('medium', '1 medium kinnow', 88, true, '1 کینو'), sv('large', '1 large kinnow', 120)],
+    servings: [sv('small', '1 small mandarin', 76), sv('medium', '1 medium mandarin', 88, true, '1 کینو'), sv('large', '1 large mandarin', 120)],
     tags: ['international', 'pakistani', 'vegetarian', 'vegan'], slots: ['evening', 'snacks'], halal: HALAL,
   },
   {

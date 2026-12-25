@@ -98,7 +98,7 @@ export default [
   },
   {
     id: 'intl-kinnow',
-    name: 'Kinnow (mandarin)',
+    name: 'Mandarin (kinnow)',
     nameUr: 'کینو',
     nameRoman: 'kinnow',
     aliases: ['kinnow', 'kinno', 'keenu', 'kino', 'mandarin', 'tangerine', 'mandarina', 'mandarina (fruta)', 'clementina', 'clementinas', 'clementine', 'mandarines', 'mandarinas'],
@@ -106,9 +106,9 @@ export default [
     state: 'raw, peeled segments',
     per100g: { kcal: 53, protein: 0.8, carbs: 11.5, fat: 0.3, fiber: 1.8, sugars: 10.6, satFat: 0, sodium: 2 },
     servings: [
-      { id: 'small', label: '1 small kinnow', grams: 76 },
-      { id: 'medium', label: '1 medium kinnow', labelUr: '1 کینو', grams: 88, default: true },
-      { id: 'large', label: '1 large kinnow', grams: 120 },
+      { id: 'small', label: '1 small mandarin', grams: 76 },
+      { id: 'medium', label: '1 medium mandarin', labelUr: '1 کینو', grams: 88, default: true },
+      { id: 'large', label: '1 large mandarin', grams: 120 },
     ],
     tags: ['international', 'pakistani', 'vegetarian', 'vegan'],
     slots: ['evening', 'snacks'],
