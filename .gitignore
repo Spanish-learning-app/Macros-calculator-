@@ -3,3 +3,6 @@ node_modules/
 test-results/
 playwright-report/
 .DS_Store
+
+# Written by scripts/test-release.sh while it runs
+pw-release.config.js
