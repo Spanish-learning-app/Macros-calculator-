@@ -6,7 +6,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 C="$ROOT/research/cache/off"; mkdir -p "$C"
-UA="Katori-NutritionLab/0.1 (personal research)"
+UA="food-data-lookup/1.0"
 F="code,product_name,brands,nutriments,serving_size,quantity,countries_tags,nutrition_data_per,last_modified_t,ingredients_text,ingredients_text_en"
 if [ "$1" = search ]; then
   q="$2"; country="${3:-}"; slug=$(echo "$q $country" | tr -c 'a-zA-Z0-9' '_')

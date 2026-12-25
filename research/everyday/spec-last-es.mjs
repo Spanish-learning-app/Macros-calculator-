@@ -1,4 +1,87 @@
 // The last batch (Meeting 007): foods the team missed in a blind test (format: research/everyday/build.mjs).
+// Not here on purpose: a cup of chocolate a la taza is already es-chocolate-a-la-taza.
 export const meta = { owner: 'Javier Morales', reviewer: 'javier', date: '2026-12-25' };
 
-export default [];
+const R = '2026-12-25';
+const f = (id, name, aliases, group, state, src, servings, halal, slots, extra = {}) => {
+  const { tags = [], ...rest } = extra;
+  return { id, name, aliases, group, state, ...src, servings, halal, slots, tags, ...rest };
+};
+const L = (code, name, per100) => ({ label: { code, name, read: R, per100 } });
+const n = (kcal, protein, carbs, fat, fiber, sugars, satFat, salt) => ({ kcal, protein, carbs, fat, fiber, sugars, satFat, salt });
+const rc = (lines, cookedG, addedFatG, refs, why) => ({ recipe: { lines, cookedG, addedFatG, refs, why } });
+
+// USDA ids used in the recipes.
+const I = {
+  riceRaw: 169760, riceCooked: 168880, pasta: 169737, squid: 174223, prawns: 175179, mussels: 174216, fishStock: 172885,
+  tomato: 170457, tomatoCrushed: 170501, tomatoSauce: 170054, onion: 170000, garlic: 169230, pepper: 170427, oliveOil: 171413, salt: 173468,
+  eggFried: 2707158, espresso: 171891, oatDrink: 2705412, churros: 2708070, milk: 171265,
+};
+const li = (rows) => rows.map(([k, g, what, fix]) => (fix ? [I[k], g, what, fix] : [I[k], g, what]));
+// Household measures (docs/NUTRITION.md 5.1): grams = ml x density.
+const K = (d) => [
+  ['katori', '1 katori (medium, 200 ml)', Math.round(200 * d), 'کٹوری'],
+  ['katori-small', '1 small katori (155 ml)', Math.round(155 * d), 'چھوٹی کٹوری'],
+  ['katori-large', '1 large katori (360 ml)', Math.round(360 * d), 'بڑی کٹوری'],
+  ['tbsp', '1 tablespoon (chamach)', Math.round(15 * d * 10) / 10, 'بڑا چمچ'],
+];
+// Values of our own label records, used as ingredients (all from the packet, see each record).
+const TOMATE_FRITO = { kcal: 77, protein: 1.5, carbs: 9.5, fat: 3.5, fiber: 0.8, satFat: 0.3, sodium: 400 }; // es-tomate-frito
+const OAT = { kcal: 50, protein: 0.5, carbs: 6.6, fat: 2.4, fiber: 0, satFat: 1.9, sodium: 45 }; // intl-oat-drink; its 0.5 g fibre is left out (coffee drinks carry none)
+const CHURROS = { kcal: 386, protein: 6.9, carbs: 43.9, fat: 19.8, fiber: 2.1, satFat: 2.3, sodium: 600 }; // es-churros
+const CHOCOLATE = { kcal: 86, protein: 3, carbs: 17, fat: 0.7, fiber: 0, satFat: 0.4, sodium: 38 }; // es-chocolate-a-la-taza
+
+const meal = ['lunch', 'dinner'];
+const CHEESE = 'Cheese can be made with animal rennet (cuajo), and this label does not say which kind.';
+
+export default [
+  // ---------- Dishes ----------
+  f('intl-pasta-tomato', 'Pasta with tomato sauce, no meat (pasta con tomate)', ['pasta with tomato sauce', 'pasta con tomate', 'tomato pasta', 'pasta in tomato sauce', 'macarrones con tomate', 'espaguetis con tomate', 'spaghetti with tomato sauce', 'spaghetti pomodoro', 'pasta al pomodoro', 'pasta pomodoro', 'pasta marinara', 'spaghetti marinara', 'pasta con tomate frito', 'macarrones con tomate frito', 'pasta napolitana', 'pasta arrabiata', 'penne arrabbiata', 'red sauce pasta', 'macarrons amb tomàquet', 'espaguetis amb tomàquet', 'pasta amb tomàquet', 'tamatar wala pasta', 'tamatar pasta'], 'pasta-dish', 'cooked, with sauce, no meat or cheese',
+    rc(li([['pasta', 899, 'pasta, 400 g dry, boiled'], ['tomatoCrushed', 800, 'crushed tomato'], ['onion', 150, 'onion'], ['garlic', 10, 'garlic'], ['oliveOil', 40, 'olive oil, 3 tbsp'], ['salt', 4, 'salt']]), 1499, 40,
+      [['Directo al Paladar, macarrones con tomate', 'https://www.directoalpaladar.com/recetas-de-pasta/receta-mejores-macarrones-tomate-buenos-que-abuela-aprobaria'], ['Cup of Yum, pasta al pomodoro', 'https://cupofyum.com/recipes/pasta-al-pomodoro-113799'], ['Consumer (Eroski), macarrones a la jardinera', 'https://www.consumer.es/alimentacion/macarrones-a-la-jardinera.html']],
+      '100 g dry pasta a person (the three pages use 75 to 125 g); the sauce is boiled down to about 600 g (assumed). A quarter is 526 kcal. Cup of Yum gives 460 with less oil and tomato, Consumer 615 with vegetables and more oil.'),
+    [['racion', '1 plate (100 g dry pasta)', 375], ['small', '1 small plate', 250], ['large', '1 large plate', 470]], 'halal', meal, { tags: ['international', 'mediterranean', 'vegetarian', 'vegan'], short: 'Pasta with tomato', note: 'With 125 g of tomate frito from a jar in place of the home sauce, a plate has about 450 kcal. Grated cheese is not counted: log it apart, and note that it can be made with animal rennet (cuajo).' }),
+  f('es-paella-de-marisco', 'Seafood paella (paella de marisco)', ['seafood paella', 'paella de marisco', 'paella de mariscos', 'paella marisco', 'paella marinera', 'arroz con marisco', 'arroz marinero', 'seafood rice', 'prawn paella', 'shrimp paella', 'paella de gambas', 'paella de marisc', 'arròs amb marisc', 'paela de marisco', 'jheenga paella'], 'rice-dish', 'cooked, as served',
+    rc(li([['riceRaw', 320, 'round rice (bomba), raw'], ['squid', 150, 'squid or cuttlefish'], ['prawns', 150, 'prawns, peeled weight'], ['mussels', 60, 'mussels, without shell'], ['tomato', 100, 'grated tomato'], ['pepper', 100, 'green pepper'], ['onion', 100, 'onion'], ['garlic', 10, 'garlic'], ['oliveOil', 50, 'olive oil'], ['fishStock', 900, 'fish stock (fumet)'], ['salt', 4, 'salt']]), 1400, 50,
+      [['Consumer (Eroski), paella de marisco', 'https://www.consumer.es/alimentacion/paella-de-marisco.html'], ['Directo al Paladar, paella de marisco', 'https://www.directoalpaladar.com/recetas-de-arroces/paella-de-marisco'], ['OKdiario, receta tradicional de paella de marisco', 'https://okdiario.com/recetas/receta-tradicional-paella-marisco-138']],
+      '80 g raw rice a person (the three pages use 63 to 100 g). Raw weight without the boiled-off stock gives about 1,400 g cooked (assumed). A quarter is about 540 kcal; Consumer gives 505 with 63 g rice and more oil. Frozen paellas sold in Spain have 120 to 165 kcal per 100 g.'),
+    [['racion', '1 ración (¼ paella)', 350], ['large', '1 large plate (⅓ paella)', 467], ...K(0.83)], ['check', 'Made at home with fish stock it has no meat. Restaurants may cook the stock or the mussels with wine, and a mixed paella (paella mixta) may have chicken or pork; ask.'], meal, { tags: ['spanish', 'catalan', 'mediterranean', 'seafood-other'], short: 'Seafood paella', servingNote: 'katori at 0.83 g/ml, as our other rice dishes.' }),
+  f('es-arroz-a-la-cubana', 'Rice with tomato sauce and a fried egg (arroz a la cubana)', ['arroz a la cubana', 'arroz cubano', 'arroz cubana', 'cuban rice', 'cuban style rice', 'arroz con tomate y huevo', 'arroz con huevo frito', 'arroz blanco con tomate y huevo', 'rice with egg and tomato', 'rice with fried egg', 'arròs a la cubana', 'arros a la cubana', 'chawal anda tamatar'], 'rice-dish', 'cooked, with 1 fried egg, no banana',
+    rc(li([['riceCooked', 208, 'white rice, cooked (75 g raw)'], ['oliveOil', 8, 'olive oil and garlic for the rice'], ['tomatoSauce', 100, 'tomate frito, values of our record es-tomate-frito', TOMATE_FRITO], ['eggFried', 55, '1 fried egg'], ['salt', 1, 'salt']]), 372, 12,
+      [['Consumer (Eroski), arroz a la cubana', 'https://www.consumer.es/alimentacion/arroz-a-la-cubana.html'], ['Cookidoo, arroz a la cubana', 'https://cookidoo.co.uk/recipes/recipe/en-GB/r671627'], ['¡Hola!, arroz a la cubana', 'https://www.hola.com/cocina/recetas/20260529904038/arroz-a-la-cubana/']],
+      'One plate: rice, tomate frito and one egg, about 524 kcal. Cookidoo gives 533 with banana and less rice; Consumer gives 842 with a battered fried banana and much more oil.'),
+    [['racion', '1 plate (rice, sauce, 1 egg)', 372], ['large', '1 large plate', 500], ...K(0.83)], ['halal', 'Rice, tomato and egg only. Some places add sausage or bacon, which is usually pork; ask.'], meal, { tags: ['spanish', 'catalan', 'vegetarian', 'contains-egg'], short: 'Arroz a la cubana', servingNote: 'katori at 0.83 g/ml, as our other rice dishes.', note: 'The fried banana that many people add is not counted: log it apart.' }),
+  // ---------- Supermarket pizza ----------
+  f('es-pizza-margarita-super', 'Margherita pizza, supermarket (pizza margarita)', ['supermarket pizza', 'frozen pizza', 'margherita pizza', 'margarita pizza', 'pizza margherita', 'pizza margarita supermercado', 'pizza margarita mercadona', 'pizza tomate y queso', 'pizza congelada', 'pizza de supermercado', 'pizza hacendado', 'pizza margarida', 'pizza congelada de queso'], 'fastfood', 'as sold, per 100 g of the packet',
+    L('8480000635976', 'Hacendado Pizzas tomate y queso, 2 x 285 g', n(251, 10.8, 36, 6.4, null, 3.5, 3, 1.3)),
+    [['half', '½ pizza (thin, 285 g)', 143], ['whole', '1 whole pizza (285 g)', 285], ['half-large', '½ large fresh pizza (410 g)', 205], ['whole-large', '1 whole large fresh pizza (410 g)', 410]], ['check', `${CHEESE} Tomato and cheese only, no meat.`], meal, { tags: ['international', 'spanish', 'vegetarian', 'packaged'], short: 'Margherita, shop', servingNote: 'the frozen pack holds 2 pizzas of 285 g; the fresh Hacendado margarita weighs 410 g.', note: 'The fresh 410 g one (Open Food Facts 8480000634863) has 246 kcal per 100 g with more fat (8.9 g) and less carbohydrate (27 g).' }),
+  f('es-pizza-atun-super', 'Tuna pizza, supermarket (pizza de atún)', ['tuna pizza', 'pizza atun', 'pizza de atún', 'pizza atún', 'pizza con atún', 'frozen tuna pizza', 'pizza de atun congelada', 'pizza de tonyina', 'pizza tonyina', 'pizza tonno', 'tuna fish pizza', 'pizza atun mercadona'], 'fastfood', 'as sold, per 100 g of the packet',
+    L('8480000635013', 'Hacendado Pizza atún ultracongelada, 390 g', n(262, 12.7, 25.1, 12.3, null, 2.9, 4.3, 1.4)),
+    [['half', '½ pizza', 195], ['whole', '1 whole pizza (390 g)', 390]], ['check', `${CHEESE} Read the name too: the fresh "atún y bacón" pizza next to it has bacon, which is pork.`], meal, { tags: ['international', 'spanish', 'seafood-fish', 'packaged'], short: 'Tuna pizza, shop', note: 'Other tuna pizzas sold in Spain have 200 to 260 kcal per 100 g.' }),
+  // ---------- Sweet ----------
+  f('es-palmera-chocolate', 'Chocolate palmera (palmera de chocolate)', ['palmera de chocolate', 'palmera chocolate', 'chocolate palmera', 'palmeras de chocolate', 'palmera de cacao', 'palmera al cacao', 'palmera bañada al cacao', 'palmera gigante de chocolate', 'chocolate palmier', 'palmera de xocolata', 'ulleres de xocolata', 'chocolate puff pastry'], 'biscuit-bakery', 'as sold, chocolate-coated',
+    L('8410087004167', 'Dulcesol Palmera bañada al cacao, 80 g', n(526, 5, 53, 32, 3.1, 31, 21, 0.58)),
+    [['piece', '1 palmera (shop packet, 80 g)', 80], ['large', '1 large bakery palmera, assumed', 130], ['small', '1 small palmera', 34]], ['check', 'This packet lists vegetable fats only. Others are made with lard (manteca de cerdo) or E-471 of unstated origin, and some pastry shops may add spirits to the filling; read the label or ask.'], ['breakfast', 'evening', 'snacks'], { tags: ['spanish', 'packaged'], short: 'Chocolate palmera', servingNote: 'large = our 90 g bakery palmera plus a coating of 31 %, the share on this label; small = the serving on the Dia packet.', note: 'Most other packets have 520 to 570 kcal per 100 g.' }),
+  f('es-churros-con-chocolate', 'Churros with hot chocolate (churros con chocolate)', ['churros con chocolate', 'churros with chocolate', 'churros and chocolate', 'chocolate con churros', 'churros with hot chocolate', 'chocolate with churros', 'xurros amb xocolata', 'xocolata amb xurros', 'churos con chocolate', 'churros chocolate', 'porras con chocolate'], 'snack-fried', '3 churros and 1 cup of thick chocolate',
+    rc([[I.churros, 69, '3 churros, values of our record es-churros', CHURROS], [I.milk, 210, '1 cup of chocolate a la taza, values of our record es-chocolate-a-la-taza', CHOCOLATE]], 279, 13,
+      [['Consumer (Eroski), churros caseros con chocolate a la taza', 'https://www.consumer.es/alimentacion/churros-caseros-con-chocolate-a-la-taza.html'], ['Cookidoo, falsos churros con chocolate a la taza', 'https://cookidoo.co.uk/recipes/recipe/en-gb/r827273'], ['Universidad Complutense de Madrid, raciones de churros', 'https://www.ucm.es/data/cont/docs/429-2013-07-21-churros-raciones.pdf']],
+      'Our two packet records added up: 447 kcal. The home recipes give 593 (Consumer) and 525 (Cookidoo) a portion, because their chocolate is richer and the portion of dough is larger. A cup in a churrería may be nearer to those.'),
+    [['racion', '3 churros and 1 cup of chocolate', 279], ['half', 'Half of it, shared', 140]], ['halal', 'The two packets used here list nothing doubtful. At a churrería, ask which fat they fry in.'], ['breakfast', 'evening'], { tags: ['spanish', 'vegetarian', 'fried'], short: 'Churros + chocolate', servingNote: 'churro 23 g, weighed by Universidad Complutense de Madrid; cup 200 ml.', note: 'For more churros or a second cup, log churros and chocolate a la taza apart.' }),
+  // ---------- Drinks ----------
+  f('es-cafe-con-leche-avena', 'Coffee with oat drink (café con leche de avena)', ['café con leche de avena', 'cafe con leche de avena', 'café con leche con avena', 'café con avena', 'cafe con avena', 'café con bebida de avena', 'oat latte', 'oat milk latte', 'oat milk coffee', 'coffee with oat milk', 'oat flat white', 'oat cappuccino', 'latte avena', 'cafè amb llet de civada', 'cafè amb civada', 'oat coffee'], 'drink-tea-coffee', 'as served, no sugar',
+    rc([[I.espresso, 100, 'espresso coffee'], [I.oatDrink, 200, 'oat drink, values of our record intl-oat-drink', OAT]], 300, 0,
+      [['Directo al Paladar, café con leche', 'https://www.directoalpaladar.com/curso-de-cocina/cafe-leche-como-hacerlo-quede-perfecto'], ['Perfect Daily Grind, qué es un café con leche', 'https://perfectdailygrind.com/es/2020/09/21/que-es-un-cafe-con-leche/']],
+      'One part coffee, two parts oat drink. The two pages say half and half, but the first also pours 150 ml of milk on one short espresso; this is between the two. They give no kcal; our café con leche with cow milk has 38 kcal per 100 g.'),
+    [['taza', '1 large cup (taza)', 250], ['cup', '1 cup (200 ml)', 206]], 'halal', ['breakfast', 'evening'], { tags: ['spanish', 'international', 'vegetarian', 'vegan'], short: 'Coffee, oat drink', note: 'Sugar is not counted. Barista oat drink has about 61 kcal per 100 ml (Oatly, Open Food Facts 7394376616037), so a large cup made with it has about 105 kcal.' }),
+  f('es-batido-proteinas', 'Protein shake, ready to drink (batido de proteínas)', ['protein drink', 'ready to drink protein shake', 'protein milk', 'protein milkshake', 'bottled protein shake', 'batido proteico', 'batido de proteínas mercadona', 'batido proteínas', 'batido proteinas hacendado', 'batido +proteínas', 'bebida proteica', 'leche con proteínas', 'batut de proteïnes', 'batut proteic', 'chocolate protein shake', 'protein wala doodh'], 'drink-milk', 'as sold, chocolate, with sweetener',
+    { label: { code: '8402001025334', name: 'Hacendado Batido lácteo sabor chocolate +Proteínas 30 g, 330 ml', read: R, density: 1.03, per100ml: n(48, 9.1, 2.2, 0.3, null, 2.2, 0.1, 0.2) } },
+    [['carton', '1 carton (330 ml, 30 g protein)', 340], ['half', '½ carton', 170]], ['halal', 'This label lists milk, milk protein, cocoa, gums and sweetener; no gelatine. Check other brands.'], ['breakfast', 'evening', 'snacks'], { tags: ['international', 'spanish', 'vegetarian', 'packaged', 'gym'], short: 'Protein shake, ready', servingNote: 'carton of 330 ml at 1.03 g/ml.', note: 'Values read from the pack photo in the Mercadona shop. Vanilla and coffee have 46 kcal per 100 ml. The strawberry bottle with 20 g protein (280 g) has 140 kcal.' }),
+  // ---------- Gym ----------
+  f('intl-creatine', 'Creatine in a glass of water (creatina)', ['creatine', 'creatina', 'creatin', 'creatine monohydrate', 'creatine powder', 'creatina monohidrato', 'monohidrato de creatina', 'creatina en polvo', 'kreatine', 'kreatin', 'creatine 5g', 'creapure'], 'drink-other', '5 g powder stirred into 200 ml of water, unflavoured',
+    L('5999076227426', 'BioTechUSA 100% Creatine Monohydrate', n(0, 0, 0, 0, 0, 0, null, 0)),
+    [['glass-5g', '5 g creatine in a glass of water', 205], ['glass-3g', '3 g creatine in a glass of water', 203]], ['halal', 'Plain powder: this label lists creatine monohydrate only. Flavoured powders, capsules and gummies may have gelatine; read the label.'], ['breakfast', 'evening', 'snacks'], { tags: ['international', 'gym', 'packaged'], short: 'Creatine', servingNote: 'powder plus 200 ml of water.', note: 'Only a tick that you took it: it adds no calories and no protein. A few brands print 400 kcal per 100 g, which would be 20 kcal for 5 g.' }),
+  // ---------- Egg ----------
+  f('intl-egg-white-cooked', 'Egg white, cooked without oil (clara de huevo cocida)', ['cooked egg white', 'boiled egg white', 'egg white boiled', 'hard boiled egg white', 'egg white of one egg', 'egg white cooked', 'clara cocida', 'clara de huevo cocida', 'claras cocidas', 'clara a la plancha', 'claras a la plancha', "clara d'ou cuita", 'ublay anday ki safedi', 'uble ande ki safedi', 'boiled anday ki safedi'], 'egg', 'cooked, no fat added',
+    { usda: 2707170, grade: 'B', why: 'USDA survey food. The British table (CoFID, white, boiled) has the same 52 kcal with 13 g protein; USDA raw white has 10.9 g.' },
+    [['one', '1 egg white (large egg)', 33], ['two', '2 egg whites', 66], ['three', '3 egg whites', 99]], 'halal', ['breakfast', 'snacks', ...meal], { tags: ['international', 'vegetarian', 'contains-egg', 'gym'], short: 'Egg white, cooked', note: 'Oil for frying is not counted: log it apart.' }),
+];

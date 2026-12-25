@@ -19,10 +19,11 @@ export default {
   'intl-spaghetti-bolognese': '!macarrones con carne, macarrones a la boloñesa, pasta with meat sauce, pasta con carne',
   'intl-pancakes': 'crepe, crêpe, crepes, crep',
   'es-pan-integral': 'bran bread',
+  'es-pizza-margarita-super': '!pizza margarita, !margherita, !margarita, pizza fresca mercadona, pizza mercadona, pizza de supermercado, supermarket pizza, frozen pizza, pizza congelada',
   // Eggs
   'intl-egg-boiled': 'egs, eg, huevo, huevos, ou, ous, ou dur, poached egg, poached eggs, huevo poché, huevos cocidos',
   'intl-egg-fried': 'half fry, half fry anda, egs, huevo, huevos, huevos fritos, ous ferrats, sunny side up',
-  'intl-egg-whites-liquid': 'anday ka white, anda white, ande ka white, clara de huevo',
+  'intl-egg-white-cooked': '!anday ka white, anda white, ande ka white, anday ki safedi, !egg white, !clara de huevo',
   // Chicken, turkey, meat
   'intl-chicken-breast-roasted':
     'pollo, pollastre, pechuga, pechuga a la plancha, pollo a la plancha, pit de pollastre, chkn, chkn breast, chicken, grilled chicken breast',
@@ -63,6 +64,7 @@ export default {
   'intl-milk-lactose-free': 'leche sin lactosa, llet sense lactosa',
   'intl-cream-cooking': 'heavy cream, nata para cocinar, crème fraîche',
   'intl-skyr': 'skyr natural',
+  'es-batido-proteinas': '!batido de proteínas, !protein drink, batido proteico',
   'es-yogur-griego': '!greek yogurt, !greek yoghurt',
   'es-yogur-proteinas-natural': '!yogur proteico, yogur proteico mercadona, yogur de proteínas mercadona, protein yogurt mercadona',
   'intl-dahi': 'yogur natural, iogurt natural, plain yogurt, plain yoghurt',

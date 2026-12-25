@@ -38,8 +38,16 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     Test a search from inside a meal, not on its own: the meal changes the order. (M-25)
 16. **A test run names the commit it tested and proves it:** `npm run test:release` before every publish. (M-23)
 17. **Read the clock (`date -u`) before writing any time** in a record or on the dashboard; never estimate it. (M-26)
+18. **Nothing about the Boss or the project goes out in a web request,** the app's name included: use a neutral client name. (M-27)
 
 ## Log
+
+### M-27 · 2026-12-25 (found by Javier) · Omar · The app's name went out in web requests
+
+- **What happened:** four lookup scripts (`research/javier/off.sh`, `market.mjs`, `research/yusuf/off.mjs`, `mercadona.mjs`) named the app in every
+  request to Open Food Facts and Mercadona since October. No personal details were in it.
+- **Root cause:** a habit of polite API use, never checked against the rule that the project stays private.
+- **Fix:** all four send a neutral name now; standing rule 18.
 
 ### M-26 · 2026-12-25 (found by Omar) · Omar · Times written by feel
 

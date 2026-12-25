@@ -24,7 +24,7 @@ export async function off(ean) {
     for (let i = 0; i < 4 && !ok; i++) {
       try {
         const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${ean}.json?fields=${FIELDS}`, {
-          headers: { 'User-Agent': 'Katori-NutritionLab/0.1 (personal research)' },
+          headers: { 'User-Agent': 'food-data-lookup/1.0' },
         });
         if (res.ok) {
           fs.writeFileSync(file, await res.text());

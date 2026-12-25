@@ -17,7 +17,7 @@ async function getJson(url, file) {
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   for (let i = 0; i < 4; i++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'Katori-NutritionLab/0.1 (personal research)' } });
+      const res = await fetch(url, { headers: { 'User-Agent': 'food-data-lookup/1.0' } });
       if (res.ok) {
         const t = await res.text();
         fs.mkdirSync(path.dirname(file), { recursive: true });

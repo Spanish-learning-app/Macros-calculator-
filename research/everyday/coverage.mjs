@@ -356,7 +356,7 @@ export const YUSUF = [
   ['bulgur', 'med-bulgur-dry'],
   ['couscous', 'med-couscous-dry'],
   ['cassava', 'intl-cassava-raw'],
-  ['creatine', null, 'a supplement with no calories or macros that count; nothing to log'],
+  ['creatine', 'intl-creatine'],
   ['casein', 'intl-casein-powder'],
   ['protein powder', 'intl-whey-protein'],
   // Chutneys

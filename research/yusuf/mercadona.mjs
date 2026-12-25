@@ -47,7 +47,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url, file) {
   for (let i = 0; i < 4; i++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'Katori-NutritionLab/0.1 (personal research)' } });
+      const res = await fetch(url, { headers: { 'User-Agent': 'food-data-lookup/1.0' } });
       if (res.ok) {
         const j = await res.json();
         if (file) fs.writeFileSync(file, JSON.stringify(j));
