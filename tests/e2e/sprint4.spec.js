@@ -270,6 +270,36 @@ test('a meal-prep box past its use-by says so in the add sheet, before and after
   await expect(page.locator('.sheet-status')).toContainText('Best not to eat it.');
 });
 
+test('the Undo bar can be scrolled clear of the last row on every page', async ({ page }) => {
+  await open(page, '#/profile');
+  const card = page.getByTestId('weight-card');
+  for (const [day, kg] of [
+    ['today', '82'],
+    ['yesterday', '83'],
+  ]) {
+    await card.getByTestId(`weight-day-${day}`).click();
+    await card.getByTestId('weight-input').fill(kg);
+    await card.getByTestId('weight-save').click();
+  }
+  await card.getByTestId('weight-delete').first().click();
+  const toast = page.locator('.toast');
+  await expect(toast).toBeVisible();
+  for (const view of ['profile', 'week', 'prep', 'data', 'about', 'day']) {
+    if (view !== 'profile') await page.evaluate((v) => (location.hash = `#/${v}`), view);
+    const gap = () =>
+      page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        const main = document.querySelector('.shell-main');
+        const bar = document.querySelector('.toast');
+        if (!bar) return 0; // another page may close it
+        const end =
+          main.getBoundingClientRect().bottom - parseFloat(getComputedStyle(main).paddingBottom);
+        return Math.round(bar.getBoundingClientRect().top - end);
+      });
+    await expect.poll(gap, view).toBeGreaterThanOrEqual(0);
+  }
+});
+
 test('320 px: the targets table on Profile fits', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, '#/profile');
