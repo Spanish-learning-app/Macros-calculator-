@@ -4,7 +4,7 @@
   "phase": "Sprint 4",
   "sprint": 4,
   "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-25T04:22:00Z",
+  "updatedAt": "2026-12-25T04:50:00Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
@@ -88,7 +88,7 @@
     "enabled": false
   },
   "appName": "Katori",
-  "next": "Waiting for the Boss's word on the last batch of about 20 foods (team/meetings/007-more-foods.md).",
+  "next": "After 07:50 UTC: review F, Bilal's scouting, then about 20 new meal preps and version 8 (team/STATUS.md, Open 0).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",
