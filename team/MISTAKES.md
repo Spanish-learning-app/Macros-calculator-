@@ -37,8 +37,15 @@ The Manager (Omar) checks this file at every review meeting and before every rep
     the Back button, and changing something that old days point at. (M-21)
     Test a search from inside a meal, not on its own: the meal changes the order. (M-25)
 16. **A test run names the commit it tested and proves it:** `npm run test:release` before every publish. (M-23)
+17. **Read the clock (`date -u`) before writing any time** in a record or on the dashboard; never estimate it. (M-26)
 
 ## Log
+
+### M-26 · 2026-12-25 (found by Omar) · Omar · Times written by feel
+
+- **What happened:** I wrote 04:25, 04:30 and 04:50 UTC into the minutes, the status file and the dashboard. It was 04:16 to 04:21.
+- **Root cause:** I guessed how long the meeting had taken instead of reading the clock.
+- **Fix:** all entries corrected within minutes; standing rule 17.
 
 ### M-25 · 2026-12-25 (found by Kenji, re-check of version 6) · Omar · "Egg fixed" was true only outside a meal
 

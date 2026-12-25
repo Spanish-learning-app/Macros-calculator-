@@ -1,6 +1,6 @@
 # Meeting 007: does Katori need more foods?
 
-**Date:** 2026-12-25, 05:20 Barcelona · **Chair:** Omar Farooq · asked by the Boss: "Do you consider it important to add more? Or the current are enough?"
+**Date:** 2026-12-25, 05:15 Barcelona · **Chair:** Omar Farooq · asked by the Boss: "Do you consider it important to add more? Or the current are enough?"
 
 **Method:** Mariam, Bilal and Ayesha each wrote 100 things people really log in two weeks, before looking at our data, then searched each one in version 7
 and judged the result. Reports: [Mariam](../feedback/meeting-007-mariam.md), [Bilal](../feedback/meeting-007-bilal.md), [Ayesha](../feedback/meeting-007-ayesha.md).
@@ -37,4 +37,4 @@ Limits: the three are our own team, not real users, each judged their own list, 
 
 7. **Numbers:** the ten home dishes eaten most that are grade C are checked again against more sources.
 
-**State:** started at 04:30 UTC. The Boss lifted the usage limit, which was the only thing it waited for.
+**State:** started at 04:18 UTC. The Boss lifted the usage limit, which was the only thing it waited for.
