@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-25 04:50 UTC by Omar._
+_Last updated: 2026-12-25 05:11 UTC by Omar._
 
 ## Links
 
@@ -29,14 +29,14 @@ The Boss, 2026-12-25: "Update anything pending." Done: every open item that coul
 
 **Open**
 
-0. **Paused by the 5-hour limit (resets 07:50 UTC; a check-in is set for 07:53). Version 8 is in the branch, not published.** To continue:
-   - **Last food batch (Meeting 007): written, not reviewed.** 24 records (`spec-last-pk.mjs`, `spec-last-es.mjs`) wait for **review F** (Ayesha, brief
-     `team/briefs/s4-review-f.md`; she had only begun). Add Yusuf's changes to it: tostada con aceite (oil 20 → 10 g) and new portions for chapli kebab, dhaba
-     paratha and biryani (`team/feedback/s4-ten-dishes.md`; NUTRITION §5.5 still says no plate weight is published).
-   - **Sprint 5, more meal preps** (the Boss, 04:25 UTC: "add some more meal prep options by researching more"). Mariam's list is done
-     (`team/feedback/s5-scout-mariam.md`, 22 candidates). Bilal's (dinners, freezer, Spanish batch cooking) goes to `s5-scout-bilal.md`.
-     Then: Omar picks about 20, Yusuf and Zainab write them (`research/yusuf/recipes/`, with a `tried` line and a beginner method), Ayesha reviews, tests, version 8.
-   - Done for version 8: search order and "X with Y", the `tried` line and "Popular" filter, "Tested recipes" wording removed (M-28).
+0. **Running since 05:09 UTC (version 8, not published yet).** To continue after a stop:
+   - **Sprint 5, 25 new meal preps** (brief `team/briefs/s5-write.md`, chosen from 44 in `s5-scout-mariam.md` and `s5-scout-bilal.md`): Yusuf 65–72, Zainab 73–80,
+     Javier 81–89, one file each in `research/yusuf/recipes/`. State of each: `node research/yusuf/build.mjs --check 65-89`. Then: Ayesha checks numbers and halal, a
+     beginner reads every method, `node research/yusuf/build.mjs`, tests, version 8.
+   - **Review F** (Ayesha): 24 new foods, tostada con aceite, new portions (`team/briefs/s4-review-f.md`, `team/feedback/s4-ten-dishes.md`).
+   - Done for version 8: search order and "X with Y", the `tried` line and "Popular" filter, "Tested recipes" wording removed (M-28), the meal-prep build
+     works from committed files (M-29).
+   - If the 5-hour limit stops the helpers: it resets at 07:50 UTC and a check-in is set for 07:53.
 1. **Estimates that stay estimates** until a better source turns up: weights of kunafa, zinger roll and Kabuli pulao; the kibbeh piece (55 g),
    the Alfredo plate (300 g), börek baking loss. The app marks them.
 2. **Reloading the hosted page without internet does not work.** The page host decides that; the offline copy is the answer (B3).
