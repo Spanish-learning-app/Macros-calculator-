@@ -85,3 +85,12 @@
 - Ran a full test on a stale server (M-23). `npm run test:release` now proves its commit.
 - 755-word search audit read by eye: owners added for common words, look-alikes say so.
 - Next session: retry the push first.
+
+## 2026-12-25 04:10 UTC · Version 7 ("Update anything pending")
+
+- Published from `c210283`: 9 foods (I wrote them, Ayesha corrected 7), "2 roti" fills in the amount, a cooked egg first in every meal, the warning on
+  a box past its use-by, 16 files changed. Live files compared with the commit.
+- Kenji repeated 40 findings on version 6: my "egg" fix had worked only outside lunch and dinner (M-25).
+- The full test stopped me twice: the backup card was hidden by the jump to the current meal, and the Undo bar covered the last row on wide screens
+  (a click lost in about 3 of 100 runs; not a flake). Both fixed before publishing.
+- Open: three estimated weights, reload without internet on the hosted page, no tester score for version 7.

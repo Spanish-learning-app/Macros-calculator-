@@ -4,17 +4,17 @@
   "phase": "Sprint 4",
   "sprint": 4,
   "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-24T21:44:32Z",
+  "updatedAt": "2026-12-25T04:10:00Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
   "app": {
     "url": "https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY",
-    "version": "v6",
-    "publishedAt": "2026-12-24T03:08:05Z",
+    "version": "v7",
+    "publishedAt": "2026-12-25T04:04:34Z",
     "page": "tools/artifact-page.html",
     "files": "npm run publish:files",
-    "commit": "d697c2d"
+    "commit": "c210283"
   },
   "meeting": {
     "active": false
@@ -22,8 +22,8 @@
   "members": {
     "omar": {
       "location": "office",
-      "status": "working",
-      "task": "Sprint 4: cross-test, fixes, publish v6"
+      "status": "idle",
+      "task": "Version 7 published and checked"
     },
     "lena": {
       "location": "office",
@@ -33,12 +33,12 @@
     "ayesha": {
       "location": "office",
       "status": "idle",
-      "task": "Sprint 4 review A done (123 foods)"
+      "task": "Review E done: 9 foods, 7 corrected"
     },
     "bilal": {
       "location": "office",
-      "status": "working",
-      "task": "Sprint 4 cross-test"
+      "status": "idle",
+      "task": "Sprint 4 cross-test done: 6/10, faults fixed"
     },
     "hamza": {
       "location": "office",
@@ -53,7 +53,7 @@
     "kenji": {
       "location": "office",
       "status": "idle",
-      "task": "E2E for the Review 3 fixes"
+      "task": "Re-checked 40 findings on version 6"
     },
     "zainab": {
       "location": "office",
@@ -88,7 +88,7 @@
     "enabled": false
   },
   "appName": "Katori",
-  "next": "Nothing running. Waiting for the Boss's feedback on version 6 (team/STATUS.md, Open).",
+  "next": "Nothing running. Waiting for the Boss's feedback on version 7 (team/STATUS.md, Open).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",

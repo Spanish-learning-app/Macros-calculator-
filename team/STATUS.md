@@ -4,27 +4,28 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-24 21:44 UTC by Omar._
+_Last updated: 2026-12-25 04:10 UTC by Omar._
 
 ## Links
 
-- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v6**, published 2026-12-24 03:08 UTC from commit `d697c2d`). It is public.
+- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v7**, published 2026-12-25 04:04 UTC from commit `c210283`). It is public.
 - **Offline copy:** `dist/katori.html` (`npm run build:single`), one file that works without internet.
 - **Team HQ dashboard:** https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq (the Boss's inbox is there)
 - **Branch:** `ccr-247c106e-lzhd86`.
 
 GitHub: pushing works again since 2026-12-24 21:44 UTC (the Boss reconnected it). It was refused from 2026-12-23 with a 403.
 
-## Where we are: version 7 is being tested, version 6 is live
+## Where we are: version 7 is live, nothing is running
 
-The Boss, 2026-12-25: "Update anything pending." Every open item that could be closed is in version 7 (commit `c210283`), which is published when the full test passes.
+The Boss, 2026-12-25: "Update anything pending." Done: every open item that could be closed is in version 7.
 
 | Item | Where |
 |---|---|
 | 9 new foods (726 → 735): jelly, sugar-free jelly, Thai curry, pasta Alfredo, börek, kibbeh, fattoush, rabri, sohan halwa; Ayesha corrected 7 of them | `research/everyday/spec-omar*.mjs`, `research/review/sprint4-e.md` |
 | Kenji repeated 40 tester findings on version 6: 31 fixed, 7 partly, 2 not. Fixed since: all but B3 (below) | `team/feedback/sprint4-recheck.md` |
 | "egg" and "anda" show a cooked egg first in every meal; "2 roti" fills in 2; a box past its use-by says so before you add it | MISTAKES M-25, `docs/ARCHITECTURE.md` §5.6 |
-| Tests: 791 unit pass; the full browser test is running | `npm run test:release` |
+| The backup reminder is seen on opening the Day; the Undo bar no longer hides the last row on wide screens |  |
+| Tests on the live commit: 692 browser, 791 unit × 3 time zones, sweeps at 320/400/1280 clean, live files compared with the commit | `npm run test:release` |
 
 **Open**
 
