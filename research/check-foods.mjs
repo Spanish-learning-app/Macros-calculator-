@@ -530,13 +530,17 @@ for (const [name, t] of Object.entries(RULES.ramadan?.timetables ?? {})) {
 // foodId resolves; the prep's halal status is no better than its worst linked ingredient (§4.6); each
 // seafood tag of a linked ingredient is on the prep; and the prep's default serving is within ±10 %
 // kcal of (sum of linked lines) ÷ boxes. A link to a different product (full-fat for light, a `check`
-// soy sauce in a halal prep) fails here instead of shipping silently. Name-only lines (spices, olives)
-// are not counted, so the recompute reads a little low; every prep was within ±7 % on 2026-10-16.
+// soy sauce in a halal prep) fails here instead of shipping silently. Name-only lines (flour, beef strips, spices)
+// have no app food to compare with; they count with the value the sheets use (research/yusuf/ingredients.json), so that
+// a prep is not blamed for them (2026-12-25).
 {
   const RP = path.join(DATA_DIR, 'recipes-mealprep.js');
   if (fs.existsSync(RP)) {
     const RECIPES = (await import(pathToFileURL(RP).href)).default ?? [];
     const rank = { halal: 0, check: 1, 'not-halal': 2 };
+    const ING = Object.values(JSON.parse(fs.readFileSync(path.join(here, 'yusuf', 'ingredients.json'), 'utf8')));
+    // The app shows a shortened label ("Beef strips, lean"), so a name matches a label that starts with it.
+    const nameOnlyKcal = (name) => (ING.find((v) => v.label === name) ?? ING.find((v) => v.label.startsWith(name.replace(/\s*\(.*$/, ''))))?.kcal;
     for (const lib of RECIPES) {
       const rec = byId.get(lib.foodId);
       if (!rec) { ruleFails.push(`R4 recipe for "${lib.foodId}": no such food record`); continue; }
@@ -544,7 +548,13 @@ for (const [name, t] of Object.entries(RULES.ramadan?.timetables ?? {})) {
       let worst = 'halal';
       const sea = new Set();
       for (const ing of lib.ingredients ?? []) {
-        if (!ing.foodId) continue;
+        if (!ing.foodId) {
+          const k = nameOnlyKcal(ing.name);
+          // A few spices are renamed for the shop ("Ground cumin"); at a spoon or two per batch they weigh nothing here.
+          if (k == null && ing.grams > 15) ruleFails.push(`R4 ${lib.foodId}: ingredient "${ing.name}" has no value in research/yusuf/ingredients.json`);
+          else if (k != null) kcal += (k * ing.grams) / 100;
+          continue;
+        }
         const x = byId.get(ing.foodId);
         if (!x) { ruleFails.push(`R4 ${lib.foodId}: ingredient "${ing.foodId}" not found`); continue; }
         kcal += (x.per100g.kcal * ing.grams) / 100;

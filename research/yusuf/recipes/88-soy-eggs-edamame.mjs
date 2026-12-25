@@ -19,7 +19,7 @@ export default {
   aliases: ['soy eggs', 'soy sauce eggs', 'mayak eggs', 'marinated eggs', 'korean marinated eggs', 'ramen eggs', 'drug eggs', 'huevos marinados', 'huevos en soja', 'huevos mayak', 'edamame', 'edamame snack', 'boiled eggs snack'],
   pitch: 'Boiled eggs that spend a night in soy, garlic and spring onion, with a small bowl of green edamame: 23 g protein and nothing to heat at work.',
   eat: 'cold',
-  tags: ['asian', 'meal-prep', 'eat-cold', 'contains-egg', 'vegetarian'],
+  tags: ['international', 'meal-prep', 'eat-cold', 'contains-egg', 'vegetarian'],
   references: [
     { title: 'Belly Full, Soy sauce eggs (mayak eggs)', url: 'https://bellyfull.net/soy-sauce-eggs/', used: 'low-salt soy sauce with water, garlic, spring onion, chilli and sesame seeds; 127 kcal and 10 g protein; one reader found normal soy too salty', read: 'opened by Mariam 2026-12-25' },
     { title: 'Billy Parisi, Soy sauce eggs', url: 'https://www.billyparisi.com/soy-sauce-eggs/', used: '8 eggs, 1½ cups soy sauce, ½ cup water, vinegar, 1 tbsp sugar, 3 garlic cloves, chilli flakes; boiled eggs into ice water, 6 to 24 h in the marinade, then taken out of it', read: 'opened 2026-12-25' },

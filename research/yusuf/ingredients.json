@@ -2256,9 +2256,9 @@
   "sodiumMg": 52
  },
  "paprika-smoked": {
-  "label": "Paprika (pimentón dulce)",
-  "src": "fdc",
-  "code": 171329,
+  "label": "Smoked paprika (pimentón de la Vera, dulce)",
+  "src": "analogue",
+  "code": "paprika",
   "citation": "Analogue of USDA FDC SR Legacy 171329 (Spices, paprika) (the same pepper, dried over smoke)",
   "kcal": 282,
   "protein": 14.14,

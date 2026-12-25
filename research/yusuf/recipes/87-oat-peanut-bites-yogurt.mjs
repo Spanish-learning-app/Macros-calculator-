@@ -8,7 +8,7 @@ export default {
   prepMinutes: 0,
   waitNote: 'the bites get firm in the fridge for 1 hour',
   cuisine: 'international',
-  shortName: 'Oat peanut bites, yogurt',
+  shortName: 'Oat bites & yogurt',
   id: 'intl-oat-peanut-bites-yogurt-box',
   name: 'No-bake oat and peanut bites (2) with protein yogurt (snack box)',
   names: {

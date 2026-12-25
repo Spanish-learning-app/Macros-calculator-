@@ -13,10 +13,10 @@ export default {
   name: 'Lentejas with chicken, vegetables and smoked paprika (dinner portion)',
   names: {
     en: 'Lentejas: Spanish lentil stew with chicken and smoked paprika',
-    es: 'Lentejas con pollo, verduras y pimentón ahumado (sin chorizo)',
+    es: 'Lentejas con pollo, verduras y pimentón ahumado',
     ca: 'Llenties amb pollastre, verdures i pebre vermell fumat (sense xoriço)',
   },
-  aliases: ['lentejas', 'lentejas con pollo', 'lentejas sin chorizo', 'lentejas estofadas', 'spanish lentil stew', 'lentil stew with chicken', 'chicken lentil soup', 'llenties estofades', 'lentils and chicken'],
+  aliases: ['lentejas', 'lentejas con pollo', 'lentejas estofadas', 'spanish lentil stew', 'lentil stew with chicken', 'chicken lentil soup', 'llenties estofades', 'lentils and chicken'],
   pitch: 'The Spanish home lentil pot without the chorizo: smoked paprika gives the taste, chicken thigh gives the protein. One pot, and it freezes well.',
   eat: 'hot',
   tags: ['spanish', 'meal-prep'],

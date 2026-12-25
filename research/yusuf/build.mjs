@@ -110,6 +110,10 @@ function shopping(r) {
   out.push('', '**Mercadona** (online shop, Barcelona warehouse `bcn1`, prices read ' + mDates + ')', '', '| You need | Product | Pack | Buy | Pack price |', '|---|---|---|---|---|');
   for (const l of by.mercadona) {
     const p = l.price;
+    if (p.packPrice == null) {
+      out.push(`| ${REG[l.ingId].label.replace(/\s*\(.*$/, '')}: ${fmtG(l.grams)} g | any brand | — | — | not read |`);
+      continue;
+    }
     const buy = REG[l.ingId].buy;
     const packs = buy.perUnitG ? Math.ceil(l.grams / buy.perUnitG) : Math.ceil(l.grams / p.packG - 1e-9);
     const unitWord = buy.perUnitG ? (l.ingId === 'egg' ? `${packs} eggs` : `${packs} pieces`) : `${packs} × pack`;

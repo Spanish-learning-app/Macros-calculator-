@@ -96,7 +96,8 @@ for (const id of ids) {
   else if (e.src === 'analogue') {
     const base = out[e.of];
     if (!base) throw new Error(`${id}: analogue base ${e.of} not resolved`);
-    v = { ...base, citation: `Analogue of ${base.citation} (${e.why})` };
+    const { label: _label, src: _src, code: _code, ...values } = base; // the borrowed food keeps its own name
+    v = { ...values, citation: `Analogue of ${base.citation} (${e.why})` };
   } else throw new Error(`${id}: unknown src`);
   out[id] = { label: e.label, src: e.src, code: e.code ?? e.of ?? e.foodId, ...v };
 }
