@@ -2,7 +2,7 @@
 import { h } from '../dom.js';
 import { fmtKcal, fmtGrams, fmtDateShort, relativeDay } from './format.js';
 import { halalChip } from './food-bits.js';
-import { minutesText } from './recipe-method.js';
+import { minutesText, triedOf } from './recipe-method.js';
 
 /** "650 kcal · 49.6 g protein · 69 g carbs · 18 g fat · 8.4 g fibre" */
 export function macroLine(n, { hideKcal = false } = {}) {
@@ -151,10 +151,11 @@ export function effortOf(recipe) {
   return EFFORTS.includes(recipe?.effort) ? recipe.effort : 'cook';
 }
 
-/** Prep library filter: 'all', 'cook' or 'no-cook' (assemble and ready, 15 minutes or less). */
+/** Prep library filter: 'all', 'cook', 'no-cook' (assemble and ready, 15 minutes or less) or 'popular'. */
 export function matchesEffort(recipe, filter) {
   if (filter === 'cook') return effortOf(recipe) === 'cook';
   if (filter === 'no-cook') return effortOf(recipe) !== 'cook';
+  if (filter === 'popular') return triedOf(recipe) !== null;
   return true;
 }
 

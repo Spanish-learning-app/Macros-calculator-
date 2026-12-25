@@ -735,6 +735,13 @@ export function referencesOf(recipe) {
   );
 }
 
+/** What people who cooked a recipe say about it (Sprint 5): { text, title, url }, or null. */
+export function triedOf(recipe) {
+  const t = recipe?.tried;
+  const ok = typeof t?.text === 'string' && t.text.trim() && /^https:\/\//.test(t.url ?? '');
+  return ok ? { text: t.text.trim(), title: t.title || 'the reviews', url: t.url } : null;
+}
+
 /**
  * The top of a library recipe's sheet (STATUS O4, O9): the Lab's pitch, the start-to-finish time
  * (`timeNote`, Bilal R3 / M-17), cost per box with its price date, and the published recipes it
@@ -747,11 +754,21 @@ export function recipeAbout(recipe) {
   const cost = costText(recipe.cost);
   const refs = referencesOf(recipe);
   const time = timeNoteOf(recipe);
-  if (!pitch && !cost && !refs.length && !time) return null;
+  const tried = triedOf(recipe);
+  if (!pitch && !tried && !cost && !refs.length && !time) return null;
   return h(
     'div',
     { class: 'recipe-about', 'data-testid': 'recipe-about' },
     pitch ? h('p', { class: 'recipe-pitch', 'data-testid': 'recipe-pitch' }, pitch) : null,
+    tried
+      ? h(
+          'p',
+          { class: 'recipe-tried', 'data-testid': 'recipe-tried' },
+          h('strong', null, 'People who cooked it: '),
+          `${tried.text} `,
+          h('a', { href: tried.url, target: '_blank', rel: 'noopener noreferrer' }, tried.title),
+        )
+      : null,
     time
       ? h(
           'p',

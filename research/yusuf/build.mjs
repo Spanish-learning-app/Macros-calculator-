@@ -366,6 +366,7 @@ function sheetMd(s, r) {
   L.push(`Targets (\`RULES.mealPrep.targetsBySlot.${r.slot}\`): ${T.kcal.min}–${T.kcal.max} kcal ${ok(r.targets.kcal)}; ${T.proteinG.min}–${T.proteinG.max} g protein ${ok(r.targets.protein)}; at least ${T.minFiberG} g fibre ${ok(r.targets.fiber)}.`, '');
   L.push('## References (at least 2 published recipes)', '');
   for (const ref of s.references) L.push(`- [${ref.title}](${ref.url}): ${ref.used}. *Read: ${ref.read}.*`);
+  if (s.tried) L.push('', `**People who cooked it:** ${s.tried.text} ([${s.tried.title}](${s.tried.url}))`);
   L.push('', r.effort === 'cook' ? `The standard recipe below triangulates these and then adjusts to the box targets (see "Changes"). No wine anywhere: lemon or water replaces it.` : `The assembly below starts from these and adjusts to the ${SLOT_WORD[r.slot]} targets (see "Changes"). Shop-bought parts are named by product so the label can be checked.`, '');
   L.push(`## Standard recipe: ${r.boxes} ${r.boxes === 1 ? u.one : u.many}, ${r.effort === 'cook' ? 'raw edible grams' : 'grams as bought and drained (edible part)'}`, '');
   for (const c of r.components) {
@@ -659,11 +660,19 @@ function libraryRecipe(s, r) {
     ...(s.cuisine ? { cuisine: s.cuisine } : {}),
     ...(s.timeNote ? { timeNote: s.timeNote } : {}),
     ...(s.pitch ? { pitch: s.pitch } : {}),
+    ...(s.tried ? { tried: triedData(s) } : {}),
     ...(cost ? { cost } : {}),
     ...(references.length ? { references } : {}),
     ...(s.methodObj ? { method: s.methodObj } : {}),
     ...(s.halalSwap ? { halalSwap: s.halalSwap.id, halalSwapNote: s.halalSwap.reason } : {}),
   };
+}
+// What people who cooked the published recipe say (Sprint 5): one or two sentences in our words, and where.
+function triedData(s) {
+  const { text, title, url } = s.tried;
+  if (![text, title, url].every((x) => typeof x === 'string' && x.trim()) || !/^https:\/\//.test(url) || text.length > 220) throw new Error(`${s.id}: tried needs text (at most 220 characters), title and an https url`);
+  if (!(s.references ?? []).some((r) => r.url === url)) throw new Error(`${s.id}: the tried url must be one of the references`);
+  return { text, title, url };
 }
 // LibraryRecipe.keep (R3-B): the one storage truth, as data. The build checks it equals the app's own storagePlan.
 function keepData(k) {

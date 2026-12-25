@@ -56,6 +56,7 @@ import {
   timeNoteOf,
   openStepMode,
   recipeAbout,
+  triedOf,
 } from '../components/recipe-method.js';
 import { plansSection, readySection } from '../components/prep-plans.js';
 import { takePrepIntent } from '../components/prep-intent.js';
@@ -1365,6 +1366,8 @@ export function mount(container, ctx) {
       ['cook', 'Cook'],
       ['no-cook', 'No-cook (≤15 min)'],
     ];
+    // Recipes many people cooked and reviewed (Sprint 5).
+    if (store.library().some((l) => triedOf(l.recipe))) filters.push(['popular', 'Popular']);
     const groups = SLOT_ORDER.map((slot) => ({
       slot,
       items: library.filter((l) => l.slot === slot),
@@ -1375,7 +1378,7 @@ export function mount(container, ctx) {
       h(
         'p',
         { class: 'muted' },
-        'Tested halal recipes from the Nutrition Lab. Tap one to make a batch.',
+        'Halal recipes, worked out from published ones. Tap one to make a batch.',
       ),
       h(
         'div',
@@ -1435,7 +1438,7 @@ export function mount(container, ctx) {
             'p',
             { class: 'empty-note', 'data-testid': 'library-empty' },
             libCuisine !== 'all'
-              ? `No ${libFilter === 'no-cook' ? 'no-cook ' : libFilter === 'cook' ? 'cooked ' : ''}${cuisineLabel(libCuisine)} preps yet. Try All.`
+              ? `No ${{ 'no-cook': 'no-cook ', cook: 'cooked ', popular: 'popular ' }[libFilter] ?? ''}${cuisineLabel(libCuisine)} preps yet. Try All.`
               : libFilter === 'no-cook'
                 ? 'No no-cook preps yet. The Nutrition Lab is adding salad boxes, bowls, parfaits and wraps.'
                 : 'Nothing here yet.',

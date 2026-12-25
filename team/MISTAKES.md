@@ -39,8 +39,16 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 16. **A test run names the commit it tested and proves it:** `npm run test:release` before every publish. (M-23)
 17. **Read the clock (`date -u`) before writing any time** in a record or on the dashboard; never estimate it. (M-26)
 18. **Nothing about the Boss or the project goes out in a web request,** the app's name included: use a neutral client name. (M-27)
+19. **Never write "tested" for food nobody cooked.** Our recipes are worked out from published ones; say that. (M-28)
 
 ## Log
+
+### M-28 · 2026-12-25 (found by Omar) · Omar · "Tested halal recipes" in the app
+
+- **What happened:** the meal-prep library said "Tested halal recipes from the Nutrition Lab" in every version up to 7. Nobody cooked them: amounts,
+  numbers and methods are worked out from published recipes, food tables and labels.
+- **Root cause:** a friendly heading nobody checked against the facts.
+- **Fix:** the line now says "worked out from published ones". New preps quote what people who cooked the published recipe say, with the link.
 
 ### M-27 · 2026-12-25 (found by Javier) · Omar · The app's name went out in web requests
 

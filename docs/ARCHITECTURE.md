@@ -716,7 +716,9 @@ Heat = 'none'|'low'|'medium'|'medium-high'|'high'|'oven-180'|'oven-200'|'oven-22
 bump; written by `research/yusuf/build.mjs` from the recipe sheets, so the sheets and the app never drift apart):
 
 ```js
-LibraryRecipe += { pitch?: string,              // one sentence for the card: what it is and why (O4); 64/64
+LibraryRecipe += { pitch?: string,              // one sentence for the card: what it is and why (O4)
+                   tried?: { text, title, url },// Sprint 5: what people who cooked the published recipe say (our words,
+                                                // ≤ 220 characters) and the page; puts the prep under "Popular"
                    cost?: { perBoxEur: number,  // € per box, 2 decimals (the standard batch ÷ boxes)
                             totalEur: number,   // € for the standard batch (`boxes`)
                             priceDate: string,  // YYYY-MM-DD: the OLDEST price read among the priced lines

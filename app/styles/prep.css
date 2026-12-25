@@ -1252,8 +1252,13 @@ details[open] > .cook-method-summary::before {
 }
 
 .recipe-pitch,
+.recipe-tried,
 .recipe-cost {
   margin: 0;
+}
+
+.recipe-tried {
+  font-size: var(--text-sm);
 }
 
 .recipe-cost {
@@ -1289,6 +1294,7 @@ details[open] > .cook-method-summary::before {
   font-weight: var(--weight-medium);
 }
 
+.recipe-tried a,
 .recipe-refs a {
   color: var(--accent);
   overflow-wrap: anywhere;

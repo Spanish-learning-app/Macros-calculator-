@@ -361,3 +361,19 @@ test('search: "X with Y" that is no dish shows X and Y, not one of them (Meeting
   assert.equal(searchClosest(index, 'fish and chips').closest, null);
   assert.equal(searchClosest(index, 'roti with ghee').hits[0].food.id, 'pk-roti-ghee');
 });
+
+test('a prep people cooked shows what they say, and only that puts it under Popular (Sprint 5)', async () => {
+  const { matchesEffort } = await import('../../../app/ui/components/prep-bits.js');
+  const { triedOf } = await import('../../../app/ui/components/recipe-method.js');
+  const tried = { text: 'Good on day 4.', title: 'A cook', url: 'https://example.org/r' };
+  assert.deepEqual(triedOf({ tried }), tried);
+  assert.equal(matchesEffort({ tried }, 'popular'), true);
+  for (const bad of [
+    {},
+    { tried: { ...tried, url: 'http://example.org' } },
+    { tried: { ...tried, text: ' ' } },
+  ]) {
+    assert.equal(triedOf(bad), null);
+    assert.equal(matchesEffort(bad, 'popular'), false);
+  }
+});
