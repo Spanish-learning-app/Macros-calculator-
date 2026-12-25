@@ -4,43 +4,37 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-25 05:08 UTC by Omar._
+_Last updated: 2026-12-25 05:42 UTC by Omar._
 
 ## Links
 
-- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v7**, published 2026-12-25 04:04 UTC from commit `c210283`). It is public.
+- **The app:** https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY (**v8**, published 2026-12-25 05:42 UTC from commit `eadf403`). It is public.
 - **Offline copy:** `dist/katori.html` (`npm run build:single`), one file that works without internet.
 - **Team HQ dashboard:** https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq (the Boss's inbox is there)
 - **Branch:** `ccr-247c106e-lzhd86`.
 
 GitHub: pushing works again since 2026-12-24 21:44 UTC (the Boss reconnected it). It was refused from 2026-12-23 with a 403.
 
-## Where we are: version 7 is live, version 8 is being built
+## Where we are: version 8 is live, nothing is running
 
-The Boss, 2026-12-25: "Update anything pending." Done: every open item that could be closed is in version 7.
+The Boss, 2026-12-25: "Maybe add some more meal prep options by researching more." Done.
 
 | Item | Where |
 |---|---|
-| 9 new foods (726 → 735): jelly, sugar-free jelly, Thai curry, pasta Alfredo, börek, kibbeh, fattoush, rabri, sohan halwa; Ayesha corrected 7 of them | `research/everyday/spec-omar*.mjs`, `research/review/sprint4-e.md` |
-| Kenji repeated 40 tester findings on version 6: 31 fixed, 7 partly, 2 not. Fixed since: all but B3 (below) | `team/feedback/sprint4-recheck.md` |
-| "egg" and "anda" show a cooked egg first in every meal; "2 roti" fills in 2; a box past its use-by says so before you add it | MISTAKES M-25, `docs/ARCHITECTURE.md` §5.6 |
-| The backup reminder is seen on opening the Day; the Undo bar no longer hides the last row on wide screens |  |
-| Tests on the live commit: 692 browser, 791 unit × 3 time zones, sweeps at 320/400/1280 clean, live files compared with the commit | `npm run test:release` |
+| **24 new meal preps (64 → 88)**: 10 lunches, 9 dinners, 2 breakfasts, 3 snacks, chosen from 44 that people cook again. Each shows what readers of the original say. Filter "Popular" in Prep | `research/yusuf/recipes/65-*` to `89-*` (no 85), `team/feedback/s5-scout-{mariam,bilal}.md` |
+| Ayesha checked all 24 and corrected 14 (mostly salt); Nasreen read every method as a beginner | `research/review/sprint5-preps.md`, `team/feedback/s5-nasreen-methods.md` |
+| Raw meat is cut last and the board washed, in the new methods and in 21 older ones | MISTAKES M-30, a unit test keeps it so |
+| **25 new foods** (Meeting 007), new portions, tostada con aceite 326 → 235 kcal, cooking cream apart from 35 % cream. 784 records in all, 88 of them preps | `research/review/last-batch.md` |
+| Search: "X with Y", better first answers, checked with 300 diary lines | `docs/ARCHITECTURE.md` |
+| Tests on the live commit: 692 browser, 796 unit × 3 time zones, all 24 preps tapped through at 320 and 1280, offline copy opened without internet, 76 of 76 live files the same as the commit | `npm run test:release` |
 
 **Open**
 
-0. **Running since 05:08 UTC (version 8, not published yet).** To continue after a stop:
-   - **Sprint 5, 25 new meal preps** (brief `team/briefs/s5-write.md`, chosen from 44 in `s5-scout-mariam.md` and `s5-scout-bilal.md`): Yusuf 65–72, Zainab 73–80,
-     Javier 81–89, one file each in `research/yusuf/recipes/`. State of each: `node research/yusuf/build.mjs --check 65-89`. Then: Ayesha checks numbers and halal, a
-     beginner reads every method, `node research/yusuf/build.mjs`, tests, version 8.
-   - **Review F** (Ayesha): 24 new foods, tostada con aceite, new portions (`team/briefs/s4-review-f.md`, `team/feedback/s4-ten-dishes.md`).
-   - Done for version 8: search order and "X with Y", the `tried` line and "Popular" filter, "Tested recipes" wording removed (M-28), the meal-prep build
-     works from committed files (M-29).
-   - If the 5-hour limit stops the helpers: it resets at 07:50 UTC and a check-in is set for 07:53.
+0. **Nobody has cooked the new preps for us.** The app says so. 21 of 24 show no cost: we no longer read the shop's prices (M-29).
 1. **Estimates that stay estimates** until a better source turns up: weights of kunafa, zinger roll and Kabuli pulao; the kibbeh piece (55 g),
    the Alfredo plate (300 g), börek baking loss. The app marks them.
 2. **Reloading the hosted page without internet does not work.** The page host decides that; the offline copy is the answer (B3).
-3. Nobody has scored version 7. The best test now is the Boss using it.
+3. Nobody has scored version 8. The best test now is the Boss using it.
 
 **Left out on purpose:** barcode scanner, sync between devices, chain-restaurant items, plain vinegar, a "weight after cooking" box
 for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/DECISIONS.md`).
@@ -51,6 +45,7 @@ for the family pot, a different day start at 03:30 in Ramadan (reasons in `team/
 - **Sprint 2** (halal meal prep, no-cook tier, shopping list, design refresh): Report #2.
 - **Sprint 3** (protein tips, Ramadan mode, weight trend, cooking methods, 64 preps, plans): Report #3, delivered as v5 on 2026-10-18.
 - **Sprint 4** (cross-test, 375 foods, own foods, search, fixes): Report #4, version 6 on 2026-12-24. Reviews `research/review/sprint4-{a,b,c,d}.md`.
+- **Version 7** (9 foods, "2 roti", 40 tester findings re-checked): 2026-12-25 04:04 UTC, commit `c210283`.
 
 ## Orphan check (MISTAKES M-01): everything below is in the app
 

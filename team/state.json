@@ -1,20 +1,20 @@
 {
   "project": "Daily meal & macro calculator",
   "status": "delivered",
-  "phase": "Sprint 4",
-  "sprint": 4,
-  "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-25T04:50:00Z",
+  "phase": "Sprint 5",
+  "sprint": 5,
+  "sprintGoal": "More meal preps that people really cook again, and the last batch of everyday foods.",
+  "updatedAt": "2026-12-25T05:42:46Z",
   "dashboard": {
     "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
   },
   "app": {
     "url": "https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY",
-    "version": "v7",
-    "publishedAt": "2026-12-25T04:04:34Z",
+    "version": "v8",
+    "publishedAt": "2026-12-25T05:42:13Z",
     "page": "tools/artifact-page.html",
     "files": "npm run publish:files",
-    "commit": "c210283"
+    "commit": "eadf403"
   },
   "meeting": {
     "active": false
@@ -23,7 +23,7 @@
     "omar": {
       "location": "office",
       "status": "idle",
-      "task": "Version 7 published and checked"
+      "task": "Version 8 published and checked"
     },
     "lena": {
       "location": "office",
@@ -33,12 +33,12 @@
     "ayesha": {
       "location": "office",
       "status": "idle",
-      "task": "Review E done: 9 foods, 7 corrected"
+      "task": "Reviews F and G done: 25 foods, 24 preps"
     },
     "bilal": {
       "location": "office",
       "status": "idle",
-      "task": "Sprint 4 cross-test done: 6/10, faults fixed"
+      "task": "Found 22 dinners and freezer preps"
     },
     "hamza": {
       "location": "office",
@@ -58,27 +58,27 @@
     "zainab": {
       "location": "office",
       "status": "idle",
-      "task": "Done: bhindi notes, cross-checks for haleem/kadhi/ras malai"
+      "task": "Wrote preps 73 to 80"
     },
     "javier": {
       "location": "office",
       "status": "idle",
-      "task": "Done: halal soy sauce, light mozzarella, salmon medallions"
+      "task": "Wrote preps 81 to 89"
     },
     "nasreen": {
       "location": "office",
       "status": "idle",
-      "task": "Sprint 4 test done: 7/10"
+      "task": "Read all new methods as a beginner"
     },
     "yusuf": {
       "location": "office",
       "status": "idle",
-      "task": "Done: Review 3 data fixes"
+      "task": "Wrote preps 65 to 72"
     },
     "mariam": {
       "location": "office",
-      "status": "working",
-      "task": "Sprint 4 cross-test"
+      "status": "idle",
+      "task": "Found 22 lunches, breakfasts and snacks"
     }
   },
   "inFlight": [],
@@ -88,7 +88,7 @@
     "enabled": false
   },
   "appName": "Katori",
-  "next": "After 07:50 UTC: review F, Bilal's scouting, then about 20 new meal preps and version 8 (team/STATUS.md, Open 0).",
+  "next": "Nothing is running. Wait for the Boss (team/STATUS.md, Open).",
   "meetingsHeld": [
     "001-kickoff",
     "002-boss-update",

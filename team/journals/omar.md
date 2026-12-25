@@ -94,3 +94,11 @@
 - The full test stopped me twice: the backup card was hidden by the jump to the current meal, and the Undo bar covered the last row on wide screens
   (a click lost in about 3 of 100 runs; not a flake). Both fixed before publishing.
 - Open: three estimated weights, reload without internet on the hosted page, no tester score for version 7.
+
+## 2026-12-25 05:42 UTC · Version 8 ("add some more meal prep options")
+
+- Published from `eadf403`: 24 preps, 25 foods, 16 files changed, 76 of 76 live files the same as the commit.
+- Nasreen saw what the number checks and I did not: raw chicken cut before the salad. I then found the same in 21 methods that were already live (M-30).
+- A release test of the trial copy reported "exit 0" after nothing had run. The script now says "NOTHING RAN" and ends with one clear line.
+- One of 692 tests failed on the first run of the real commit: it read the page too early. Fixed, repeated 40 times, then the full run again.
+- "24 foods" became 25: cooking cream had the calories of 35 % cream.
