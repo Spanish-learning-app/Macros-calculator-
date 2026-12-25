@@ -44,18 +44,18 @@ export default {
     },
     {
       id: 'wraps', label: 'Large wholewheat wraps (1 per burrito)', storage: 'proposed:bread', yield: 'none', eat: 'hot',
-      lines: [['tortilla-wheat', 500, '8 wraps of about 62 g, 25 cm across']],
+      lines: [['tortilla-wheat-large', 500, '8 wraps of about 62 g, 25 cm across']],
     },
   ],
   method: {
-    equipment: ['The largest frying pan you have (28–30 cm)', 'Wooden spoon', 'Sieve and fork', 'Kitchen paper', 'Oven tray (it must fit in the freezer)', 'Baking paper and foil', 'A large freezer bag and a pen for the date'],
+    equipment: ['The largest frying pan you have (28–30 cm)', 'Wooden spoon', 'Sieve and fork', 'Kitchen paper', 'Oven tray', 'Baking paper and foil', 'A large freezer bag and a pen for the date'],
     prep: [
       'Peel and chop {{n:onion}} into 5 mm pieces. Dice {{n:pepper-red}} just as small: big pieces tear the wrap.',
       'Peel 4 garlic cloves (12 g) and chop them small.',
       'Drain and rinse the kidney beans (1 jar, 400 g). Mash about half of them on a plate with a fork: the mash holds the filling together.',
     ],
     steps: [
-      { text: 'Heat the empty pan for 1 minute. Add the beef mince (1 kg) and break it up. Cook, stirring, until no pink is left and the water in the pan has gone.', heat: 'high', minutes: 11 },
+      { text: 'Heat the empty pan for 1 minute. Add the beef mince (1 kg) and break it up. Cook, stirring, until no pink is left and the water in the pan has gone. Wash your hands.', heat: 'high', minutes: 11 },
       { text: 'Add the onion, pepper and garlic. Cook, stirring now and then, until they are soft.', heat: 'medium-high', minutes: 7 },
       { text: 'Add 4 tsp ground cumin (8 g), 4 tsp paprika (9 g), 1 tbsp dried oregano (3 g), 1 tsp chilli powder (2 g), 1 tsp salt (6 g) and 4 tbsp tomato purée (tomate concentrado, 64 g). Stir for 1 minute.', heat: 'medium', minutes: 1 },
       { text: 'Add all the beans and 3 tbsp water. Stir for 3 minutes, until the water has cooked away.', heat: 'medium', minutes: 3 },
@@ -63,13 +63,13 @@ export default {
       { text: 'Spread the filling flat on the tray, mark 8 equal parts with the spoon and let it cool for 30 minutes. It must not steam when you roll it.', heat: 'none', minutes: 30, wait: true },
       { text: 'Warm the wraps so they do not crack: put 4 between 2 sheets of damp kitchen paper and microwave them for 30 seconds. Roll those 4, then warm the next 4.', heat: 'microwave', minutes: 1 },
       { text: 'Put a wrap in front of you. Lay one part of the filling (about 195 g) in a line just below the middle, with 4 cm free at each side. Put 25 g grated cheese (3 tbsp) on top.', heat: 'none', minutes: 4 },
-      { text: 'Fold the edge near you up over the filling and pull it tight. Fold in the left and right sides. Keep them in and roll away from you to the end. Put it down with the seam under it. Do the same with the other 7.', heat: 'none', minutes: 5 },
+      { text: 'Fold the edge near you up over the filling and pull it tight. Fold in the left and right sides. Keep them in and roll away from you to the end. Put it down with the seam under it. Do the same with the other 3, then warm and roll the next 4.', heat: 'none', minutes: 5 },
       { text: 'Wrap each burrito tightly in baking paper and then in foil. Write the date on it.', heat: 'none', minutes: 4, pack: true },
-      { text: 'Lay the ones for the freezer side by side on the tray. When they are hard (about 4 hours), move them all to the freezer bag and press the air out.', heat: 'none' },
+      { text: 'Put the ones for the freezer side by side in the freezer bag and press the air out.', heat: 'none' },
     ],
     doneWhen: 'The mince has no pink left and the filling is dry enough that no liquid runs back when you pull a spoon through.',
     boxUp: 'One box is one burrito. Fridge or freezer within 1 hour of cooking. {{split}} Put nothing fresh inside (no lettuce, tomato or yogurt): it turns to water in the freezer. Pack salsa or yogurt in a small pot on the day.',
-    reheat: 'Take off the foil first: metal must not go in the microwave. Roll the burrito in damp kitchen paper. From the fridge: 90 seconds at full power, turn it over, then 30–60 seconds more. Straight from frozen: 4 minutes at half power, turn it over, then 1–2 minutes at full power. Leave it 1 minute, then look inside: the middle must be steaming hot. Cold there? 1 minute more at half power. For a crisp outside, turn it in a dry hot pan for 1 minute a side.',
+    reheat: 'Take off the foil and the baking paper first: metal must not go in the microwave. Roll the burrito in damp kitchen paper. From the fridge: 90 seconds at full power, turn it over, then 30–60 seconds more. Straight from frozen: 4 minutes at half power, turn it over, then 1–2 minutes at full power. Leave it 1 minute, then look inside: the middle must be steaming hot. Cold there? 1 minute more at half power. For a crisp outside, turn it in a dry hot pan for 1 minute a side.',
     tips: [
       'Halal: many wraps list E-471 or glycerine (E-422), which can come from animal fat. Buy a pack that says "de origen vegetal" or has neither, and this burrito is halal.',
       'Only small wraps (36 g)? Make 16 small ones with half the filling in each and eat 2 for lunch (about 25 kcal more).',

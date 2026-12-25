@@ -67,8 +67,8 @@ export default {
       { text: 'Add the onion, carrots and pepper. Cook, stirring now and then, until the onion is soft and golden at the edges. Do not hurry this step: it makes the taste.', heat: 'medium', minutes: 10 },
       { text: 'Turn the heat down. Add the garlic, 1 tbsp smoked paprika (6 g) and 2 tsp ground cumin (4 g). Stir for 30 seconds, no longer: burnt paprika is bitter.', heat: 'low', minutes: 0.5 },
       { text: 'Pour in half a jar of crushed tomato (400 g). Stir until it bubbles and thickens a little.', heat: 'medium', minutes: 3 },
-      { text: 'Add the lentils, 1100 ml water, 1 bay leaf and the chicken thighs, whole (480 g). Push the chicken under the water. Turn the heat up until it bubbles.', heat: 'high', minutes: 7 },
-      { text: 'Turn the heat down, put the lid on with a small gap and simmer 40 minutes. Stir every 10 minutes so nothing sticks to the bottom.', heat: 'low', minutes: 40, wait: true },
+      { text: 'Add the lentils, 1100 ml water, 1 bay leaf and the chicken thighs, whole (480 g). Push the chicken under the water and wash your hands. Turn the heat up until it bubbles.', heat: 'high', minutes: 7 },
+      { text: 'Turn the heat down, put the lid on with a small gap and simmer (small bubbles, not a hard boil) 40 minutes. Stir every 10 minutes so nothing sticks to the bottom.', heat: 'low', minutes: 40, wait: true },
       { text: 'Check: a lentil squashes easily between two fingers, and the thickest piece of chicken has no pink inside when you cut it. Lentils still hard? Add half a cup of water and cook 10 minutes more.', heat: 'none', check: true },
       { text: 'Lift the chicken onto the plate and pull it into strips with 2 forks. Throw the bay leaf away.', heat: 'none', minutes: 3 },
       { text: 'Put the chicken back. Stir in 1 tsp salt (6 g) and 1 tbsp cider vinegar (15 g). Taste it: flat? A few more drops of vinegar.', heat: 'none' },
@@ -79,6 +79,7 @@ export default {
     boxUp: 'Cool for no more than 1 hour, then close the boxes. {{split}} Leave 1 cm of space at the top of a freezer box.',
     reheat: 'The lentils drink the sauce, so stir in 3 tbsp of water first. Microwave with the lid loose 3 minutes at full power (800 W), stir, then 1–2 minutes more until steaming hot all through. Or in a small pot on medium heat until it bubbles, about 6 minutes. From the freezer: move it to the fridge the night before.',
     tips: [
+      'Only a 3-litre pot? Start with 700 ml water. When it gets thick, stir in the rest hot, a cup at a time, and keep 3 cm free under the rim. Or make half.',
       'Smoked paprika is pimentón ahumado, often sold as pimentón de la Vera. Take the sweet one (dulce).',
       'No potato in the pot: potatoes turn grainy in the freezer. Want some? Boil one fresh on the night.',
       'The other half jar of tomato: freeze it flat in a small bag for the next pot.',

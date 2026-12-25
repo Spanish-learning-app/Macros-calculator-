@@ -74,10 +74,10 @@ export default {
   method: {
     equipment: ['Wide deep frying pan or casserole (28 cm) with a lid', 'Medium pot (2–3 litres) with a lid that closes well', 'Mixing bowl and a plate', 'Small bowl and a fork', 'Grater', 'Sieve', 'Oven tray or wide dish for cooling', '4 freezer boxes, with two compartments if you have them'],
     prep: [
-      'Cut the chicken thighs (640 g) into pieces of about 3 cm.',
       'Peel {{n:onion}} and grate them on the big holes of the grater: grated onion melts into the sauce, so you need no blender.',
       'Peel 6 garlic cloves (18 g) and a 5 cm piece of ginger (18 g). Grate both on the small holes.',
       'Rinse the basmati rice (240 g, about 1⅓ cups) in the sieve under cold water until the water runs almost clear. Leave it to drain.',
+      'Last of all, cut the chicken thighs (640 g) into pieces of about 3 cm. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Marinade: in the bowl mix 1 pot of Greek yogurt (125 g), 1 tbsp lemon juice (15 g), half the garlic and ginger, 1 tsp garam masala (2 g), 1 tsp ground cumin (2 g), a heaped ½ tsp turmeric (2 g), 1 tsp red chilli powder (2 g) and ½ tsp salt (3 g).', heat: 'none', minutes: 3 },
@@ -86,14 +86,14 @@ export default {
       { text: 'Turn the heat down. Melt the butter (30 g, 2 tbsp) in the same pan, add the grated onion and stir, scraping up the brown bits, until it is soft and turning golden.', heat: 'medium', minutes: 7 },
       { text: 'Add the rest of the garlic and ginger, 1 tbsp paprika (6 g), 2 tsp ground coriander (4 g), 1 tsp cumin (2 g), 1 tsp garam masala (2 g) and ½ tsp chilli powder (1 g). Stir until it smells good.', heat: 'medium', minutes: 1 },
       { text: 'Pour in 600 g crushed tomato (¾ of an 800 g jar; freeze the rest) and 150 ml water. Add 2 tbsp tomato purée (30 g), 1½ tsp sugar (6 g) and ½ tsp salt (3 g). Stir and wait until it bubbles.', heat: 'medium-high', minutes: 3 },
-      { text: 'Put the lid on with a gap and simmer 15 minutes, stirring every 5 minutes, until the sauce is thick and dark red. Start the rice now.', heat: 'low', minutes: 15, wait: true },
+      { text: 'Put the lid on with a gap and simmer (small bubbles, not a hard boil) 15 minutes, stirring every 5 minutes, until the sauce is thick and dark red. Start the rice now.', heat: 'low', minutes: 15, wait: true },
       { text: 'Meanwhile put the drained rice, the frozen peas (240 g, about 1¾ cups), a heaped ¼ tsp salt (2 g) and 420 ml water in the pot. Bring it to the boil.', heat: 'high', minutes: 5, during: true },
       { text: 'While the sauce simmers, turn the rice to the lowest heat, put the lid on tightly and leave it 15 minutes. Do not stir. Then turn it off and leave the lid on until you need it.', heat: 'low', minutes: 15, during: true, wait: true },
       { text: 'Put the chicken, its juices and any marinade left in the bowl into the sauce. Lid on with a gap, simmer 10 minutes, stirring once or twice.', heat: 'low', minutes: 10, wait: true },
       { text: 'Check: cut the biggest piece of chicken. White all through, no pink. Pink? 3 more minutes. Bite a grain of rice: soft, with no hard centre.', heat: 'none', check: true },
       { text: 'Turn off the heat. In the small bowl whisk the second pot of yogurt (125 g) with 1 tsp cornflour (3 g) until smooth, then whisk in 3 tbsp of the hot sauce.', heat: 'none', minutes: 2 },
       { text: 'Stir the yogurt into the pan a spoon at a time. Add the last 1 tsp garam masala (2 g). Warm it 2 minutes without letting it boil: boiling makes yogurt split.', heat: 'low', minutes: 2 },
-      { text: 'Loosen the rice with a fork. Spread the rice and the curry side by side on the tray, or in two wide dishes, to cool fast.', heat: 'none', minutes: 25, wait: true },
+      { text: 'Loosen the rice with a fork. Spread the rice on the tray and pour the curry into a wide dish, to cool fast.', heat: 'none', minutes: 25, wait: true },
       { text: 'Fill 4 boxes: a quarter of the rice (about 230 g) on one side, a quarter of the butter chicken (about 410 g) on the other.', heat: 'none', minutes: 3, pack: true },
     ],
     doneWhen: 'The biggest piece of chicken is white all through, with no pink. The sauce is smooth, orange-red and coats a spoon; the rice is soft with no hard centre.',

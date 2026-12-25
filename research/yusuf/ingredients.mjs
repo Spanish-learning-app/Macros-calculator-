@@ -155,6 +155,7 @@ export default {
   'lime-juice': { src: 'fdc', code: 168156, label: 'Lime juice (1 lime gives about 30 g)', buy: { shop: 'super' } },
   'noodles-egg': { src: 'db', foodId: 'intl-noodles-egg-dry', label: 'Egg noodles, dry', buy: { shop: 'super' } },
   'tortilla-wheat': { src: 'db', foodId: 'intl-tortilla-wrap-wholewheat', label: 'Wholewheat tortilla wraps (tortillas de trigo integrales)', buy: { shop: 'super' }, labelCheck: 'Many wraps list E-471 or glycerine (E-422), which can come from animal fat: pick a pack that says "de origen vegetal" or has neither.' },
+  'tortilla-wheat-large': { src: 'analogue', of: 'tortilla-wheat', why: 'the same bread, 25 cm across', label: 'Large wholewheat wraps, about 62 g each', buy: { shop: 'super' }, labelCheck: 'Many wraps list E-471 or glycerine (E-422), which can come from animal fat: pick a pack that says "de origen vegetal" or has neither.' },
   flour: { src: 'fdc', code: 169761, label: 'Plain wheat flour (harina de trigo)', buy: { shop: 'super' } },
   cornflour: { src: 'db', foodId: 'intl-cornflour', label: 'Cornflour (maicena)', buy: { shop: 'super' } },
   'baking-powder': { src: 'fdc', code: 172804, label: 'Baking powder (levadura química)', buy: { shop: 'super' } },

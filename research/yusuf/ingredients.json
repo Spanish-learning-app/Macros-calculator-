@@ -2268,5 +2268,23 @@
   "sugars": 10.34,
   "satFat": 2.14,
   "sodiumMg": 68
+ },
+ "tortilla-wheat-large": {
+  "label": "Large wholewheat wraps, about 62 g each",
+  "src": "analogue",
+  "code": "tortilla-wheat",
+  "citation": "Analogue of Lab record intl-tortilla-wrap-wholewheat (Label: Mercadona Tortillas de trigo integrales Hacendado, 360 g (10 wraps), read 2026-10-14; label, confidence B, ayesha 2026-10-14) (the same bread, 25 cm across)",
+  "kcal": 270,
+  "protein": 9.3,
+  "carbs": 41,
+  "fat": 5.8,
+  "fiber": 8.5,
+  "sugars": 2.1,
+  "satFat": 1.9,
+  "sodiumMg": 600,
+  "halal": {
+   "status": "check",
+   "reason": "The wrap lists the emulsifier E-471 (mono- and diglycerides) and glycerine (E-422), which can be made from animal fat; the label does not say vegetable origin. Swap: Pitta bread (no E-471, no glycerine), halal on the Mercadona label."
+  }
  }
 }

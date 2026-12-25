@@ -63,7 +63,7 @@ export default {
     },
   ],
   method: {
-    equipment: ['Large mixing bowl', 'Fork', 'Oven tray lined with baking paper', 'Kitchen brush, or the back of a spoon', 'Wire rack', 'Bread knife', '4 small freezer bags', 'Small non-stick frying pan and toaster, for the morning'],
+    equipment: ['Large mixing bowl', 'Fork', 'Oven tray lined with baking paper', 'Kitchen brush, or the back of a spoon', 'Wire rack (or the cold rack of the oven)', 'Bread knife', '4 small freezer bags', 'Small non-stick frying pan and toaster, for the morning'],
     prep: [
       'Look at the date on the baking powder: old powder makes flat bagels.',
       'Open the yogurt and pour off any liquid on top, then weigh 240 g (about half a 500 g tub).',
@@ -71,10 +71,10 @@ export default {
     ],
     steps: [
       { text: 'Turn the oven on to 200 °C (180 °C with the fan).', heat: 'oven-200', minutes: 10, during: true },
-      { text: 'In the bowl stir the white flour (120 g, about 1 cup), the wholemeal flour (120 g, about 1 cup), 3 level tsp baking powder (12 g) and ½ tsp salt (3 g) with the fork.', heat: 'none', minutes: 1 },
+      { text: 'In the bowl stir the white flour (120 g, about 1 cup), the rest of the wholemeal flour, 3 level tsp baking powder (12 g) and ½ tsp salt (3 g) with the fork.', heat: 'none', minutes: 1 },
       { text: 'Add the yogurt. Stir with the fork until you have big crumbs, then press them together with your hand.', heat: 'none', minutes: 2 },
       { text: 'Dust the worktop with the tablespoon of flour you kept. Knead the dough 15 times, only until smooth. It feels a bit tacky but does not stay on your hand. Sticks? 1 tbsp more flour. Dry and cracking? 1 tbsp more yogurt.', heat: 'none', minutes: 2 },
-      { text: 'Cut the dough into 4. Roll each piece into a rope as thick as your thumb, about 20 cm long. Close it into a ring and press the ends together well.', heat: 'none', minutes: 5 },
+      { text: 'Cut the dough into 4. Roll each piece into a rope as thick as your thumb, about 20 cm long. Close it into a ring and press the ends together well. Leave a hole of about 3 cm: it closes in the oven.', heat: 'none', minutes: 5 },
       { text: 'Lay the rings on the tray, well apart: they grow. Brush the tops with 1 tbsp milk (15 g) and press the sesame seeds (12 g) on.', heat: 'none', minutes: 2 },
       { text: 'Bake on the upper shelf for 22–25 minutes, until golden brown.', heat: 'oven-200', minutes: 25 },
       { text: 'Check: golden on top and brown underneath, and it sounds hollow when you knock on the bottom. Pale or heavy? 3–5 minutes more.', heat: 'none', check: true },

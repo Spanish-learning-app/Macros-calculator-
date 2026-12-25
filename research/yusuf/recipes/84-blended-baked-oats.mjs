@@ -55,12 +55,12 @@ export default {
     },
   ],
   method: {
-    equipment: ['Blender or stick blender with its jug', 'Oven dish of about 20 × 20 cm', 'Baking paper', 'Knife', 'Spatula', '4 boxes or small freezer bags'],
+    equipment: ['Blender (1.2 l or more), or a stick blender and a deep bowl', 'Oven dish of about 20 × 20 cm', 'Baking paper', 'Knife', 'Spatula', '4 boxes or small freezer bags'],
     prep: [
       'Line the oven dish with baking paper, with some paper hanging over two sides: you lift the bake out with it.',
     ],
     steps: [
-      { text: 'Turn the oven on to 180 °C.', heat: 'oven-180', minutes: 10, during: true },
+      { text: 'Turn the oven on to 180 °C (160 °C with the fan).', heat: 'oven-180', minutes: 10, during: true },
       { text: 'Blend the oats (240 g, about 3 cups) for 30 seconds, until they look like flour.', heat: 'none', minutes: 1 },
       { text: 'Peel {{n:banana}}. Add them to the blender with 4 eggs, 240 ml milk, 4 tbsp cocoa powder (20 g), 1½ level tsp baking powder (6 g), 1 tsp cinnamon (2 g) and a pinch of salt (1 g).', heat: 'none', minutes: 2 },
       { text: 'Blend 1 minute until smooth, with no dry oats at the bottom. Scrape the sides down once.', heat: 'none', minutes: 1 },

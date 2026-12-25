@@ -603,6 +603,7 @@ const DB = {
   peanuts: { foodId: 'intl-peanuts' },
   // Sprint 5 (2026-12-25)
   'lentils-brown': { foodId: 'es-lentejas-pardinas-secas' },
+  edamame: { foodId: 'intl-edamame', name: 'Edamame, shelled, frozen (edamame desgranado)' },
 };
 // Registry entries read from a Lab record (src 'db') map to that record.
 for (const [k, e] of Object.entries(REG)) if (e.src === 'db' && !DB[k]) DB[k] = { foodId: e.foodId };
@@ -1461,7 +1462,7 @@ function libraryMd(rows) {
 
   L.push('# Halal meal-prep library: breakfast, lunch and dinner', '');
   const nCook = rows.length - noCook.length;
-  L.push(`**Owner:** Yusuf Benali (Nutrition Lab) · **Reviewed by:** Dr. Ayesha Siddiqui (lunch boxes reviewed in Sprint 1; breakfast, dinner and no-cook preps pending) · **Prices and labels read:** ${DATE} (lunch), 2026-10-14 (breakfast and dinner additions, no-cook preps, ready picks), ${WEEK_SNAP} (the two weeks), ${DESI_DATES} (dal and bulgur prices)`, '');
+  L.push(`**Owner:** Yusuf Benali (Nutrition Lab) · **Reviewed by:** Dr. Ayesha Siddiqui (all preps; the last review is research/review/sprint5-preps.md) · **Prices and labels read:** ${DATE} (lunch), 2026-10-14 (breakfast and dinner additions, no-cook preps, ready picks), ${WEEK_SNAP} (the two weeks), ${DESI_DATES} (dal and bulgur prices); preps 65 and up were written on 2026-12-25 and no shop was read for them`, '');
   L.push(`${rows.length} halal preps in three tiers. **${nCook} to batch-cook** on Sunday: **${nB} breakfasts**, **${nL} lunch boxes** to carry to university and **${nD} freezer dinners** to eat at home. **${noCook.length} no-cook preps** you assemble in 15 minutes or less from market food. And a list of **ready-to-eat picks** that need nothing at all. In the app, search for the prep and log **"1 jar"**, **"1 box"** or **"1 portion"** (or the ½ serving). The Prep library filter *All · Cook · No-cook* uses the same tiers.`, '');
   L.push('Every number comes from a standard recipe calculation (NUTRITION.md §6). Each recipe sheet shows the ingredients in grams, the published recipes it starts from, the yields, storage per component, a shopping list and a dated cost.', '');
   const nMethod = rows.filter(({ s }) => s.methodObj).length;
@@ -1471,7 +1472,7 @@ function libraryMd(rows) {
   L.push('## Breakfast preps', '');
   L.push(`Each one has ${TBk('breakfast')}, and takes 0–2 minutes in the morning. None uses protein powder: the protein comes from eggs, egg whites and a high-protein yogurt (milk and cultures only).`, '');
   table(by('breakfast'));
-  L.push(`All of these freeze: egg muffins, pancakes and the egg rolls ${stor('egg-muffin')}; parathas and roti ${stor('cooked-flatbread')}. The overnight oats jar needs no cooking at all, so it is listed with the [no-cook preps](#no-cook-preps): it does not freeze and keeps 3 days, so make 3 jars on Sunday night and 2 more on Wednesday.`, '');
+  L.push(`All of these freeze: egg muffins, pancakes, oven bakes and the egg rolls ${stor('egg-muffin')}; parathas, roti and yogurt bagels ${stor('cooked-flatbread')}. The overnight oats jar needs no cooking at all, so it is listed with the [no-cook preps](#no-cook-preps): it does not freeze and keeps 3 days, so make 3 jars on Sunday night and 2 more on Wednesday.`, '');
 
   L.push('## Lunch boxes', '');
   const lunchCook = by('lunch');
@@ -1480,11 +1481,11 @@ function libraryMd(rows) {
   const other = lunchCook.length - nBox(4);
   L.push(`${lunchCook.length} batches, each box with ${TBk('lunch')}. ${other ? `${nBox(4)} make **4 boxes** and ${other} make ${andList([...new Set(lunchCook.filter(({ r }) => r.boxes !== 4).map(({ r }) => r.boxes))].map(String))}` : 'Each one makes **4 boxes**'}. Of the ${lunchCook.length}, ${nEat('hot')} are hot boxes for the microwave, ${nEat('either')} work hot or cold, and ${nEat('cold')} are cold-only for days when the microwave queue is long.`, '');
   table(by('lunch'));
-  const noPrice = [...new Set(rows.filter(({ r }) => r.cost.partialMajor).flatMap(({ r }) => r.cost.unpriced.filter((u) => u.grams / r.boxes >= 20).map((u) => NOPRICE_NAME[u.ingId] ?? lc(REG[u.ingId].label.replace(/\s*\(.*$/, '').replace(/:.*$/, '').replace(/, raw$/, '')))))];
-  L.push(`"Cost per box" is the pro-rata cost at Mercadona Barcelona, an online halal butcher and, for the dals and bulgur, an online desi or Turkish grocery; "not available" means we could not find a current price for a main ingredient (${noPrice.length ? andList(noPrice) : 'none today'}), and the sheet shows the part we could price.`, '');
+  const noPrice = [...new Set(rows.filter(({ r }) => r.n <= 64 && r.cost.partialMajor).flatMap(({ r }) => r.cost.unpriced.filter((u) => u.grams / r.boxes >= 20).map((u) => NOPRICE_NAME[u.ingId] ?? lc(REG[u.ingId].label.replace(/\s*\(.*$/, '').replace(/:.*$/, '').replace(/, raw$/, '')))))];
+  L.push(`"Cost per box" is the pro-rata cost at Mercadona Barcelona, an online halal butcher and, for the dals and bulgur, an online desi or Turkish grocery; "not available" means we could not find a current price for a main ingredient (${noPrice.length ? andList(noPrice) : 'none today'}), and the sheet shows the part we could price. Most of the preps from 65 on have no cost: we do not read shop prices any more.`, '');
 
   L.push('## Freezer dinners', '');
-  L.push(`Eaten at home, so desi curries with roti are welcome. Each portion has ${TBk('dinner')}. The ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][by('dinner').filter(({ s }) => s.cuisine === 'desi').length]} desi dinners start from Zainab Rauf's home-style standard recipes (research/zainab/), made a little lighter in oil, and each portion includes **2 wholemeal roti** from the roti stock. The Catalan *mandonguilles* come with their own potatoes.`, '');
+  L.push(`Eaten at home, so desi curries with roti are welcome. Each portion has ${TBk('dinner')}. The ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][by('dinner').filter(({ s }) => s.cuisine === 'desi' && /roti/.test(s.id)).length]} desi dinners with roti start from Zainab Rauf's home-style standard recipes (research/zainab/), made a little lighter in oil, and each portion includes **2 wholemeal roti** from the roti stock. The butter chicken comes with basmati rice. The Catalan *mandonguilles* come with their own potatoes.`, '');
   table(by('dinner'));
   L.push(`Curries and kebabs keep ${stor('cooked-meat')}; daal ${stor('cooked-curry')}; roti ${stor('cooked-flatbread')}. A frozen portion with its roti is best within 2 months. Raita and kachumber are side pots made fresh (they keep 2 days and cannot be frozen).`, '');
   L.push(...noCookMd(noCook), ...readyMd(), ...weekMd(rows), ...budgetWeekMd(rows));

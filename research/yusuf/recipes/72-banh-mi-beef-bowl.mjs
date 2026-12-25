@@ -71,20 +71,20 @@ export default {
   method: {
     equipment: ['Large frying pan (28 cm)', 'Wooden spoon', 'Medium bowl for the pickles', 'Small bowl for the sauce', 'Grater', '4 lunch boxes, 4 small boxes for the pickles (about 300 ml) and 4 small lidded pots for the mayo (about 50 ml)'],
     prep: [
-      'Pickles for 2 boxes: peel and grate {{n:carrot:180}} on the big holes, slice 100 g cabbage into thin strips and 100 g cucumber into thin half-moons.',
+      'Pickles for 2 boxes: peel and grate {{n:carrot:180}} on the big holes, slice 100 g cabbage into thin strips then cut 100 g cucumber in half the long way and slice it thin.',
       'Peel 4 garlic cloves (12 g) and chop them small. Peel a finger-long piece of ginger and grate it (18 g, about 3 tbsp). Slice the spring onions (60 g, about 4).',
       'Sauce: in the small bowl stir 2½ tbsp halal-logo soy sauce (40 g), 1 tbsp lime juice (15 g), 2 tsp sugar (8 g), 4 tbsp water (60 g) and 2 tsp cornflour (5 g) until smooth.',
     ],
     steps: [
       { text: 'Start with the pickles, so they have time. In the medium bowl mix the carrot and cabbage with 2 tbsp vinegar (30 g), 1½ tsp sugar (6 g) and a pinch of salt (1 g). Squeeze them with your hand 10 times until they go soft. Leave them.', heat: 'none', minutes: 3 },
       { text: 'Heat the empty frying pan for 1 minute. No oil: the mince brings its own fat.', heat: 'medium-high', minutes: 1 },
-      { text: 'Add the beef mince (520 g) and press it flat. Leave it 3 minutes until the bottom is brown, then break it into small crumbs and cook 4 minutes more, until no pink is left.', heat: 'medium-high', minutes: 7 },
+      { text: 'Add the beef mince (520 g) and press it flat. Leave it 3 minutes until the bottom is brown, then break it into small crumbs and cook 4 minutes more, until no pink is left. Wash your hands.', heat: 'medium-high', minutes: 7 },
       { text: 'Add the garlic, ginger, spring onions and ½ tsp black pepper (1 g). Stir for 1 minute.', heat: 'medium', minutes: 1 },
       { text: 'Stir the sauce again (the cornflour sinks) and pour it in. Stir for 1–2 minutes until it is shiny and sticks to the meat.', heat: 'medium', minutes: 2 },
       { text: 'Check: no pink meat, and the beef is shiny and wet, not dry. Dry? 2 tbsp water and stir. Then take it off the heat.', heat: 'none', check: true },
       { text: 'Let the beef cool on a plate for 20 minutes.', heat: 'none', minutes: 20, wait: true },
       { text: 'Meanwhile stir the chilli mayo for 2 pots: 2 tbsp light mayonnaise (30 g), 2 tbsp Greek yogurt (30 g), 1½ tsp chilli sauce (8 g) and 1 tsp lime juice (5 g).', heat: 'none', minutes: 2 },
-      { text: 'Mix the cucumber and half the coriander (10 g) into the pickles. Put half in each of 2 small boxes, with their juice, and 10 g chopped peanuts (1 tbsp) on top.', heat: 'none', minutes: 2, during: true },
+      { text: 'Mix the cucumber and half the coriander, chopped (10 g) into the pickles. Put half in each of 2 small boxes, with their juice, and 10 g chopped peanuts (1 tbsp) on top.', heat: 'none', minutes: 2, during: true },
       { text: 'Fill 4 lunch boxes with a quarter of the beef each. A sealed rice cup goes next to each box; the first two also get their pickles and mayo pot.', heat: 'none', pack: true },
       { text: 'Tuesday night: make the pickles and the chilli mayo for the other 2 boxes, with the same amounts.', heat: 'none', minutes: 8, later: true },
       { text: 'At lunch: heat the beef, or leave it cold. Microwave the rice cup for 1 minute and tip it over the beef. Add the pickles and spoon the mayo on top.', heat: 'microwave', minutes: 1 },

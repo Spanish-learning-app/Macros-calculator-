@@ -5,7 +5,7 @@ export default {
   boxes: 2,
   effort: 'cook',
   minutes: 30,
-  prepMinutes: 7, // cabbage, carrot, pepper, spring onion, garlic and ginger
+  prepMinutes: 13, // cabbage, carrot, pepper, spring onion, garlic and ginger
   laterNote: 'the night before each box (boil the noodles)',
   cuisine: 'asian',
   shortName: 'Peanut noodles chicken',
@@ -62,13 +62,13 @@ export default {
     },
   ],
   method: {
-    equipment: ['Medium pot with a lid (2 l, for the chicken and later the noodles)', 'Colander', 'Jar with a lid for the dressing', 'Grater', '2 lunch boxes and 2 small lidded pots (about 120 ml)'],
+    equipment: ['Medium pot with a lid (2 l, for the chicken and later the noodles)', 'Colander', 'Jar with a lid for the dressing', 'Grater', '2 large lunch boxes (about 1 l) and 2 small lidded pots (about 120 ml)'],
     prep: [
       'Slice the cabbage (120 g) and {{n:pepper-red}} into thin strips. Peel and grate {{n:carrot}} on the big holes. Slice the spring onions (30 g, 2) thin.',
       'Peel and grate 1 garlic clove (3 g) and a small piece of ginger (4 g, 2 tsp).',
     ],
     steps: [
-      { text: 'Lay the 2 chicken fillets (240 g) in the pot, side by side. Cover them with cold water, 2 cm over the top, and add a big pinch of salt. Bring it slowly to the boil.', heat: 'medium', minutes: 8, wait: true },
+      { text: 'Lay the 2 chicken fillets (240 g) in the pot, side by side. Cover them with cold water, 2 cm over the top, and add a big pinch of salt. Bring it slowly to the boil. Wash your hands.', heat: 'medium', minutes: 8, wait: true },
       { text: 'As soon as it bubbles, turn the heat down until there are only small bubbles. Put the lid on and cook 8 minutes. Hard boiling makes the chicken tough.', heat: 'low', minutes: 8, wait: true },
       { text: 'Turn off the heat and leave the chicken in the hot water, lid on, for 5 minutes.', heat: 'none', minutes: 5, wait: true },
       { text: 'Check: take out the thicker fillet and cut the thickest part. White all through, no pink, juices clear. Pink? Back in the water on low heat for 3 minutes.', heat: 'none', check: true },

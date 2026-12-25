@@ -49,7 +49,7 @@ export default {
     },
   ],
   method: {
-    equipment: ['Mixing bowl', 'Spoon', 'Knife and chopping board', '1 box or freezer bag for the bites', 'Small lidded pot (about 150 ml) for the yogurt of the day'],
+    equipment: ['Mixing bowl', 'Plate', 'Spoon', 'Knife and chopping board', '1 box or freezer bag for the bites', 'Small lidded pot (about 150 ml) for the yogurt of the day'],
     prep: [],
     steps: [
       { text: 'No cooking. Put the peanut butter (80 g, 5 tbsp), 2 tbsp honey (42 g) and 2 tbsp water (30 g) in the bowl. Stir until smooth. Peanut butter too hard to stir? 15 seconds in the microwave.', heat: 'none', minutes: 2 },
@@ -62,6 +62,7 @@ export default {
       { text: 'Pack them: 2 bites are one snack.', heat: 'none', pack: true },
       { text: 'On the day: put 2 bites in a small box and 120 g protein yogurt (8 tbsp) in the small pot.', heat: 'none' },
     ],
+    doneWhen: 'The bites are firm and one stays whole when you pick it up.',
     boxUp: 'Into a closed box in the fridge as soon as they are firm. {{split}} The yogurt stays in its tub until the day you eat it. Buy the second tub when the first is finished.',
     reheat: 'Not reheated: eat them cold. From the freezer: 15 minutes on the table is enough, or take 2 out in the morning and they are ready by the afternoon.',
     tips: [

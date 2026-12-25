@@ -72,10 +72,10 @@ export default {
     ],
     steps: [
       { text: 'Heat 1½ tbsp olive oil (20 g) in the pot for 1 minute. Add the onion and green pepper and stir until the onion is soft and has golden edges. Take your time: this is where the taste comes from.', heat: 'medium', minutes: 9 },
-      { text: 'Add the garlic, green chilli, 4 tsp ground cumin (8 g), 2 tsp ground coriander (4 g), 1 tsp dried oregano (2 g) and a few grinds of pepper (1 g). Stir until it smells strong.', heat: 'medium', minutes: 1 },
+      { text: 'Add the garlic, green chilli, 4 tsp ground cumin (8 g), 2 tsp ground coriander (4 g), 2 tsp dried oregano (2 g) and a few grinds of pepper (1 g). Stir until it smells strong.', heat: 'medium', minutes: 1 },
       { text: 'Pour in 650 ml water. Add the stock cube, crumbled, ½ tsp salt (3 g), the whole beans and the crushed beans. Stir well.', heat: 'high', minutes: 1 },
-      { text: 'Lay the whole chicken thighs (560 g) in the liquid so that they are covered. Wait until it bubbles.', heat: 'high', minutes: 5 },
-      { text: 'Turn it down, put the lid on with a gap and simmer 25 minutes. Stir twice: beans like to stick to the bottom.', heat: 'low', minutes: 25, wait: true },
+      { text: 'Lay the whole chicken thighs (560 g) in the liquid so that they are covered. Wash your hands. Wait until it bubbles.', heat: 'high', minutes: 5 },
+      { text: 'Turn it down, put the lid on with a gap and simmer (small bubbles, not a hard boil) 25 minutes. Stir twice: beans like to stick to the bottom.', heat: 'low', minutes: 25, wait: true },
       { text: 'Check: lift the thickest thigh onto the plate and cut it. White all through, no pink, and it pulls apart easily. Pink or tough? 5 more minutes.', heat: 'none', check: true },
       { text: 'Lift out all the chicken, pull it into shreds with 2 forks and put it back in the pot with the sweetcorn.', heat: 'low', minutes: 5 },
       { text: 'Turn off the heat. Stir in the juice of 1 lime (2 tbsp, 30 g) and the chopped coriander (20 g, a big handful). Taste it: if it is flat, add a pinch of salt first, then more lime.', heat: 'none', minutes: 3 },
@@ -86,6 +86,7 @@ export default {
     boxUp: 'In the fridge or freezer within 1 hour of cooking. {{split}} It freezes better than most dinners, because there is no rice or pasta in it, so freeze more of it if you like. Leave 1 cm free at the top of a freezer box. The yogurt stays in its own tub in the fridge.',
     reheat: 'Microwave with the lid loose 3 minutes at full power, stir, then 1–2 minutes more, until steaming hot all through (or 6–8 minutes in a small pot). Too thick? Add 2–3 tbsp water. Then stir in 3 tbsp cold Greek yogurt (50 g) and eat. Reheat once only.',
     tips: [
+      'Only a 3-litre pot? Pour in 450 ml water at step 3 and the other 200 ml at step 7, when the chicken goes back.',
       'Hungrier? Half a bread roll or a basmati cup next to it (each about 170–205 kcal more).',
       'No fresh green chilli? 1 tsp chilli powder does it.',
       'Halal: chicken from the halal butcher, and a stock cube with a halal logo or a vegetable one without animal fat.',

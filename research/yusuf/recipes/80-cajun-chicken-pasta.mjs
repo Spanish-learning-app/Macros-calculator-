@@ -71,7 +71,7 @@ export default {
   method: {
     equipment: ['Large deep frying pan (28 cm) with a lid', 'Wooden spoon', 'Small bowl or cup for the spice mix', 'Mixing bowl and a plate', 'Wide dish or tray for cooling', '4 boxes', 'For the night: medium pot (2 litres) and a colander'],
     prep: [
-      'Cajun mix: in a cup stir 1 tbsp smoked paprika (6 g; sweet works too), 1½ tsp garlic powder (4 g), 1 tsp dried oregano (2 g), 1 tsp ground cumin (2 g), 1 tsp chilli powder (2 g, half for mild), 1 tsp dried thyme (1 g), a few grinds of black pepper (1 g) and a heaped ½ tsp salt (4 g).',
+      'Cajun mix: in a cup stir 1 tbsp smoked paprika (6 g; sweet works too), 1½ tsp garlic powder (4 g), 2 tsp dried oregano (2 g), 1 tsp ground cumin (2 g), 1 tsp chilli powder (2 g, half for mild), 1 tsp dried thyme (1 g), a few grinds of black pepper (1 g) and a heaped ½ tsp salt (4 g).',
       'Peel {{n:onion}} and slice them thin. Take the seeds out of {{n:pepper-red}} and {{n:pepper-green}} and cut them into strips 1 cm wide. Peel and chop 3 garlic cloves (9 g).',
       'Cut the chicken breast (480 g) into 2 cm pieces, last of all. Wash the board, the knife and your hands with soap.',
     ],
@@ -81,7 +81,7 @@ export default {
       { text: 'Add 1 tsp olive oil (5 g), the onion and the peppers to the same pan. Stir, scraping up the brown bits, until the onion is soft and the peppers bend.', heat: 'medium', minutes: 7 },
       { text: 'Add the chopped garlic, the rest of the Cajun mix and 2 tbsp tomato purée (30 g). Stir until it smells strong.', heat: 'medium', minutes: 1 },
       { text: 'Pour in 400 g crushed tomato and 200 ml water. Crumble in the stock cube and stir. Wait until it bubbles.', heat: 'medium-high', minutes: 3 },
-      { text: 'Put the chicken and its juices back in. Lid on with a gap, simmer 10 minutes, stirring twice. It stays a little loose: the pasta drinks some of it later.', heat: 'low', minutes: 10, wait: true },
+      { text: 'Put the chicken and its juices back in. Lid on with a gap, simmer (small bubbles, not a hard boil) 10 minutes, stirring twice. It stays a little loose: the pasta drinks some of it later.', heat: 'low', minutes: 10, wait: true },
       { text: 'Check: cut the biggest piece of chicken. White all through, no pink, juices clear. Pink? 3 more minutes.', heat: 'none', check: true },
       { text: 'Turn off the heat and stir in 1 tbsp lemon juice (15 g). Pour the sauce into the wide dish to cool.', heat: 'none', minutes: 25, wait: true },
       { text: 'Fill 4 boxes with sauce, about 340 g each. No pasta and no cream cheese yet.', heat: 'none', minutes: 2, pack: true },

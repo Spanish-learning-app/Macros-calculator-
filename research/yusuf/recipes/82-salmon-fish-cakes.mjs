@@ -69,7 +69,7 @@ export default {
     prep: [
       'Peel {{n:potato}} and cut them into 3 cm chunks.',
       'Slice 4 spring onions thin (60 g). Chop a small bunch of parsley (15 g). Squeeze ½ lemon (1 tbsp of juice); keep the other half for the sauce.',
-      'Open the 6 tins of salmon (480 g) and drain them well in the sieve. Take out any skin and bones you see (soft bones are safe to eat).',
+      'Open the 6 tins of salmon (480 g) and drain them well in the sieve. Take out any skin and bones you see (soft bones are safe to eat). Tip it onto a plate and rinse the sieve: you need it for the potatoes.',
     ],
     steps: [
       { text: 'Put the potatoes in the pot, cover them with cold water and bring to the boil.', heat: 'high', minutes: 8 },
@@ -78,11 +78,11 @@ export default {
       { text: 'Mash them smooth in the pot with the fork. Leave 5 minutes, so the heat does not cook the eggs.', heat: 'none', minutes: 5 },
       { text: 'Add the breadcrumbs (80 g, about 12 tbsp), 2 eggs, spring onions, parsley, 1 tbsp lemon juice (15 g), 1 tsp paprika (2 g), a heaped ¼ tsp salt (2 g) and black pepper (1 g). Mix well.', heat: 'none', minutes: 2 },
       { text: 'Add the salmon last and turn it in gently, so you still see pieces. Too wet to shape? Add 1 more tbsp of breadcrumbs.', heat: 'none' },
-      { text: 'Rub 1 tbsp olive oil (13 g) over the baking paper on the tray. With wet hands shape 12 cakes, each a little smaller than a tennis ball (about 105 g), and flatten them to 2 cm thick. Lay them on the tray.', heat: 'none', minutes: 8 },
-      { text: 'Put the tray in the fridge for 20 minutes, so the cakes hold together. Wash the pot. Turn the oven on to 220 °C.', heat: 'oven-220', minutes: 20 },
+      { text: 'Rub 1 tbsp olive oil (13 g) over the baking paper on the tray. With wet hands shape 12 cakes, each a little smaller than a tennis ball (about 105 g), and flatten them to 2 cm thick. Lay them on the tray. Wash your hands: there is raw egg in the mix.', heat: 'none', minutes: 8 },
+      { text: 'Put the tray in the fridge for 20 minutes, so the cakes hold together. Tray too big for the fridge? Put them on 2 plates. Wash the pot. Turn the oven on to 220 °C (200 °C with the fan).', heat: 'oven-220', minutes: 20 },
       { text: 'Brush the tops with the other 1 tbsp olive oil (14 g). Bake 15 minutes.', heat: 'oven-220', minutes: 15 },
       { text: 'Turn the cakes over with the spatula and bake 8 minutes more.', heat: 'oven-220', minutes: 8 },
-      { text: 'While they bake, boil {{n:peas}} of frozen peas in the pot in a little water for 4 minutes. Drain them.', heat: 'high', minutes: 4, during: true },
+      { text: 'While they bake, boil {{n:peas}} of frozen peas in the pot in 3 cm of water for 4 minutes. Drain them.', heat: 'high', minutes: 4, during: true },
       { text: 'Check: the cakes are golden on both sides and feel firm when you press them; one broken open steams and shows no wet egg. Soft or wet? 5 minutes more.', heat: 'none', check: true },
       { text: 'Let the cakes and peas cool (25 minutes). The cakes get firmer as they cool.', heat: 'none', minutes: 25, wait: true },
       { text: 'Fill 4 boxes: 3 cakes on one side, a quarter of the peas (about 115 g) on the other.', heat: 'none', pack: true },

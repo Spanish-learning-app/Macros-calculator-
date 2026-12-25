@@ -63,13 +63,13 @@ export default {
     equipment: ['Large deep frying pan (28 cm)', 'Wooden spoon', 'Plate for the beef', 'Bowl and a fork or small whisk for the yogurt', 'Kitchen paper', 'Wide dish or tray for cooling', '4 boxes'],
     prep: [
       'Take 2 pots of Greek yogurt (250 g) out of the fridge: cold yogurt in a hot sauce splits more easily.',
-      'Pat the beef strips (520 g) dry with kitchen paper. Thicker than 5 mm? Cut them thinner, across the lines you see in the meat. Season with ½ tsp salt (3 g) and ½ tsp pepper (1 g).',
       'Peel {{n:onion}} and slice them thin. Wipe the mushrooms (1 tray, 300 g) and slice them 5 mm thick. Peel and chop 2 garlic cloves (6 g).',
       'Chop the parsley (10 g, a small handful).',
+      'Last of all, pat the beef strips (520 g) dry with kitchen paper. Thicker than 5 mm? Cut them thinner, across the lines you see in the meat. Season with ½ tsp salt (3 g) and ½ tsp pepper (1 g). Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Heat half the sunflower oil (½ tbsp, 7 g) in the pan for 2 minutes, until it shimmers. The pan must be very hot: then the beef browns and does not boil.', heat: 'high', minutes: 2 },
-      { text: 'Lay in half the beef, spread out. Leave it 40 seconds, turn it, 40 seconds more, then lift it onto the plate at once. Long cooking makes thin beef tough.', heat: 'high', minutes: 2 },
+      { text: 'Lay in half the beef, spread out. Leave it 40 seconds, turn it with a spatula in 3 or 4 scoops, not one by one, 40 seconds more, then lift it onto the plate at once. Long cooking makes thin beef tough.', heat: 'high', minutes: 2 },
       { text: 'Add the other half of the oil (7 g) and do the same with the rest of the beef.', heat: 'high', minutes: 2 },
       { text: 'Turn the heat down. Melt 1 tbsp butter (14 g), add the onion and stir, scraping up the brown bits.', heat: 'medium-high', minutes: 3 },
       { text: 'Add the mushrooms. Stir now and then until their water has gone and they are golden.', heat: 'medium-high', minutes: 7 },

@@ -1,4 +1,4 @@
-// R-MP-89 · Buffalo chicken dip with carrot and celery sticks (snack box). Batch: 4 boxes.
+// R-MP-89 · Buffalo chicken dip with raw carrot and celery (snack box). Batch: 4 boxes.
 export default {
   n: 89,
   slot: 'snacks',
@@ -11,7 +11,7 @@ export default {
   cuisine: 'international',
   shortName: 'Buffalo chicken dip',
   id: 'intl-buffalo-chicken-dip-box',
-  name: 'Buffalo chicken dip with carrot and celery sticks (snack box)',
+  name: 'Buffalo chicken dip with raw carrot and celery (snack box)',
   names: {
     en: 'Buffalo chicken dip with carrot and celery sticks',
     es: 'Crema de pollo picante (buffalo) con palitos de zanahoria y apio',
@@ -59,7 +59,7 @@ export default {
       'Slice 2 spring onions thin (30 g).',
     ],
     steps: [
-      { text: 'Put the chicken breast (300 g, 1 large or 2 small, whole) in the pot and cover it with cold water. Bring to a gentle bubble.', heat: 'medium-high', minutes: 7 },
+      { text: 'Put the chicken breast (300 g, 1 large or 2 small, whole) in the pot and cover it with cold water. Wash your hands. Bring to a gentle bubble.', heat: 'medium-high', minutes: 7 },
       { text: 'Turn the heat down, put the lid on and simmer 12–15 minutes. Small bubbles only: a hard boil makes it dry.', heat: 'low', minutes: 15, wait: true },
       { text: 'Check: cut the thickest part. White all through, no pink, juices clear. Pink? Back in, 3 more minutes.', heat: 'none', check: true },
       { text: 'Lift the chicken onto the plate. Keep 3 tbsp of the cooking water in a cup and pour the rest away.', heat: 'none' },

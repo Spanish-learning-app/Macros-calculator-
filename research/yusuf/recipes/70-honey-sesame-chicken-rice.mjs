@@ -55,14 +55,14 @@ export default {
   method: {
     equipment: ['Large non-stick frying pan (28 cm)', 'Large microwave-safe bowl with a plate as a lid', 'Medium bowl for the chicken', 'Small bowl or jar for the sauce', '4 lunch boxes'],
     prep: [
-      'Dry the chicken thighs (580 g, boneless and skinless) with kitchen paper. Cut off big lumps of fat and cut the meat into 3 cm pieces.',
       'Peel 4 garlic cloves (12 g) and chop them small. Peel a thumb-long piece of ginger and grate it (12 g, 2 tbsp).',
       'Sauce: in the small bowl stir 4 tbsp halal-logo soy sauce (64 g), 2 tbsp honey (42 g), 1 tbsp tomato purée (tomate concentrado, 16 g), 1 tbsp vinegar (15 g), 10 tbsp water (150 g) and 2 tsp cornflour (5 g) until smooth.',
+      'Last of all, dry the chicken thighs (580 g, boneless and skinless) with kitchen paper. Cut off big lumps of fat and cut the meat into 3 cm pieces. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Put the frozen broccoli (560 g) in the large bowl with 2 tbsp water. Cover it with the plate and microwave at full power until a fork goes in but it is still firm. Pour the water away and leave it without the lid.', heat: 'microwave', minutes: 8 },
       { text: 'In the medium bowl turn the chicken in 2 tbsp cornflour (16 g) and ½ tsp black pepper (1 g) until no dry powder is left. No salt: the sauce is salty.', heat: 'none', minutes: 2 },
-      { text: 'Heat the frying pan with 1½ tbsp sunflower oil (18 g) for 1 minute.', heat: 'medium-high', minutes: 1 },
+      { text: 'Heat the frying pan with 4 tsp sunflower oil (18 g) for 1 minute.', heat: 'medium-high', minutes: 1 },
       { text: 'Add the chicken in one layer. Do not touch it for 5 minutes, until the bottom is golden.', heat: 'medium-high', minutes: 5 },
       { text: 'Turn the pieces and cook 4 minutes more.', heat: 'medium-high', minutes: 4 },
       { text: 'Check: cut the biggest piece. White or light brown all through, no pink, juices clear. Pink? 2 more minutes.', heat: 'none', check: true },
