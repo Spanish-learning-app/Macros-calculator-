@@ -85,7 +85,7 @@ function ourValues(r, comps) {
 
 // ------------------------------------------------------------------ shopping and cost text
 function shopping(r) {
-  const by = { butcher: [], desi: [], mercadona: [], bakery: [] };
+  const by = { butcher: [], desi: [], mercadona: [], bakery: [], super: [] };
   for (const l of r.shopping) if (by[l.shop]) by[l.shop].push(l);
   const out = [];
   out.push('**Halal butcher (carnicería halal)**', '');
@@ -101,6 +101,10 @@ function shopping(r) {
   if (by.bakery.length) {
     out.push('', '**Bakery (forn de pa)**', '');
     for (const l of by.bakery) out.push(`- ${REG[l.ingId].label}: ${fmtG(l.grams)} g. Price: not looked up.`);
+  }
+  if (by.super.length) {
+    out.push('', '**Any supermarket** (no price read)', '');
+    for (const l of by.super) out.push(`- ${REG[l.ingId].label}: ${fmtG(l.grams)} g`);
   }
   const mDates = [...new Set(by.mercadona.map((l) => l.price.date).filter(Boolean))].sort().join(' and ') || r.cost.mercadonaDate;
   out.push('', '**Mercadona** (online shop, Barcelona warehouse `bcn1`, prices read ' + mDates + ')', '', '| You need | Product | Pack | Buy | Pack price |', '|---|---|---|---|---|');
@@ -386,7 +390,10 @@ function sheetMd(s, r) {
   L.push(`| **Batch** | ${r.rawG} | ${r.cookedG} | **${b.grams}** (½ ${u.one} ${r.halfBoxG}) | |`, '');
   L.push(`Overall yield ${r.yield} (cooked ÷ raw, absorbed water included). Yield factors used:`, '');
   const used = [...new Set(r.components.flatMap((c) => c.lines.map((l) => l.yieldKey)))];
-  for (const k of used) L.push(`- ×${YIELDS[k].f} (\`${k}\`): ${YIELDS[k].src}.`);
+  for (const k of used) {
+    const y = YIELDS[k] ?? s.yields[k];
+    L.push(`- ×${y.f} (\`${k}\`): ${y.src}.`);
+  }
   L.push('');
   L.push('## Per 100 g as eaten (the food record)', '', '| kcal | Protein | Carbs (available) | Fat | Fibre | Sugars | Sat fat | Sodium | Added fat |', '|---|---|---|---|---|---|---|---|---|');
   L.push(`| ${p.kcal} | ${r1(p.protein)} g | ${r1(p.carbs)} g | ${r1(p.fat)} g | ${r1(p.fiber)} g | ${p.sugars == null ? '—' : `${r1(p.sugars)} g`} | ${p.satFat == null ? '—' : `${r1(p.satFat)} g`} | ${p.sodium == null ? '—' : `${p.sodium} mg`} | ${r1(r.addedFatPer100g)} g |`, '');
@@ -588,6 +595,8 @@ const DB = {
   'broccoli-frozen': { foodId: 'intl-broccoli', name: 'Frozen broccoli (brócoli ultracongelado)' },
   mushrooms: { foodId: 'intl-mushrooms' },
   peanuts: { foodId: 'intl-peanuts' },
+  // Sprint 5 (2026-12-25)
+  'lentils-brown': { foodId: 'es-lentejas-pardinas-secas' },
 };
 // Registry entries read from a Lab record (src 'db') map to that record.
 for (const [k, e] of Object.entries(REG)) if (e.src === 'db' && !DB[k]) DB[k] = { foodId: e.foodId };
@@ -1536,7 +1545,10 @@ function libraryMd(rows) {
 }
 
 // ------------------------------------------------------------------ main
-const sheets = await loadSheets();
+// Checking your own sheets without writing anything: node research/yusuf/build.mjs --check 65,70-73
+const CHECK = process.argv.includes('--check') ? process.argv[process.argv.indexOf('--check') + 1] : null;
+const inCheck = (n) => CHECK.split(',').some((x) => ((a, b = a) => n >= a && n <= b)(...x.split('-').map(Number)));
+const sheets = (await loadSheets(null, CHECK && ((file) => inCheck(Number(file.slice(0, 2)))))).filter((s) => !CHECK || inCheck(s.n));
 for (const s of sheets) {
   checkMethod(s);
   // R3-B honest minutes: hands-on and start to finish, generated from the method (the typed figure is only logged).
@@ -1574,6 +1586,17 @@ for (const { s, r } of rows) {
   if (s.halal.status === 'halal') throw new Error(`${s.id}: halalSwap on a halal prep`);
   if (!to || to.s.halal.status !== 'halal' || to.r.slot !== r.slot) throw new Error(`${s.id}: halalSwap ${s.halalSwap.id} is not a halal prep of the same slot`);
   if (typeof s.halalSwap.reason !== 'string' || !s.halalSwap.reason.trim() || /\n/.test(s.halalSwap.reason)) throw new Error(`${s.id}: halalSwap needs a one-line reason`);
+}
+if (CHECK) {
+  for (const { s, r } of rows) {
+    libraryRecipe(s, r);
+    record(s, r);
+    const t = r.targets;
+    console.log(`R-MP-${s.n} ${s.id} (${r.slot}, ${r.boxes}): ${r.box.grams} g, ${r.box.kcal} kcal${t.kcal ? '' : ' MISS'}, ${r1(r.box.protein)} g protein${t.protein ? '' : ' MISS'}, ${r1(r.box.fiber)} g fibre${t.fiber ? '' : ' MISS'}; ${r.minutes} min hands-on, ${s.totalMinutes} min in all; ${s.keepsText}`);
+    if (process.argv.includes('--show')) console.log(methodMd(s).join('\n'));
+  }
+  console.log(`${rows.length} sheet(s) pass. Nothing was written.`);
+  process.exit(0);
 }
 // Trying a week without writing anything: KATORI_WEEK_TRY=<file exporting { default: week }> node build.mjs
 if (process.env.KATORI_WEEK_TRY) {

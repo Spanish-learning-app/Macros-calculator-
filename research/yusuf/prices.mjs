@@ -13,6 +13,7 @@ export const BUTCHER = {
     'chicken-mince': { eurPerKg: 9.9, name: 'Carne picada de pollo halal', url: 'https://carnehalalonline.com/pollo-halal/carne-picada-de-pollo-halal/' },
     'beef-mince': { eurPerKg: 11.99, name: 'Carne picada de ternera halal (ask for magra, about 10% fat)', url: 'https://carnehalalonline.com/ternera-halal/carne-picada-de-ternera-halal/' },
     'beef-boneless': { eurPerKg: 15.95, name: 'Carne sin hueso de ternera halal, cortada a tacos (boneless beef, cubed)', url: 'https://carnehalalonline.com/ternera-halal/carne-sin-hueso-de-halal/', note: '1 kg option; 7.99 € per 0.5 kg', date: '2026-10-14' },
+    'beef-strips': { eurPerKg: null, name: 'Tiras de ternera halal (lean beef cut into strips; ask for tapa or babilla)', url: 'https://carnehalalonline.com/ternera-halal/', note: 'no price read' },
     'chicken-thigh-boneless': {
       eurPerKg: null,
       name: 'Contramuslo de pollo halal, deshuesado y sin piel',
@@ -31,6 +32,7 @@ export const DESI = {
     'green-chilli': { eurPerKg: null, name: 'Green chillies (hari mirch)' },
     'coriander-seed': { eurPerKg: null, name: 'Coriander seeds or ground coriander (dhania)' },
     cardamom: { eurPerKg: null, name: 'Green cardamom (elaichi)' },
+    'stock-cube': { eurPerKg: null, name: 'Halal stock cubes (chicken, beef or vegetable)' },
     'garam-masala': { eurPerKg: null, name: 'Garam masala' },
     'chaat-masala': { eurPerKg: null, name: 'Chaat masala' },
     'ras-el-hanout': { eurPerKg: null, name: 'Ras el hanout', note: 'Halal Empordà lists it at 1.49 € without a pack size' },

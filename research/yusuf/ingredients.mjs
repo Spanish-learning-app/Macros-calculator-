@@ -13,11 +13,11 @@
 //                Morales added on 2026-10-14 (labels read that day, USDA/BEDCA otherwise). Its citation is kept.
 //
 // buy: where the Boss buys it. shop 'mercadona' = product id at tienda.mercadona.es (warehouse bcn1,
-//      Barcelona 08001), priced live by calc.mjs from the cached product list. shop 'butcher' = halal
+//      Barcelona 08001), priced from prices-mercadona.json (read in October 2026). shop 'super' = any
+//      supermarket, no price read (nutrients from a food table, not one product). shop 'butcher' = halal
 //      butcher (carnicería halal); priced from the halal price table in prices.mjs. shop 'desi' = the
 //      Pakistani/Moroccan grocery shelf at or next to the halal butcher (Raval). `perUnitG` = edible grams
-//      of one purchase unit when the shop prices per piece. `snap: 'YYYY-MM-DD'` = priced from the dated
-//      Mercadona snapshot (research/cache/yusuf/mercadona-snap/<date>/) instead of the Sprint 1 cache.
+//      of one purchase unit when the shop prices per piece. `snap: 'YYYY-MM-DD'` = the read date of the price.
 // halal: 'halal' unless a label check says otherwise; labelCheck says what was checked.
 
 export default {
@@ -139,6 +139,47 @@ export default {
   'salsa-mexicana': { src: 'db', foodId: 'es-salsa-mexicana', label: 'Salsa Mexicana Hacendado (300 g jar, pico de gallo type)', buy: { shop: 'mercadona', id: 16827, snap: '2026-10-15' }, labelCheck: 'Javier, 2026-10-15: wine vinegar only (vinegar, not wine); no alcohol or animal ingredients.' },
   'crema-verduras': { src: 'db', foodId: 'es-crema-verduras-brik', label: 'Crema de verduras Hacendado (500 ml brik = 515 g)', buy: { shop: 'mercadona', id: 60308, snap: '2026-10-15', densityGPerMl: 1.03 }, labelCheck: 'Mercadona 60308, 2026-10-15: agua, hortalizas 43 %, aceite de oliva, especia, almidón, sal. No cream, butter or stock. (Crema de calabaza 13499 has nata and mantequilla; Javier marks crema de calabacín check for whey rennet.)' },
   peanuts: { src: 'fdc', code: 173806, label: 'Peanuts, dry-roasted, no added salt (Cacahuete tostado 0 % sal Hacendado pelado, 200 g)', buy: { shop: 'mercadona', id: 13451, snap: '2026-10-15' } },
+
+  // ---------------------------------------------------------------- Sprint 5 (2026-12-25): preps people cook again
+  // Nutrients from USDA or a Lab record. No shop page was read, so no price (shop 'super').
+  'beef-strips': { src: 'fdc', code: 169529, label: 'Beef strips, lean (top round, raw; tiras de ternera)', buy: { shop: 'butcher', item: 'beef-strips' } },
+  cabbage: { src: 'db', foodId: 'intl-cabbage-raw', label: 'White cabbage, raw (repollo)', buy: { shop: 'super' } },
+  'spring-onion': { src: 'fdc', code: 170005, label: 'Spring onion, raw (cebolleta)', buy: { shop: 'super' } },
+  'sweet-potato': { src: 'fdc', code: 168482, label: 'Sweet potato, raw, peeled (boniato)', buy: { shop: 'super' } },
+  celery: { src: 'db', foodId: 'intl-celery-raw', label: 'Celery, raw (apio)', buy: { shop: 'super' } },
+  gherkins: { src: 'fdc', code: 168558, label: 'Gherkins in vinegar, drained (pepinillos)', buy: { shop: 'super' } },
+  edamame: { src: 'db', foodId: 'intl-edamame', label: 'Edamame, shelled, frozen, cooked', buy: { shop: 'super' } },
+  'white-beans-jar': { src: 'db', foodId: 'es-alubias-blancas', label: 'White beans, jarred, drained and rinsed (alubia blanca cocida)', buy: { shop: 'super' } },
+  'lentils-brown': { src: 'fdc', code: 172420, label: 'Brown lentils, dry (lenteja pardina)', buy: { shop: 'super' } },
+  'berries-frozen': { src: 'db', foodId: 'intl-berries-frozen', label: 'Mixed berries, frozen (frutos rojos)', buy: { shop: 'super' } },
+  'lime-juice': { src: 'fdc', code: 168156, label: 'Lime juice (1 lime gives about 30 g)', buy: { shop: 'super' } },
+  'noodles-egg': { src: 'db', foodId: 'intl-noodles-egg-dry', label: 'Egg noodles, dry', buy: { shop: 'super' } },
+  'tortilla-wheat': { src: 'db', foodId: 'intl-tortilla-wrap-wholewheat', label: 'Wholewheat tortilla wraps (tortillas de trigo integrales)', buy: { shop: 'super' }, labelCheck: 'Many wraps list E-471 or glycerine (E-422), which can come from animal fat: pick a pack that says "de origen vegetal" or has neither.' },
+  flour: { src: 'fdc', code: 169761, label: 'Plain wheat flour (harina de trigo)', buy: { shop: 'super' } },
+  cornflour: { src: 'db', foodId: 'intl-cornflour', label: 'Cornflour (maicena)', buy: { shop: 'super' } },
+  'baking-powder': { src: 'fdc', code: 172804, label: 'Baking powder (levadura química)', buy: { shop: 'super' } },
+  'cheese-grated': { src: 'db', foodId: 'intl-cheese-grated-mix', label: 'Grated cheese, 4 cheeses (queso rallado)', buy: { shop: 'super' }, labelCheck: 'Pick one that says "coagulante microbiano" or "vegetal".' },
+  'cottage-cheese': { src: 'db', foodId: 'intl-cottage-cheese', label: 'Cottage cheese (queso cottage)', buy: { shop: 'super' }, labelCheck: 'Look for "cuajo microbiano" or "vegetal"; without it, use 0 % queso de Burgos with microbial rennet.' },
+  'cream-cheese-light': { src: 'fdc', code: 169079, label: 'Light cream cheese (queso crema light)', buy: { shop: 'super' }, labelCheck: 'No gelatine (gelatina) on the label.' },
+  butter: { src: 'db', foodId: 'intl-butter', label: 'Butter (mantequilla)', buy: { shop: 'super' } },
+  cream: { src: 'fdc', code: 170857, label: 'Cooking cream, about 18 % fat (nata para cocinar)', buy: { shop: 'super' } },
+  whey: { src: 'db', foodId: 'intl-whey-protein', label: 'Whey protein powder', buy: { shop: 'super' }, labelCheck: 'Halal differs by brand: look for a halal logo, or vegetable/microbial rennet and no alcohol-based flavouring.' },
+  'peanut-butter': { src: 'db', foodId: 'intl-peanut-butter', label: 'Peanut butter, 100 % peanuts (crema de cacahuete)', buy: { shop: 'super' } },
+  'sesame-oil': { src: 'fdc', code: 171016, label: 'Toasted sesame oil (aceite de sésamo)', buy: { shop: 'super' } },
+  'sesame-seeds': { src: 'fdc', code: 170150, label: 'Sesame seeds (semillas de sésamo)', buy: { shop: 'super' } },
+  honey: { src: 'db', foodId: 'intl-honey', label: 'Honey (miel)', buy: { shop: 'super' } },
+  ketchup: { src: 'db', foodId: 'intl-ketchup', label: 'Ketchup', buy: { shop: 'super' } },
+  'mayo-light': { src: 'fdc', code: 173594, label: 'Light mayonnaise (mayonesa ligera)', buy: { shop: 'super' } },
+  'hot-sauce': { src: 'fdc', code: 174527, label: 'Hot chilli sauce (salsa picante)', buy: { shop: 'super' }, labelCheck: 'Chilli, vinegar and salt only.' },
+  'tomato-paste': { src: 'fdc', code: 170459, label: 'Tomato purée, concentrated (tomate concentrado)', buy: { shop: 'super' } },
+  'vinegar-white': { src: 'fdc', code: 173469, label: 'Cider vinegar (vinagre de manzana)', buy: { shop: 'super' } },
+  'stock-cube': { src: 'fdc', code: 171563, label: 'Stock cube, halal chicken or vegetable (1 cube = 10 g; pastilla de caldo)', buy: { shop: 'desi', item: 'stock-cube' }, labelCheck: 'A halal logo, or a vegetable cube without animal fat.' },
+  'chocolate-dark': { src: 'db', foodId: 'intl-chocolate-dark', label: 'Dark chocolate (chocolate negro)', buy: { shop: 'super' } },
+  cocoa: { src: 'db', foodId: 'intl-cocoa-powder', label: 'Cocoa powder, unsweetened (cacao puro)', buy: { shop: 'super' } },
+  'garlic-powder': { src: 'fdc', code: 171325, label: 'Garlic powder (ajo en polvo)', buy: { shop: 'super' } },
+  thyme: { src: 'fdc', code: 170938, label: 'Thyme, dried (tomillo)', buy: { shop: 'super' } },
+  allspice: { src: 'fdc', code: 171315, label: 'Allspice, ground (pimienta de Jamaica)', buy: { shop: 'super' } },
+  'curry-powder': { src: 'fdc', code: 170924, label: 'Curry powder (curry en polvo)', buy: { shop: 'super' } },
 
   // ---------------------------------------------------------------- spices and seasonings
   salt: { src: 'fdc', code: 173468, label: 'Salt', buy: { shop: 'mercadona', id: 19731 } },

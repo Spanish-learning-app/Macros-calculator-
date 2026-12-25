@@ -85,11 +85,15 @@ export const YIELDS = {
   riceNoodles: proteinRatio(169742, 168914),
   mushroomStirFry: proteinRatio(169251, 169253),
   broccoliBoiled: proteinRatio(169968, 169969),
+  // Sprint 5 (2026-12-25). A sheet may also bring its own: yields: { key: { f, src } }.
+  sweetPotatoBaked: proteinRatio(168482, 168483),
+  noodlesEgg: { f: 2.78, src: 'USDA energy balance: 384 kcal per 100 g dry (FDC 169755) ÷ 138 kcal cooked (FDC 169762); energy assumed 100% retained' },
+  beefStripsFried: proteinRatio(169532, 168711),
   waterSimmer40: { f: 0.6, src: "Lab convention C.simmerAjar30 (research/zainab/conventions.mjs, assumption): 30% of the free water evaporates per 30 min with the lid ajar; 40 min → 40% gone, 60% kept" },
 };
-const KEEP = new Set(['oil-olive', 'oil-sunflower', 'salt', 'sugar']);
+const KEEP = new Set(['oil-olive', 'oil-sunflower', 'salt', 'sugar', 'butter', 'cream', 'cream-cheese-light', 'peanut-butter', 'sesame-oil', 'sesame-seeds', 'honey', 'ketchup', 'mayo-light', 'hot-sauce', 'cornflour', 'stock-cube', 'garlic-powder', 'thyme', 'allspice', 'curry-powder', 'cheese-grated', 'soy-sauce-halal', 'vinegar-white', 'tomato-paste']);
 const isKept = (id) => KEEP.has(id) || (REG[id] && /spice|masala|hanout|pepper, black|Cumin|Coriander seed|Paprika|Turmeric|chilli powder|Cinnamon|Cloves|Cardamom|Bay leaf|Oregano|Black pepper/i.test(REG[id].label));
-const ADDED_FAT = new Set(['oil-olive', 'oil-sunflower']);
+const ADDED_FAT = new Set(['oil-olive', 'oil-sunflower', 'sesame-oil', 'butter']);
 // Components whose storage class is not (yet) in RULES.mealPrep.storage. They do not set the box use-by
 // here; the sheet says so, and the gap is reported to Ayesha.
 export const PROPOSED_STORAGE = {
@@ -116,6 +120,7 @@ function mercadonaPrice(id, snap) {
 export function priceOf(ingId, opts = {}) {
   const buy = REG[ingId]?.buy;
   if (!buy) return { shop: 'none', eurPerG: null, why: 'not bought separately' };
+  if (buy.shop === 'super') return { shop: 'super', name: REG[ingId].label, eurPerG: null, why: 'no price read' };
   if (buy.shop === 'bakery') return { shop: 'bakery', name: REG[ingId].label, eurPerG: null, note: 'bakery (forn) price not looked up' };
   if (buy.shop === 'mercadona') {
     const pid = String(opts.id ?? buy.id); // opts.id: a smaller pack of the same food (the week list)
@@ -167,7 +172,7 @@ export function compute(sheet) {
     for (const [ingId, grams, note = '', yKey] of c.lines) {
       if (ingId === 'water') {
         const wk = yKey ?? (c.yieldAll ? c.yield : 'absorbed');
-        const wy = YIELDS[wk];
+        const wy = YIELDS[wk] ?? sheet.yields?.[wk];
         if (!wy) throw new Error(`${sheet.id}: unknown yield ${wk}`);
         craw += grams;
         ccooked += grams * wy.f;
@@ -177,7 +182,7 @@ export function compute(sheet) {
       const ing = ING[ingId];
       if (!ing) throw new Error(`${sheet.id}: unknown ingredient ${ingId}`);
       const key = yKey ?? (isKept(ingId) && !c.yieldAll ? 'none' : c.yield);
-      const y = YIELDS[key];
+      const y = YIELDS[key] ?? sheet.yields?.[key];
       if (!y) throw new Error(`${sheet.id}: unknown yield ${key}`);
       const n = {};
       for (const k of NUTS) {
@@ -287,9 +292,9 @@ export function compute(sheet) {
   };
 }
 
-export async function loadSheets(filter) {
+export async function loadSheets(filter, fileWanted) {
   const dir = path.join(here, 'recipes');
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')).sort();
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs') && (!fileWanted || fileWanted(f))).sort();
   const sheets = [];
   for (const f of files) {
     const mod = await import(pathToFileURL(path.join(dir, f)).href);
