@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-25 05:11 UTC by Omar._
+_Last updated: 2026-12-25 05:08 UTC by Omar._
 
 ## Links
 
@@ -29,7 +29,7 @@ The Boss, 2026-12-25: "Update anything pending." Done: every open item that coul
 
 **Open**
 
-0. **Running since 05:09 UTC (version 8, not published yet).** To continue after a stop:
+0. **Running since 05:08 UTC (version 8, not published yet).** To continue after a stop:
    - **Sprint 5, 25 new meal preps** (brief `team/briefs/s5-write.md`, chosen from 44 in `s5-scout-mariam.md` and `s5-scout-bilal.md`): Yusuf 65–72, Zainab 73–80,
      Javier 81–89, one file each in `research/yusuf/recipes/`. State of each: `node research/yusuf/build.mjs --check 65-89`. Then: Ayesha checks numbers and halal, a
      beginner reads every method, `node research/yusuf/build.mjs`, tests, version 8.
