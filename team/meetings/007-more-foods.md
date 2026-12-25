@@ -12,7 +12,7 @@ and judged the result. Reports: [Mariam](../feedback/meeting-007-mariam.md), [Bi
 | Ayesha (clients' diaries) | 87 | 10 | 3 |
 | **Of 300** | **246** | **41** | **13** |
 
-Limits: the three are our own team, not real users, and each judged their own list.
+Limits: the three are our own team, not real users, each judged their own list, and the lists overlap (242 different lines of 300).
 
 ## What was said
 
