@@ -35,4 +35,6 @@ Limits: the three are our own team, not real users, each judged their own list, 
 5. **After that, foods are added only when the Boss misses one.** Not on a guess.
 6. **Left out:** menú del día (it is a different meal every day: log the plates), mass gainer.
 
-**State:** decided, not started. It waits for the Boss's word, because it costs usage.
+7. **Numbers:** the ten home dishes eaten most that are grade C are checked again against more sources.
+
+**State:** started at 04:30 UTC. The Boss lifted the usage limit, which was the only thing it waited for.

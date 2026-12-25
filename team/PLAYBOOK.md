@@ -77,6 +77,8 @@ Run this whenever a check-in fires or a new session starts on this repo:
    give each a tight, single deliverable.
 
 8. **Model choice (Boss's rule, 2026-10-18): use the cheapest model that keeps the quality.**
+   - **Lifted on 2026-12-25** ("Don't worry about usage. You can run the expensive model"): the strongest model may do research, data and tests until the
+     Boss says otherwise. Briefs stay tight, and at most three people work at once.
    - **Opus:** only for work that needs judgement and touches many files: app features and fixes in app/core and app/ui (Lena), recipe and plan data with build checks (Yusuf), and nutrition rulings (Ayesha).
    - **Sonnet:** tests and QA (Kenji), tester reviews and re-checks (customer panel), data rebuilds and alias or record additions (Javier, Zainab), UI polish with a clear spec (Priya), and read-only audits.
    - **Haiku:** mechanical checks only, such as "does X appear in file Y" sweeps or counting.

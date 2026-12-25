@@ -29,8 +29,8 @@ The Boss, 2026-12-25: "Update anything pending." Done: every open item that coul
 
 **Open**
 
-0. **Waiting for the Boss:** Meeting 007 decided 735 foods are enough, plus one last batch of about 20 named foods and a few portions and
-   search words (`team/meetings/007-more-foods.md`). Not started.
+0. **Running:** the last batch from Meeting 007 (`team/meetings/007-more-foods.md`, brief `team/briefs/s4-last-batch.md`): Zainab and Javier write
+   about 20 named foods, Yusuf checks ten home dishes and adds larger portions, Omar fixes the search order. Then a review, tests and version 8.
 1. **Estimates that stay estimates** until a better source turns up: weights of kunafa, zinger roll and Kabuli pulao; the kibbeh piece (55 g),
    the Alfredo plate (300 g), börek baking loss. The app marks them.
 2. **Reloading the hosted page without internet does not work.** The page host decides that; the offline copy is the answer (B3).

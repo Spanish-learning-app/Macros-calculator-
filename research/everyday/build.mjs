@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Everyday foods (coverage wave, 2026-12-23, MISTAKES M-18): builds
-//   app/data/foods-everyday.js     from spec-javier.mjs, spec-yusuf.mjs, spec-javier2.mjs, spec-yusuf2.mjs and spec-omar.mjs (intl-, es-, med-)
-//   app/data/foods-pk-everyday.js  from spec-zainab.mjs, spec-zainab2.mjs and spec-omar-pk.mjs (pk-)
+//   app/data/foods-everyday.js     from spec-javier.mjs, spec-yusuf.mjs, spec-javier2.mjs, spec-yusuf2.mjs, spec-omar.mjs and spec-last-es.mjs (intl-, es-, med-)
+//   app/data/foods-pk-everyday.js  from spec-zainab.mjs, spec-zainab2.mjs, spec-omar-pk.mjs and spec-last-pk.mjs (pk-)
 //   node research/everyday/build.mjs && node research/check-foods.mjs
 //
 // A spec line holds facts about the food, never nutrient numbers for table foods: those are read
@@ -119,8 +119,8 @@ const lit = (v) => {
 const js = (r) => `  {\n${KEYS.filter((k) => r[k] !== undefined).map((k) => (k === 'servings' ? `    servings: [\n${r.servings.map((s) => `      ${lit(s)},`).join('\n')}\n    ],` : `    ${k}: ${lit(r[k])},`)).join('\n')}\n  },`;
 
 for (const [specs, file, what] of [
-  [['spec-javier.mjs', 'spec-yusuf.mjs', 'spec-javier2.mjs', 'spec-yusuf2.mjs', 'spec-omar.mjs'], 'foods-everyday.js', 'Everyday foods: fruit, vegetables, drinks, snacks, sweets, cheese, meat, fish and takeaway'],
-  [['spec-zainab.mjs', 'spec-zainab2.mjs', 'spec-omar-pk.mjs'], 'foods-pk-everyday.js', 'More Pakistani dishes, breads, sweets and vegetables'],
+  [['spec-javier.mjs', 'spec-yusuf.mjs', 'spec-javier2.mjs', 'spec-yusuf2.mjs', 'spec-omar.mjs', 'spec-last-es.mjs'], 'foods-everyday.js', 'Everyday foods: fruit, vegetables, drinks, snacks, sweets, cheese, meat, fish and takeaway'],
+  [['spec-zainab.mjs', 'spec-zainab2.mjs', 'spec-omar-pk.mjs', 'spec-last-pk.mjs'], 'foods-pk-everyday.js', 'More Pakistani dishes, breads, sweets and vegetables'],
 ]) {
   const parts = await Promise.all(specs.map((spec) => import(`./${spec}`)));
   const records = parts.flatMap(({ default: list, meta }) => list.map((s) => record(s, meta)));
