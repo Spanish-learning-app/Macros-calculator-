@@ -64,10 +64,10 @@ export default {
   method: {
     equipment: ['Frying pan (28 cm)', 'Large pot for 3 l of water and a colander', 'Bowl for the dressing', 'Chopping board and knife', '4 lunch boxes, 4 small lidded pots (about 100 ml) and 3 freezer bags'],
     prep: [
-      'If the chicken breasts (540 g) are thicker than 1.5 cm, cut them through the middle into thin fillets.',
       'Peel 4 garlic cloves: grate 2 (6 g) for the chicken and 2 (6 g) for the dressing.',
       'Dice the cucumber (300 g) and green pepper (160 g) into 1 cm pieces. Halve the cherry tomatoes (320 g). Slice the red onion (60 g) thin. Halve the olives (80 g).',
       'Chop the mint leaves (6 g) finely.',
+      'Last of all, if the chicken breasts (540 g) are thicker than 1.5 cm, cut them through the middle into thin fillets. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Rub the chicken with 1½ tsp dried oregano (3 g), the 6 g grated garlic, 2 tsp lemon juice (10 g), ½ tsp salt (3 g) and black pepper (1 g).', heat: 'none' },

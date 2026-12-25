@@ -79,11 +79,11 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the beef (600 g, boneless) into 3 cm cubes if the butcher has not.
 - Slice about 2 medium onions (200 g) thin. Chop 2 medium tomatoes (240 g).
 - Peel 5 garlic cloves (15 g) and a 4 cm piece of ginger (15 g); grate both into a paste.
 - Peel about 3 medium potatoes (600 g) and cut them into 8 big chunks (about 75 g each). Keep them in a bowl of cold water.
 - Whisk the yogurt (60 g, 4 tbsp) smooth. Chop a small handful of coriander (8 g).
+- Last of all, cut the beef (600 g, boneless) into 3 cm cubes if the butcher has not. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

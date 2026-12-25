@@ -63,8 +63,9 @@ export default {
     equipment: ['2 oven trays lined with baking paper', 'Large bowl', 'Heatproof bowl with a plate or lid (couscous)', 'Kettle', '4 lunch boxes'],
     prep: [
       'Cut the courgettes (400 g) into 2 cm chunks, {{n:carrot}} into thick 1 cm slices, {{n:pepper-red}} into chunks and {{n:onion-red}} into wedges.',
-      'Cut the chicken breast (680 g) into strips about 1.5 cm thick. Peel and grate 3 garlic cloves (10 g).',
+      'Peel and grate 3 garlic cloves (10 g).',
       'Chop the parsley (15 g).',
+      'Last of all, cut the chicken breast (680 g) into strips about 1.5 cm thick. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Turn the oven on to 220 °C.', heat: 'oven-220', minutes: 10 },

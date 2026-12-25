@@ -62,9 +62,9 @@ export default {
   method: {
     equipment: ['Large frying pan (28 cm)', 'Large pot for 3 l of water and a colander', 'Mug (to keep pasta water)', 'Stick blender and its jug (or small food processor)', 'Small dry pan for the almonds', 'Oven tray for cooling', '4 lunch boxes', '1 small lidded pot for the tomatoes'],
     prep: [
-      'Cut the chicken breast (540 g) into bite-size pieces of about 2.5 cm.',
       'Peel 4 garlic cloves: chop 2 (6 g) for the chicken and keep 2 (6 g) whole for the pesto.',
       'Pick the basil leaves off 2 trays (40 g). Halve the cherry tomatoes (240 g) and keep them in the fridge.',
+      'Last of all, cut the chicken breast (540 g) into bite-size pieces of about 2.5 cm. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Toast the almonds (40 g) in the small dry pan, shaking it, until light brown and fragrant. Tip onto a plate.', heat: 'medium', minutes: 3, during: true },

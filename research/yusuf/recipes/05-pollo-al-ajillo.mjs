@@ -53,10 +53,10 @@ export default {
   method: {
     equipment: ['Wide frying pan or sauté pan (28 cm) with a lid', 'Medium pot with a lid (rice)', 'Second pot (green beans) and a colander', 'Oven tray for cooling', '4 lunch boxes'],
     prep: [
-      'Cut the boneless, skinless chicken thighs (720 g: the butcher weighs them) into 4 cm pieces. Sprinkle with 1 tsp salt (6 g) and black pepper (2 g).',
       'Peel 12–14 garlic cloves (40 g) and slice them thin (2 mm).',
       'Squeeze about 1¼ lemons: you need 60 g (4 tbsp) of juice. Chop the parsley (15 g, a big handful).',
       'Rinse the brown rice (240 g) in a sieve.',
+      'Last of all, cut the boneless, skinless chicken thighs (720 g: the butcher weighs them) into 4 cm pieces. Sprinkle with 1 tsp salt (6 g) and black pepper (2 g). Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Rice first: put the rice in the medium pot with 1.2 l of water and ½ tsp salt (3 g). Bring to the boil.', heat: 'high', minutes: 5, wait: true },

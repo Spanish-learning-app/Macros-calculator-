@@ -77,10 +77,10 @@ This is the method the app shows under "How to make it" (generated from the same
 **Before you start**
 
 - Take the frozen broccoli (300 g) out to thaw in a colander 1 hour before, or rinse it under the warm tap.
-- Cut the chicken breast (560 g) into thin strips (5 mm).
 - Peel and chop 3 garlic cloves (9 g). Peel and grate the ginger (10 g, a 5 cm piece).
 - Slice about 1 medium onion (100 g) thin. Cut about 1½ red peppers (200 g) into strips and about 2½ medium carrots (160 g) into thin matchsticks. Slice the mushrooms (200 g).
 - Sauce: in the small bowl mix 4 tbsp halal-certified soy sauce (60 g), 1½ tbsp lemon or lime juice (20 g), 2 tsp sugar (8 g) and a pinch of chilli powder (1 g).
+- Last of all, cut the chicken breast (560 g) into thin strips (5 mm). Wash the board, the knife and your hands with soap.
 
 **Steps**
 

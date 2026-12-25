@@ -25,7 +25,15 @@
    51,
    54,
    55,
-   62
+   62,
+   65,
+   66,
+   68,
+   73,
+   75,
+   77,
+   80,
+   88
   ]
  },
  "paprika": {
@@ -44,7 +52,17 @@
    52,
    53,
    54,
-   55
+   55,
+   67,
+   68,
+   69,
+   73,
+   74,
+   75,
+   77,
+   79,
+   82,
+   83
   ]
  },
  "garam-masala": {
@@ -59,7 +77,8 @@
    21,
    22,
    23,
-   35
+   35,
+   75
   ]
  },
  "cumin": {
@@ -93,7 +112,15 @@
    54,
    55,
    56,
-   63
+   63,
+   68,
+   74,
+   75,
+   77,
+   78,
+   80,
+   81,
+   83
   ]
  },
  "turmeric": {
@@ -108,7 +135,10 @@
    24,
    35,
    43,
-   56
+   56,
+   73,
+   74,
+   75
   ]
  },
  "salt": {
@@ -160,7 +190,24 @@
    59,
    60,
    62,
-   63
+   63,
+   65,
+   67,
+   68,
+   69,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   83,
+   84,
+   86
   ]
  },
  "coriander-seed": {
@@ -176,7 +223,11 @@
    22,
    23,
    24,
-   35
+   35,
+   74,
+   75,
+   78,
+   83
   ]
  },
  "black-pepper": {
@@ -211,7 +262,19 @@
    57,
    58,
    60,
-   64
+   64,
+   67,
+   69,
+   70,
+   72,
+   74,
+   76,
+   78,
+   79,
+   80,
+   82,
+   83,
+   86
   ]
  },
  "cinnamon": {
@@ -224,7 +287,9 @@
    26,
    38,
    43,
-   56
+   56,
+   84,
+   87
   ]
  },
  "cloves": {
@@ -247,7 +312,9 @@
    5,
    6,
    25,
-   45
+   45,
+   76,
+   81
   ]
  },
  "oregano": {
@@ -261,7 +328,15 @@
    50,
    52,
    54,
-   57
+   57,
+   67,
+   68,
+   73,
+   74,
+   77,
+   78,
+   80,
+   83
   ]
  },
  "ras-el-hanout": {
@@ -296,7 +371,10 @@
  "mustard-dijon": {
   "label": "Dijon mustard (Mostaza de Dijon Hacendado; USDA 172234 prepared mustard)",
   "recipes": [
-   44
+   44,
+   67,
+   69,
+   79
   ]
  },
  "olives-green": {
@@ -304,6 +382,173 @@
   "recipes": [
    47,
    48
+  ]
+ },
+ "spring-onion": {
+  "label": "Spring onion, raw (cebolleta)",
+  "recipes": [
+   65,
+   66,
+   71,
+   72,
+   82,
+   88,
+   89
+  ]
+ },
+ "sesame-oil": {
+  "label": "Toasted sesame oil (aceite de sésamo)",
+  "recipes": [
+   65,
+   66,
+   70,
+   71
+  ]
+ },
+ "sesame-seeds": {
+  "label": "Sesame seeds (semillas de sésamo)",
+  "recipes": [
+   65,
+   66,
+   70,
+   86,
+   88
+  ]
+ },
+ "vinegar-white": {
+  "label": "Cider vinegar (vinagre de manzana)",
+  "recipes": [
+   65,
+   66,
+   67,
+   69,
+   70,
+   72,
+   74,
+   76,
+   77,
+   81
+  ]
+ },
+ "tomato-paste": {
+  "label": "Tomato purée, concentrated (tomate concentrado)",
+  "recipes": [
+   68,
+   70,
+   75,
+   76,
+   77,
+   79,
+   80,
+   83
+  ]
+ },
+ "tortilla-wheat-large": {
+  "label": "Large wholewheat wraps, about 62 g each",
+  "recipes": [
+   68
+  ]
+ },
+ "garlic-powder": {
+  "label": "Garlic powder (ajo en polvo)",
+  "recipes": [
+   69,
+   77,
+   80,
+   89
+  ]
+ },
+ "gherkins": {
+  "label": "Gherkins in vinegar, drained (pepinillos)",
+  "recipes": [
+   69,
+   82
+  ]
+ },
+ "mayo-light": {
+  "label": "Light mayonnaise (mayonesa ligera)",
+  "recipes": [
+   69,
+   72,
+   74
+  ]
+ },
+ "lime-juice": {
+  "label": "Lime juice (1 lime gives about 30 g)",
+  "recipes": [
+   71,
+   72,
+   78
+  ]
+ },
+ "hot-sauce": {
+  "label": "Hot chilli sauce (salsa picante)",
+  "recipes": [
+   71,
+   72,
+   73,
+   74,
+   89
+  ]
+ },
+ "stock-cube": {
+  "label": "Stock cube, halal chicken or vegetable (1 cube = 10 g; pastilla de caldo)",
+  "recipes": [
+   73,
+   74,
+   76,
+   78,
+   79,
+   80
+  ]
+ },
+ "flour": {
+  "label": "Plain wheat flour (harina de trigo)",
+  "recipes": [
+   76,
+   77,
+   79,
+   86
+  ]
+ },
+ "thyme": {
+  "label": "Thyme, dried (tomillo)",
+  "recipes": [
+   76,
+   80
+  ]
+ },
+ "allspice": {
+  "label": "Allspice, ground (pimienta de Jamaica)",
+  "recipes": [
+   76
+  ]
+ },
+ "beef-strips": {
+  "label": "Beef strips, lean (top round, raw; tiras de ternera)",
+  "recipes": [
+   79
+  ]
+ },
+ "paprika-smoked": {
+  "label": "Smoked paprika (pimentón de la Vera, dulce)",
+  "recipes": [
+   80,
+   81
+  ]
+ },
+ "cream-cheese-light": {
+  "label": "Light cream cheese (queso crema light)",
+  "recipes": [
+   80,
+   89
+  ]
+ },
+ "baking-powder": {
+  "label": "Baking powder (levadura química)",
+  "recipes": [
+   84,
+   86
   ]
  }
 }

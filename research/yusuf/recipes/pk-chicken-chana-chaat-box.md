@@ -89,10 +89,10 @@ This is the method the app shows under "How to make it" (generated from the same
 **Before you start**
 
 - Peel the potatoes (600 g, about 4 medium) and cut them into 2 cm cubes.
-- Cut the chicken breast (600 g) into bite-sized pieces (2–3 cm).
 - Peel and grate 3 garlic cloves (10 g) and a 3 cm piece of ginger (10 g) into a paste.
 - For the chaat: chop the red onion very fine (120 g, 1 small), dice the tomato (200 g, 2 small) and cucumber (120 g) into 1 cm cubes, chop 2 green chillies (10 g) and a big handful of coriander (20 g).
 - Drain and rinse the chickpeas (440 g drained: 1 jar of 400 g plus 40 g from a second jar).
+- Last of all, cut the chicken breast (600 g) into bite-sized pieces (2–3 cm). Wash the board, the knife and your hands with soap.
 
 **Steps**
 

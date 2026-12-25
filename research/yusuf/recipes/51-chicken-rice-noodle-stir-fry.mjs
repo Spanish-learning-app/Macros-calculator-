@@ -60,10 +60,10 @@ export default {
     equipment: ['Wok or the largest frying pan you have (30 cm)', 'Large heatproof bowl and a kettle', 'Colander', 'Small bowl for the sauce', 'Oven tray for cooling', '4 lunch boxes'],
     prep: [
       'Take the frozen broccoli (300 g) out to thaw in a colander 1 hour before, or rinse it under the warm tap.',
-      'Cut the chicken breast (560 g) into thin strips (5 mm).',
       'Peel and chop 3 garlic cloves (9 g). Peel and grate the ginger (10 g, a 5 cm piece).',
       'Slice {{n:onion}} thin. Cut {{n:pepper-red}} into strips and {{n:carrot}} into thin matchsticks. Slice the mushrooms (200 g).',
       'Sauce: in the small bowl mix 4 tbsp halal-certified soy sauce (60 g), 1½ tbsp lemon or lime juice (20 g), 2 tsp sugar (8 g) and a pinch of chilli powder (1 g).',
+      'Last of all, cut the chicken breast (560 g) into thin strips (5 mm). Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Boil the kettle. Put the dry rice noodles (320 g) in the big bowl and cover them with the just-boiled water. Leave 6 minutes.', heat: 'none', minutes: 6, wait: true },

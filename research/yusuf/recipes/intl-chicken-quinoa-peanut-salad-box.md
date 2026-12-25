@@ -80,9 +80,9 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (280 g) into strips about 1 cm thick.
 - Peel the ginger and grate it: 6 g (a 3 cm piece) for the chicken and 6 g for the dressing. Peel and grate 1–2 garlic cloves (4 g).
 - Cut about 2½ medium carrots (160 g) and the cucumber (160 g) into thin matchsticks (or grate the carrot). Slice the red pepper (160 g) thin. Chop the coriander (10 g, a handful).
+- Last of all, cut the chicken breast (280 g) into strips about 1 cm thick. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

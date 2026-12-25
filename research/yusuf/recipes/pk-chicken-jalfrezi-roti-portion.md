@@ -80,11 +80,11 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (600 g) into 3 cm pieces.
 - Peel 2 medium onions (240 g). Chop one half fine (120 g) for the masala; cut the other half into quarters and pull the layers apart into "petals" (120 g).
 - Cut 1–2 red peppers (200 g) and 1–2 green peppers (200 g) into 3 cm squares.
 - Purée the tomatoes (320 g, about 3 small): blend them, or cut them in half and grate the cut side on the big holes of a grater; throw away the skins.
 - Peel 5 garlic cloves (15 g) and a 3 cm piece of ginger (10 g); grate both into a paste. Slice 2 green chillies (10 g).
+- Last of all, cut the chicken breast (600 g) into 3 cm pieces. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

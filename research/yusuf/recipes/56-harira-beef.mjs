@@ -57,10 +57,10 @@ export default {
   method: {
     equipment: ['Large pot (at least 4 l) with a lid', 'Wooden spoon', 'Sieve', 'Wide dish or 2 trays for cooling', '4 boxes and bags for the bread'],
     prep: [
-      'Cut the beef (400 g) into small cubes of 1–2 cm.',
       'Peel and chop {{n:onion}} into 5 mm pieces. Peel and grate the ginger (6 g, a 3 cm piece).',
       'Drain and rinse the lentils (1 jar, 400 g drained) and the chickpeas (1 jar, 400 g).',
       'Rinse the rice (60 g). Chop the coriander (20 g) and parsley (20 g).',
+      'Last of all, cut the beef (400 g) into small cubes of 1–2 cm. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Heat a little under 1 tbsp olive oil (12 g) in the large pot for 1 minute.', heat: 'medium-high', minutes: 1 },

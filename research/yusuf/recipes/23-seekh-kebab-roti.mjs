@@ -85,7 +85,7 @@ export default {
       { text: 'In the bowl add the mince (640 g), 1½ tsp roasted ground cumin (3 g), 2 tsp crushed coriander seeds (4 g), 1 tsp red chilli powder (3 g), 1½ tsp garam masala (3 g) and 1½ tsp salt (9 g). Knead with your hand 3–4 minutes until sticky.', heat: 'none', minutes: 4 },
       { text: 'Cover and chill 30 minutes so the kebabs hold together.', heat: 'none', minutes: 30, wait: true },
       { text: 'Heat the oven to 220 °C. Brush the lined tray with the oil (16 g, about 1 tbsp + 1 tsp).', heat: 'oven-220', minutes: 10 },
-      { text: 'With wet hands shape 16 long kebabs of about 50 g (12 cm long), on skewers or straight on the tray. Roll them in the oil on the tray.', heat: 'none', minutes: 8 },
+      { text: 'With wet hands shape 16 long kebabs of about 50 g (12 cm long), on skewers or straight on the tray. Roll them in the oil on the tray. Wash your hands.', heat: 'none', minutes: 8 },
       { text: 'Bake 9 minutes, turn them, then 6–9 minutes more until browned.', heat: 'oven-220', minutes: 17 },
       { text: 'Check: break the thickest kebab open. Browned outside, no pink inside, juices clear. Pink? 3 minutes more in the oven.', heat: 'none', check: true },
       R.cool('kebabs'),

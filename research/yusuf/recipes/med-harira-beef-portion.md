@@ -71,10 +71,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the beef (400 g) into small cubes of 1–2 cm.
 - Peel and chop about 2 medium onions (200 g) into 5 mm pieces. Peel and grate the ginger (6 g, a 3 cm piece).
 - Drain and rinse the lentils (1 jar, 400 g drained) and the chickpeas (1 jar, 400 g).
 - Rinse the rice (60 g). Chop the coriander (20 g) and parsley (20 g).
+- Last of all, cut the beef (400 g) into small cubes of 1–2 cm. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

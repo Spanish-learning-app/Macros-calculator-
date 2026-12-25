@@ -108,7 +108,7 @@ This is the method the app shows under "How to make it" (generated from the same
 5. In the bowl add the mince (640 g), 1½ tsp roasted ground cumin (3 g), 2 tsp crushed coriander seeds (4 g), 1 tsp red chilli powder (3 g), 1½ tsp garam masala (3 g) and 1½ tsp salt (9 g). Knead with your hand 3–4 minutes until sticky. *(no heat · 4 min)*
 6. Cover and chill 30 minutes so the kebabs hold together. *(no heat · 30 min)*
 7. Heat the oven to 220 °C. Brush the lined tray with the oil (16 g, about 1 tbsp + 1 tsp). *(oven 220 °C · 10 min)*
-8. With wet hands shape 16 long kebabs of about 50 g (12 cm long), on skewers or straight on the tray. Roll them in the oil on the tray. *(no heat · 8 min)*
+8. With wet hands shape 16 long kebabs of about 50 g (12 cm long), on skewers or straight on the tray. Roll them in the oil on the tray. Wash your hands. *(no heat · 8 min)*
 9. Bake 9 minutes, turn them, then 6–9 minutes more until browned. *(oven 220 °C · 17 min)*
 10. Check: break the thickest kebab open. Browned outside, no pink inside, juices clear. Pink? 3 minutes more in the oven. *(no heat)*
 11. Spread the kebabs on the tray to cool and set a timer for 30 minutes. When it rings, put the tray in the fridge, even if the roti are not finished: cooked food never sits out more than 1 hour. *(no heat)*

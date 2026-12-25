@@ -84,10 +84,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (520 g) into strips about 1 cm thick and 5 cm long.
 - Peel 4 garlic cloves. Grate 3 of them (9 g) for the marinade and 1 (3 g) for the sauce.
 - Salad for boxes 1–2 only: shred half the lettuce (80 g), dice half the tomatoes (120 g) and cucumber (100 g) into 1 cm cubes and slice half the red onion (30 g) thin. Keep the other half whole in the fridge for Tuesday night.
 - Chop the mint leaves (4 g, a small handful) finely.
+- Last of all, cut the chicken breast (520 g) into strips about 1 cm thick and 5 cm long. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

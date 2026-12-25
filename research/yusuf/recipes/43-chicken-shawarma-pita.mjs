@@ -68,10 +68,10 @@ export default {
   method: {
     equipment: ['Large oven tray lined with baking paper', 'Mixing bowl', 'Small bowl for the sauce', 'Chopping board and knife', '4 lunch boxes, 4 salad tubs (about 500 ml) and 6 small lidded pots (about 50 ml)'],
     prep: [
-      'Cut the chicken breast (520 g) into strips about 1 cm thick and 5 cm long.',
       'Peel 4 garlic cloves. Grate 3 of them (9 g) for the marinade and 1 (3 g) for the sauce.',
       'Salad for boxes 1–2 only: shred half the lettuce (80 g), dice half the tomatoes (120 g) and cucumber (100 g) into 1 cm cubes and slice half the red onion (30 g) thin. Keep the other half whole in the fridge for Tuesday night.',
       'Chop the mint leaves (4 g, a small handful) finely.',
+      'Last of all, cut the chicken breast (520 g) into strips about 1 cm thick and 5 cm long. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'In the mixing bowl stir together 60 g Greek yogurt (about 3 tbsp), 1½ tbsp lemon juice (20 g), 1 tbsp olive oil (14 g), the 9 g grated garlic, 1½ tsp ground cumin (3 g), 1½ tsp paprika (3 g), a heaped ¼ tsp ground cinnamon (1 g), a heaped ¼ tsp ground turmeric (1 g), a heaped ½ tsp salt (4 g) and a few grinds of black pepper (1 g).', heat: 'none' },

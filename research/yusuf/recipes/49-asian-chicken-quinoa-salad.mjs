@@ -62,9 +62,9 @@ export default {
   method: {
     equipment: ['Frying pan (24–28 cm)', 'Small jar with a lid (for the dressing)', 'Grater', 'Chopping board and knife', '2 lunch boxes and 2 small lidded pots (about 50 ml)'],
     prep: [
-      'Cut the chicken breast (280 g) into strips about 1 cm thick.',
       'Peel the ginger and grate it: 6 g (a 3 cm piece) for the chicken and 6 g for the dressing. Peel and grate 1–2 garlic cloves (4 g).',
       'Cut {{n:carrot}} and the cucumber (160 g) into thin matchsticks (or grate the carrot). Slice the red pepper (160 g) thin. Chop the coriander (10 g, a handful).',
+      'Last of all, cut the chicken breast (280 g) into strips about 1 cm thick. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Mix the chicken strips with the 6 g ginger, the garlic and a pinch of salt (1 g).', heat: 'none' },

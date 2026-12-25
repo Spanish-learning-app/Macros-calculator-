@@ -80,11 +80,11 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Take the chicken (300 g) out of the fridge. If the fillets are thicker than 1.5 cm, cut each one through the middle to make 2 thin fillets.
 - Peel 3 garlic cloves. Grate 2 of them (6 g) for the chicken; keep 1 whole (3 g) for the pesto.
 - Pick the leaves off the basil tray (20 g). Throw away the thick stalks.
 - Drain the piquillo peppers (½ jar, 160 g) and cut them into strips 1 cm wide.
 - Slice the tomatoes (160 g) 5 mm thick. Wash and dry the lettuce leaves (60 g).
+- Last of all, take the chicken (300 g) out of the fridge. If the fillets are thicker than 1.5 cm, cut each one through the middle to make 2 thin fillets. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

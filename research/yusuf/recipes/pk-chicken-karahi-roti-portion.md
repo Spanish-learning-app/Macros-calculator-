@@ -80,10 +80,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (640 g) into 4 cm pieces.
 - Chop about 1 medium onion (120 g) fine (5 mm). Chop 5 medium tomatoes (600 g) into small pieces.
 - Peel 7 garlic cloves (20 g) and grate them. Peel a 5 cm piece of ginger (20 g): grate half (10 g) and cut the other half into thin matchsticks for the end.
 - Slit 4 green chillies (20 g) lengthwise. Whisk the yogurt (120 g, ½ cup) with a fork until smooth. Chop a small handful of coriander (8 g).
+- Last of all, cut the chicken breast (640 g) into 4 cm pieces. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

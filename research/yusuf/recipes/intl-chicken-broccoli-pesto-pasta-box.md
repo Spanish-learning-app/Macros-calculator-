@@ -83,9 +83,9 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (540 g) into bite-size pieces of about 2.5 cm.
 - Peel 4 garlic cloves: chop 2 (6 g) for the chicken and keep 2 (6 g) whole for the pesto.
 - Pick the basil leaves off 2 trays (40 g). Halve the cherry tomatoes (240 g) and keep them in the fridge.
+- Last of all, cut the chicken breast (540 g) into bite-size pieces of about 2.5 cm. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

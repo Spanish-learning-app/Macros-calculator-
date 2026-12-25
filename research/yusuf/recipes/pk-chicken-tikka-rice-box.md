@@ -88,10 +88,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken thighs (720 g, boneless and skinless: the butcher weighs them) into 4 cm pieces. Trim off any big lumps of fat.
 - Peel 5 garlic cloves (15 g) and a 4 cm piece of ginger (15 g). Grate both on the smallest holes of the grater into a paste.
 - Squeeze ⅔ of a lemon: 2 tbsp juice (30 g).
 - Cut 2 red peppers (240 g) into 3 cm squares. Peel about 2 medium red onions (200 g), cut each one into quarters and pull the layers apart into "petals".
+- Last of all, cut the chicken thighs (720 g, boneless and skinless: the butcher weighs them) into 4 cm pieces. Trim off any big lumps of fat. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

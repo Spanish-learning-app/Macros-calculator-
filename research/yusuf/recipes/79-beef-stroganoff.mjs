@@ -23,6 +23,7 @@ export default {
   references: [
     { title: 'RecipeTin Eats, Beef stroganoff', url: 'https://www.recipetineats.com/beef-stroganoff/', used: '600 g beef in thin strips, seared 30 seconds a side; onion, 300 g mushrooms, butter, 2 tbsp flour, 2 cups stock, 1 tbsp Dijon, sour cream, 3–5 min simmer; no wine; 3–4 days in the fridge, freezes well', read: 'opened 2026-12-25' },
     { title: 'Skinnytaste, Chicken stroganoff', url: 'https://www.skinnytaste.com/chicken-stroganoff/', used: 'the lighter chicken version, also without wine; 4.85 of 5 from 156 votes', read: 'opened by Bilal 2026-12-25' },
+    { title: 'University of Missouri Extension, Freezing basics', url: 'https://extension.missouri.edu/publications/gh1501', used: 'in the freezer milk sauces may curdle or separate and sour cream turns watery; plain yogurt keeps its quality about 1 month', read: 'opened by Ayesha 2026-12-25' },
   ],
   tried: {
     text: '4.9 of 5 from 567 votes. A reader used high-protein Greek yogurt: the sauce did not split, even heated again, and it became a repeat prep. Bland for some, so we use more mustard and pepper.',
@@ -42,7 +43,7 @@ export default {
         ['paprika', 4, ''],
         ['tomato-paste', 15, ''],
         ['flour', 16, ''],
-        ['stock-cube', 10, '1 cube'],
+        ['stock-cube', 5, '½ cube'],
         ['water', 400, 'stays in the sauce', 'none'],
         ['peas', 280, 'frozen', 'peasStewed'],
         ['mustard-dijon', 25, ''],
@@ -74,7 +75,7 @@ export default {
       { text: 'Turn the heat down. Melt 1 tbsp butter (14 g), add the onion and stir, scraping up the brown bits.', heat: 'medium-high', minutes: 3 },
       { text: 'Add the mushrooms. Stir now and then until their water has gone and they are golden.', heat: 'medium-high', minutes: 7 },
       { text: 'Add the garlic, 2 tsp paprika (4 g), 1 tbsp tomato purée (15 g) and 2 tbsp flour (16 g). Stir until you see no white powder.', heat: 'medium', minutes: 1 },
-      { text: 'Pour in 400 ml water a little at a time, stirring until smooth. Crumble in the stock cube. Add the frozen peas (280 g, about 2 cups), 1½ tbsp Dijon mustard (25 g), ½ tsp pepper (1 g) and a pinch of salt (1 g).', heat: 'medium', minutes: 3 },
+      { text: 'Pour in 400 ml water a little at a time, stirring until smooth. Crumble in half a stock cube (5 g). Add the frozen peas (280 g, about 2 cups), 1½ tbsp Dijon mustard (25 g), ½ tsp pepper (1 g) and a pinch of salt (1 g).', heat: 'medium', minutes: 3 },
       { text: 'Let it bubble gently until it is as thick as pouring cream.', heat: 'medium', minutes: 5 },
       { text: 'While it bubbles, stir the yogurt smooth in the bowl with 2 tsp cornflour (6 g). Whisk in 4 tbsp of the hot sauce, one at a time: the yogurt warms up slowly.', heat: 'none', minutes: 2, during: true },
       { text: 'Turn the heat to the lowest. Put the beef and its juices back in and stir for 2 minutes. Do not let it boil from now on.', heat: 'low', minutes: 2 },
@@ -84,10 +85,10 @@ export default {
       { text: 'Fill 4 boxes, about 450 g each. The rice cups stay closed in the cupboard.', heat: 'none', minutes: 2, pack: true },
     ],
     doneWhen: 'The beef is brown outside with no red inside, and the sauce is smooth and coats a spoon like pouring cream.',
-    boxUp: 'In the fridge or freezer within 1 hour of cooking. {{split}} The rice cups stay in the cupboard until the night.',
+    boxUp: 'In the fridge or freezer within 1 hour of cooking. {{split}} The cook freezes hers with sour cream; with yogurt the sauce may turn a little grainy, so try that portion before you freeze more. The rice cups stay in the cupboard until the night.',
     reheat: 'Heat it gently, or the beef goes tough and the sauce splits. Microwave at medium power (about 600 W) with the lid loose 2½ minutes, stir, then 1–2 minutes more, until steaming hot all through; or 5 minutes in a small pan on low. Add 1–2 tbsp water if it is thick. Rice cup: 1 minute, as on the pack. Reheat once only.',
     tips: [
-      'Sauce looks grainy after the freezer? Take it off the heat and stir hard with 1 tbsp water; it usually comes back together.',
+      'Sauce looks grainy after the freezer? That is the yogurt, and it is safe. Take it off the heat and stir hard with 1 tbsp water.',
       'What to ask the halal butcher for: "tiras finas de ternera, de tapa o babilla".',
       'Halal: no wine in it. Check the mustard: some Dijon lists white wine (vino blanco); the Hacendado one has vinegar only. Stock cube with a halal logo, or a vegetable one.',
       'Rather have pasta? 60 g dry wholewheat penne per person, boiled on the night, takes the place of the rice cup.',

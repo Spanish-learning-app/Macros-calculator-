@@ -55,13 +55,13 @@ export default {
   method: {
     equipment: ['Medium pot (3 l) for the yakhni (stock)', 'Wide heavy pot (24–26 cm) with a tight lid, plus a sheet of foil', 'Sieve and a measuring jug', 'Slotted spoon', 'Grater', 'Tray for cooling', '4 lunch boxes'],
     prep: [
-      'Cut the chicken breast (640 g) into 4 cm pieces.',
       'Roughly chop {{n:onion:60}} for the stock. Slice {{n:onion:175}} thin, in half-moons.',
       'Peel 5 garlic cloves (15 g) and a 3 cm piece of ginger (10 g); grate both into a paste.',
       'Slit 2 green chillies (10 g) lengthwise. Chop 1 tomato (100 g). Whisk 2 tbsp yogurt (30 g) smooth in a cup.',
       'Rinse the basmati (280 g, about 1½ cups) until the water runs almost clear, then soak it in cold water for 30 minutes.',
       'Drain and rinse the chickpeas (320 g drained, most of a 570 g jar).',
       'Whole spices for the stock: 2 tsp zeera (cumin seeds, 4 g), 2 tsp whole coriander seeds (4 g), 1 tsp black peppercorns (3 g), 1 cinnamon stick (5 cm, 2 g), 3–4 cloves (1 g), 3–4 green cardamom pods pressed open (1 g) and ½ bay leaf.',
+      'Last of all, cut the chicken breast (640 g) into 4 cm pieces. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Yakhni (stock): put the chicken, the rough onion, all the whole spices and 1¾ tsp salt (10 g) in the 3 l pot with 700 ml water. Bring to the boil.', heat: 'high', minutes: 5 },

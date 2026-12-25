@@ -264,3 +264,26 @@ test('method: every library recipe has a "How to make it" (BUG-M0 stays fixed)',
   assert.ok(LIBRARY.length >= 64, `${LIBRARY.length} library recipes`);
   assert.deepEqual(missing, [], `no method for: ${missing.join(', ')}`);
 });
+
+// M-30 (Nasreen, 2026-12-25): raw chicken or beef was cut first and salad or garlic next, on the same board. Meat that is
+// cut before the cooking starts is cut last, and the same line says to wash the board, the knife and the hands.
+test('raw meat is cut last in "Before you start", and the board is washed after it', () => {
+  const cutsMeat = (line) =>
+    /(^|\. |Last of all, )(cut|dry|pat|take|trim|slice|if) (the |each )?(boneless, skinless )?(chicken|beef)/i.test(
+      line,
+    );
+  const withMeat = withMethod.filter((r) => (r.method.prep ?? []).some(cutsMeat));
+  assert.ok(
+    withMeat.length >= 25,
+    `${withMeat.length} methods cut raw meat before the cooking starts`,
+  );
+  const bad = withMeat.flatMap((r) => {
+    const at = r.method.prep.findIndex(cutsMeat);
+    if (at !== r.method.prep.length - 1)
+      return [`${r.foodId}: something is cut after the raw meat`];
+    return /Wash the board/.test(r.method.prep[at])
+      ? []
+      : [`${r.foodId}: no word about washing the board`];
+  });
+  assert.deepEqual(bad, []);
+});

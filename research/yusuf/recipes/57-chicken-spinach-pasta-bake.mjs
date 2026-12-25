@@ -51,9 +51,9 @@ export default {
     equipment: ['Wide deep frying pan (28 cm)', 'Large pot for 3 l of water and a colander', 'Oven dish about 20 × 30 cm', 'Wooden spoon', '4 boxes'],
     prep: [
       'Take the frozen spinach (300 g) out 1 hour before, or thaw it in the microwave 3 minutes; squeeze out the water.',
-      'Cut the chicken breast (400 g) into bite-size pieces of about 2.5 cm.',
       'Peel and chop {{n:onion}} into 5 mm pieces. Peel and chop 2 garlic cloves (6 g).',
       'Drain the 2 mozzarella balls (250 g) and tear them into small pieces.',
+      'Last of all, cut the chicken breast (400 g) into bite-size pieces of about 2.5 cm. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Turn the oven on to 200 °C. Put 3 l of water on to boil with a pinch of salt.', heat: 'oven-200', minutes: 10 },

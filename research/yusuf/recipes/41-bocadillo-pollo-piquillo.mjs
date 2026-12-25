@@ -62,11 +62,11 @@ export default {
   method: {
     equipment: ['Frying pan (24–28 cm)', 'Stick blender and its tall jug (or a small food processor)', 'Small dry pan for the almonds', '2 lunch boxes and 2 small lidded pots (about 50 ml)', 'Chopping board and sharp knife'],
     prep: [
-      'Take the chicken (300 g) out of the fridge. If the fillets are thicker than 1.5 cm, cut each one through the middle to make 2 thin fillets.',
       'Peel 3 garlic cloves. Grate 2 of them (6 g) for the chicken; keep 1 whole (3 g) for the pesto.',
       'Pick the leaves off the basil tray (20 g). Throw away the thick stalks.',
       'Drain the piquillo peppers (½ jar, 160 g) and cut them into strips 1 cm wide.',
       'Slice the tomatoes (160 g) 5 mm thick. Wash and dry the lettuce leaves (60 g).',
+      'Last of all, take the chicken (300 g) out of the fridge. If the fillets are thicker than 1.5 cm, cut each one through the middle to make 2 thin fillets. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Put the chicken on a plate. Sprinkle over 1 tsp sweet paprika (2 g), the grated garlic, a heaped ¼ tsp salt (2 g) and a few grinds of black pepper (1 g). Rub it in with your hands, then wash your hands.', heat: 'none' },

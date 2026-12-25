@@ -73,10 +73,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the boneless, skinless chicken thighs (720 g: the butcher weighs them) into 4 cm pieces. Sprinkle with 1 tsp salt (6 g) and black pepper (2 g).
 - Peel 12–14 garlic cloves (40 g) and slice them thin (2 mm).
 - Squeeze about 1¼ lemons: you need 60 g (4 tbsp) of juice. Chop the parsley (15 g, a big handful).
 - Rinse the brown rice (240 g) in a sieve.
+- Last of all, cut the boneless, skinless chicken thighs (720 g: the butcher weighs them) into 4 cm pieces. Sprinkle with 1 tsp salt (6 g) and black pepper (2 g). Wash the board, the knife and your hands with soap.
 
 **Steps**
 

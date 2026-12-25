@@ -70,9 +70,9 @@ This is the method the app shows under "How to make it" (generated from the same
 **Before you start**
 
 - Take the frozen spinach (300 g) out 1 hour before, or thaw it in the microwave 3 minutes; squeeze out the water.
-- Cut the chicken breast (400 g) into bite-size pieces of about 2.5 cm.
 - Peel and chop about 1½ medium onions (150 g) into 5 mm pieces. Peel and chop 2 garlic cloves (6 g).
 - Drain the 2 mozzarella balls (250 g) and tear them into small pieces.
+- Last of all, cut the chicken breast (400 g) into bite-size pieces of about 2.5 cm. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

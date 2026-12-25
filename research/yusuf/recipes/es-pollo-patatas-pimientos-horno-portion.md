@@ -72,7 +72,8 @@ This is the method the app shows under "How to make it" (generated from the same
 - Wash about 4 medium potatoes (900 g), peel them and cut them into wedges about 2 cm thick.
 - Cut 2½ red peppers (300 g) and about 1½ green peppers (200 g) into strips 1.5 cm wide. Cut about 2 medium red onions (200 g) into 8 wedges.
 - Drain the chickpeas (1 jar, 400 g), rinse them and pat them dry with kitchen paper so they crisp.
-- Cut each chicken fillet (600 g, 4 fillets) in half. Peel and grate 3 garlic cloves (9 g).
+- Peel and grate 3 garlic cloves (9 g).
+- Last of all, cut each chicken fillet (600 g, 4 fillets) in half. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

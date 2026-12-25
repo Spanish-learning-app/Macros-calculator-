@@ -47,7 +47,7 @@ export default {
         ['paprika', 3, ''],
         ['oregano', 1, 'dried'],
         ['black-pepper', 1, ''],
-        ['salt', 7, ''],
+        ['salt', 5, ''],
       ],
     },
     {
@@ -81,7 +81,7 @@ export default {
     ],
     steps: [
       { text: 'Turn the oven on to 220 °C (200 °C with the fan).', heat: 'oven-220', minutes: 10, during: true },
-      { text: 'Add the beef mince (600 g), 75 g Greek yogurt (5 tbsp), 1 tbsp tomato purée (16 g), 1½ tsp each of ground cumin, ground coriander and paprika (3 g each), 1 tsp dried oregano (1 g), a heaped tsp of salt (7 g) and black pepper (1 g).', heat: 'none', minutes: 2 },
+      { text: 'Add the beef mince (600 g), 75 g Greek yogurt (5 tbsp), 1 tbsp tomato purée (16 g), 1½ tsp each of ground cumin, ground coriander and paprika (3 g each), 1 tsp dried oregano (1 g), ¾ tsp salt (5 g) and black pepper (1 g).', heat: 'none', minutes: 2 },
       { text: 'Knead with one hand for 3 minutes, until the meat is smooth and sticks to the bowl. This is what makes it slice like doner and not crumble like mince.', heat: 'none', minutes: 3 },
       { text: 'Divide the meat into 4 balls of about 200 g. Put 1 ball between 2 sheets of baking paper.', heat: 'none' },
       { text: 'Press it flat, then roll it out to a sheet of about 30 × 27 cm, 2–3 mm thick, like a coin. A few thin spots are fine.', heat: 'none', minutes: 2 },
@@ -112,7 +112,7 @@ export default {
   crossCheck: null,
   changes: [
     'All beef from the halal butcher at about 10% fat instead of 18–20% beef with lamb; 75 g yogurt (the recipe\'s own amount for a lighter meat) keeps it juicy.',
-    'Less salt: 7 g instead of 2½ teaspoons.',
+    'Less salt: 5 g instead of 2½ teaspoons.',
     'Shredded cabbage and 2 pitas a portion for fibre and a full dinner; garlic yogurt instead of mayonnaise and barbecue sauce.',
   ],
   confidence: 'B',

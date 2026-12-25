@@ -79,8 +79,9 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (600 g) into strips about 1 cm thick. Peel and grate 2 garlic cloves (6 g).
+- Peel and grate 2 garlic cloves (6 g).
 - Halve the cherry tomatoes (320 g). Dice the cucumber (200 g) and red pepper (160 g) into 1 cm pieces. Wash the baby spinach (100 g) if it is not pre-washed.
+- Last of all, cut the chicken breast (600 g) into strips about 1 cm thick. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

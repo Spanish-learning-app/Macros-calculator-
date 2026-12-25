@@ -82,10 +82,10 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- If the chicken breasts (540 g) are thicker than 1.5 cm, cut them through the middle into thin fillets.
 - Peel 4 garlic cloves: grate 2 (6 g) for the chicken and 2 (6 g) for the dressing.
 - Dice the cucumber (300 g) and green pepper (160 g) into 1 cm pieces. Halve the cherry tomatoes (320 g). Slice the red onion (60 g) thin. Halve the olives (80 g).
 - Chop the mint leaves (6 g) finely.
+- Last of all, if the chicken breasts (540 g) are thicker than 1.5 cm, cut them through the middle into thin fillets. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

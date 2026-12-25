@@ -59,10 +59,10 @@ export default {
   method: {
     equipment: ['Karahi, wok or wide frying pan (28 cm) with a lid', 'Wooden spoon', 'Grater', 'Bowl and fork for the yogurt', 'Big mixing bowl', 'Rolling pin (belan) and a clean worktop for rolling', 'Tawa or a dry non-stick frying pan (26–28 cm)', 'Clean tea towel', 'Tray for cooling', '4 flat freezer bags or boxes'],
     prep: [
-      'Cut the chicken breast (640 g) into 4 cm pieces.',
       'Chop {{n:onion}} fine (5 mm). Chop 5 medium tomatoes (600 g) into small pieces.',
       'Peel 7 garlic cloves (20 g) and grate them. Peel a 5 cm piece of ginger (20 g): grate half (10 g) and cut the other half into thin matchsticks for the end.',
       'Slit 4 green chillies (20 g) lengthwise. Whisk the yogurt (120 g, ½ cup) with a fork until smooth. Chop a small handful of coriander (8 g).',
+      'Last of all, cut the chicken breast (640 g) into 4 cm pieces. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       ...R.dough,

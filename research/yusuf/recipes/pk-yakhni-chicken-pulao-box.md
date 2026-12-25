@@ -74,13 +74,13 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (640 g) into 4 cm pieces.
 - Roughly chop ½ medium onion (60 g) for the stock. Slice about 1½ medium onions (175 g) thin, in half-moons.
 - Peel 5 garlic cloves (15 g) and a 3 cm piece of ginger (10 g); grate both into a paste.
 - Slit 2 green chillies (10 g) lengthwise. Chop 1 tomato (100 g). Whisk 2 tbsp yogurt (30 g) smooth in a cup.
 - Rinse the basmati (280 g, about 1½ cups) until the water runs almost clear, then soak it in cold water for 30 minutes.
 - Drain and rinse the chickpeas (320 g drained, most of a 570 g jar).
 - Whole spices for the stock: 2 tsp zeera (cumin seeds, 4 g), 2 tsp whole coriander seeds (4 g), 1 tsp black peppercorns (3 g), 1 cinnamon stick (5 cm, 2 g), 3–4 cloves (1 g), 3–4 green cardamom pods pressed open (1 g) and ½ bay leaf.
+- Last of all, cut the chicken breast (640 g) into 4 cm pieces. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

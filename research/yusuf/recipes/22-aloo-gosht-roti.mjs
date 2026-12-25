@@ -59,11 +59,11 @@ export default {
   method: {
     equipment: ['Heavy pot or casserole (3–4 l) with a lid (or a pressure cooker)', 'Wooden spoon', 'Grater', 'Big mixing bowl', 'Rolling pin (belan) and a clean worktop for rolling', 'Tawa or a dry non-stick frying pan (26–28 cm)', 'Clean tea towel', 'Wide tray for cooling', '4 freezer boxes'],
     prep: [
-      'Cut the beef (600 g, boneless) into 3 cm cubes if the butcher has not.',
       'Slice {{n:onion}} thin. Chop 2 medium tomatoes (240 g).',
       'Peel 5 garlic cloves (15 g) and a 4 cm piece of ginger (15 g); grate both into a paste.',
       'Peel {{n:potato}} and cut them into 8 big chunks (about 75 g each). Keep them in a bowl of cold water.',
       'Whisk the yogurt (60 g, 4 tbsp) smooth. Chop a small handful of coriander (8 g).',
+      'Last of all, cut the beef (600 g, boneless) into 3 cm cubes if the butcher has not. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       ...R.dough,

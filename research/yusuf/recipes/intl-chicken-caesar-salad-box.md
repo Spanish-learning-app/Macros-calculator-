@@ -84,14 +84,14 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- If the chicken breast (260 g) is thicker than 1.5 cm, cut it through the middle into 2 thin fillets.
 - Peel 2 garlic cloves. Grate 1 (3 g) for the chicken and a small piece (2 g) for the dressing.
 - Cut the 2 romaine hearts (400 g) into strips 2 cm wide. Halve the cherry tomatoes (200 g).
+- Last of all, if the chicken breast (260 g) is thicker than 1.5 cm, cut it through the middle into 2 thin fillets. Wash the board, the knife and your hands with soap.
 
 **Steps**
 
 1. Put 2 eggs in the small pot, cover with cold water and bring to the boil. Turn down so it bubbles gently and cook 10 minutes. *(high heat · 10 min)*
-2. While the eggs cook, rub the chicken with the 3 g grated garlic, a heaped ¼ tsp salt (2 g) and black pepper (1 g). *(no heat)*
+2. While the eggs cook, rub the chicken with the 3 g grated garlic, a heaped ¼ tsp salt (2 g) and black pepper (1 g). Wash your hands. *(no heat)*
 3. Still while the eggs cook, heat 1½ tsp olive oil (6 g) in the frying pan for 1 minute. *(medium-high heat · 1 min)*
 4. Add the chicken. Cook 3–4 minutes without moving it, until golden underneath. *(medium-high heat · 4 min)*
 5. Turn it over and cook 3–4 minutes more. *(medium-high heat · 4 min)*

@@ -58,7 +58,8 @@ export default {
       'Wash {{n:potato}}, peel them and cut them into wedges about 2 cm thick.',
       'Cut {{n:pepper-red}} and {{n:pepper-green}} into strips 1.5 cm wide. Cut {{n:onion-red}} into 8 wedges.',
       'Drain the chickpeas (1 jar, 400 g), rinse them and pat them dry with kitchen paper so they crisp.',
-      'Cut each chicken fillet (600 g, 4 fillets) in half. Peel and grate 3 garlic cloves (9 g).',
+      'Peel and grate 3 garlic cloves (9 g).',
+      'Last of all, cut each chicken fillet (600 g, 4 fillets) in half. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Turn the oven on to 220 °C with top and bottom heat (calor arriba y abajo), or 200 °C if you use the fan (ventilador).', heat: 'oven-220', minutes: 10 },

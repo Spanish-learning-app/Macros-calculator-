@@ -80,8 +80,9 @@ This is the method the app shows under "How to make it" (generated from the same
 **Before you start**
 
 - Cut the courgettes (400 g) into 2 cm chunks, about 5 medium carrots (300 g) into thick 1 cm slices, 2½ red peppers (300 g) into chunks and about 2 medium red onions (200 g) into wedges.
-- Cut the chicken breast (680 g) into strips about 1.5 cm thick. Peel and grate 3 garlic cloves (10 g).
+- Peel and grate 3 garlic cloves (10 g).
 - Chop the parsley (15 g).
+- Last of all, cut the chicken breast (680 g) into strips about 1.5 cm thick. Wash the board, the knife and your hands with soap.
 
 **Steps**
 

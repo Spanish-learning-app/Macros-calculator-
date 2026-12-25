@@ -42,8 +42,18 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 19. **Never write "tested" for food nobody cooked.** Our recipes are worked out from published ones; say that. (M-28)
 20. **Before a script reads a website, read the site's robots.txt; and commit every input a build needs.** A folder that is not in the repo does not
     exist tomorrow. (M-29)
+21. **In every method raw meat is cut last, or the board, knife and hands are washed before anything eaten raw;** and the text says what to do with a
+    normal kitchen (one 28 cm pan, one 3-litre pot). A beginner reads every new method before it goes in the app. (M-30)
 
 ## Log
+
+### M-30 · 2026-12-25 (found by Nasreen, reading) · Yusuf, Zainab, Javier, Omar · Raw chicken cut before the salad
+
+- **What happened:** in 4 of 25 new methods the raw chicken or beef was cut first, and salad, garlic or parsley that is eaten raw came next on the same board,
+  with no word about washing. Two more pots were too big for the 3-litre pot most students own.
+- **Root cause:** the numbers check and the writer both read a recipe for amounts and times. Nobody read it with one board and one pot in mind. Omar had read the
+  methods too and called them good.
+- **Fix:** raw meat is cut last and the board, knife and hands are washed after it; a tip for small pots. Standing rule 21. Methods 1–64 are checked for the same fault.
 
 ### M-29 · 2026-12-25 (found by Mariam and Omar) · Omar, Yusuf, Javier · Shop prices from a closed address, kept in a folder that vanished
 

@@ -59,11 +59,11 @@ export default {
   method: {
     equipment: ['Wide frying pan, wok or karahi (28 cm)', 'Wooden spoon', 'Grater or stick blender (for the tomatoes)', 'Big mixing bowl', 'Rolling pin (belan) and a clean worktop for rolling', 'Tawa or a dry non-stick frying pan (26–28 cm)', 'Clean tea towel', 'Tray for cooling', '4 flat freezer bags or boxes'],
     prep: [
-      'Cut the chicken breast (600 g) into 3 cm pieces.',
       'Peel 2 medium onions (240 g). Chop one half fine (120 g) for the masala; cut the other half into quarters and pull the layers apart into "petals" (120 g).',
       'Cut 1–2 red peppers (200 g) and 1–2 green peppers (200 g) into 3 cm squares.',
       'Purée the tomatoes (320 g, about 3 small): blend them, or cut them in half and grate the cut side on the big holes of a grater; throw away the skins.',
       'Peel 5 garlic cloves (15 g) and a 3 cm piece of ginger (10 g); grate both into a paste. Slice 2 green chillies (10 g).',
+      'Last of all, cut the chicken breast (600 g) into 3 cm pieces. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       ...R.dough,

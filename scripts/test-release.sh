@@ -32,5 +32,9 @@ for job in "${JOBS[@]}"; do wait "$job" || FAILED=1; done
 for screen in phone phone-dark small desktop; do
   echo "== $screen"
   grep -E "^\s+[0-9]+ (passed|failed|skipped|flaky)|✘" "$OUT/$screen.log"
+  if ! grep -qE "^\s+[0-9]+ passed" "$OUT/$screen.log"; then
+    echo "NOTHING RAN on $screen:"; head -3 "$OUT/$screen.log"; FAILED=1
+  fi
 done
+[ "$FAILED" = 0 ] && echo "ALL SCREENS PASSED" || echo "NOT PASSED"
 exit "$FAILED"

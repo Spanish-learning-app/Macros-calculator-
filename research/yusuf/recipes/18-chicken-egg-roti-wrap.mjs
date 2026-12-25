@@ -62,9 +62,9 @@ export default {
   method: {
     equipment: ['Big mixing bowl', 'Rolling pin (belan) and a clean worktop', 'Your biggest dry non-stick frying pan (28 cm) or a large tawa', 'Clean tea towel', 'Grater', 'Bowl and fork for the eggs', 'Tray for cooling', 'Baking paper, foil and a freezer bag'],
     prep: [
-      'Cut the chicken breast (280 g) into thin strips (1 cm).',
       'Cut {{n:pepper-red}} into strips. Slice {{n:onion-red}} thin.',
       'Peel and grate 2 garlic cloves (6 g) and a 2 cm piece of ginger (6 g) into a paste.',
+      'Last of all, cut the chicken breast (280 g) into thin strips (1 cm). Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       ...R.dough,

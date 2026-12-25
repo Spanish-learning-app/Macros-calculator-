@@ -73,7 +73,7 @@ export default {
     ],
   },
   keepsNote: 'yogurt spooned out on the day',
-  storagePlan: '{{split}} There is no storage class for no-bake bites yet, so they follow the stricter egg-muffin class: 3 days in the fridge, 2 months frozen.',
+  storagePlan: '{{split}} The cooks who publish these bites keep them longer; we stay on the careful side.',
   reheat: 'Not reheated: eat cold; frozen bites need 15 min on the table.',
   crossCheck: null,
   changes: [

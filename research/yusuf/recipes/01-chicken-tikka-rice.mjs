@@ -70,10 +70,10 @@ export default {
   method: {
     equipment: ['Mixing bowl with a lid (or a big freezer bag) for the marinade', 'Large oven tray lined with baking paper', 'Medium pot (2 l) with a tight lid', 'Sieve', 'Grater', 'A second tray or wide dish for cooling the rice', '4 lunch boxes and 4 small lidded pots (about 150 ml) for the raita'],
     prep: [
-      'Cut the chicken thighs (720 g, boneless and skinless: the butcher weighs them) into 4 cm pieces. Trim off any big lumps of fat.',
       'Peel 5 garlic cloves (15 g) and a 4 cm piece of ginger (15 g). Grate both on the smallest holes of the grater into a paste.',
       'Squeeze ⅔ of a lemon: 2 tbsp juice (30 g).',
       'Cut 2 red peppers (240 g) into 3 cm squares. Peel {{n:onion-red}}, cut each one into quarters and pull the layers apart into "petals".',
+      'Last of all, cut the chicken thighs (720 g, boneless and skinless: the butcher weighs them) into 4 cm pieces. Trim off any big lumps of fat. Wash the board, the knife and your hands with soap.',
     ],
     steps: [
       { text: 'Marinade (the night before, or at least 4 hours ahead): in the bowl, whisk the yogurt (150 g, about ⅔ cup) with a fork until smooth. Add the lemon juice, the ginger-garlic paste, 2 tsp red chilli powder (5 g), 2 tsp paprika (5 g), 1 tbsp garam masala (6 g), 2 tsp ground cumin (4 g), a heaped ½ tsp haldi (turmeric powder, 2 g), 1 heaped tsp salt (7 g) and 2 tsp oil (10 g). Stir.', heat: 'none', minutes: 5, ahead: true },

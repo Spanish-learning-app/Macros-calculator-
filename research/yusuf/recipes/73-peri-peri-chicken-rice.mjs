@@ -54,7 +54,7 @@ export default {
         ['peas', 330, 'frozen, straight into the pan', 'peasStewed'],
         ['turmeric', 2, ''],
         ['paprika', 2, ''],
-        ['stock-cube', 10, '1 cube in 500 ml hot water: salty enough'],
+        ['stock-cube', 5, '½ cube in 500 ml hot water'],
       ],
     },
     {
@@ -79,12 +79,12 @@ export default {
     ],
     steps: [
       { text: 'In the bowl mix the chicken with 2 tsp olive oil (10 g), 4 tsp lemon juice (20 g), half of the grated garlic, 1 tbsp paprika (6 g), 2 tsp dried oregano (2 g), 1 tsp chilli powder (2 g) and ½ tsp salt (3 g). Wash your hands.', heat: 'none', minutes: 2 },
-      { text: 'Boil the kettle. In the jug, stir the stock cube into 500 ml boiling water until it melts.', heat: 'none', minutes: 1 },
+      { text: 'Boil the kettle. In the jug, stir half a stock cube (5 g) into 500 ml boiling water until it melts.', heat: 'none', minutes: 1 },
       { text: 'Heat 1 tbsp olive oil (14 g) in the pan for 1 minute.', heat: 'medium-high', minutes: 1 },
       { text: 'Add the chicken in one layer. Leave it 2 minutes, turn the pieces and give them 2 minutes more. They are coloured outside and still raw inside: that is right. Lift them onto the plate.', heat: 'medium-high', minutes: 4 },
       { text: 'Put the onion and peppers in the same pan. Stir, scraping up the brown bits, until the onion is soft and see-through.', heat: 'medium', minutes: 5 },
       { text: 'Add the rest of the grated garlic, the drained rice, a heaped ½ tsp turmeric (2 g) and 1 tsp paprika (2 g). Stir until every grain is yellow.', heat: 'medium', minutes: 1 },
-      { text: 'Pour in the hot stock. Add the frozen peas (330 g, about 2½ cups) and stir once. No salt: the stock cube has enough. Lay the chicken and its juices on top and wait until it bubbles all over.', heat: 'high', minutes: 4 },
+      { text: 'Pour in the hot stock. Add the frozen peas (330 g, about 2½ cups) and stir once. No extra salt: the stock, the chicken and the sauce bring it. Lay the chicken and its juices on top and wait until it bubbles all over.', heat: 'high', minutes: 4 },
       { text: 'Turn the heat to the lowest and put the lid on tightly. Leave it 15 minutes. Do not stir and do not lift the lid: too much heat makes the rice stick, and lost steam leaves it hard.', heat: 'low', minutes: 15, wait: true },
       { text: 'Turn off the heat. Leave the lid on 10 minutes more: the rice finishes in its own steam.', heat: 'none', minutes: 10, wait: true },
       { text: 'Check: bite a grain of rice. It is soft with no hard centre and there is no water at the bottom. Cut the biggest piece of chicken: white all through, no pink. Rice still hard? Add 4 tbsp hot water, lid on, lowest heat, 5 minutes.', heat: 'none', check: true },

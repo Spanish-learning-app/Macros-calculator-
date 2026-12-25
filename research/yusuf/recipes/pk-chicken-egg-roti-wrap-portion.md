@@ -81,9 +81,9 @@ This is the method the app shows under "How to make it" (generated from the same
 
 **Before you start**
 
-- Cut the chicken breast (280 g) into thin strips (1 cm).
 - Cut 1 red pepper (120 g) into strips. Slice ¾ medium red onion (80 g) thin.
 - Peel and grate 2 garlic cloves (6 g) and a 2 cm piece of ginger (6 g) into a paste.
+- Last of all, cut the chicken breast (280 g) into thin strips (1 cm). Wash the board, the knife and your hands with soap.
 
 **Steps**
 
