@@ -18,8 +18,8 @@ export default {
   'intl-pancakes': 'crepe, crêpe, crepes, crep',
   'es-pan-integral': 'bran bread',
   // Eggs
-  'intl-egg-boiled': 'huevo, huevos, ou, ous, ou dur, poached egg, poached eggs, huevo poché, huevos cocidos',
-  'intl-egg-fried': 'huevo, huevos, huevos fritos, ous ferrats, sunny side up',
+  'intl-egg-boiled': 'egs, eg, huevo, huevos, ou, ous, ou dur, poached egg, poached eggs, huevo poché, huevos cocidos',
+  'intl-egg-fried': 'egs, huevo, huevos, huevos fritos, ous ferrats, sunny side up',
   // Chicken, turkey, meat
   'intl-chicken-breast-roasted':
     'pollo, pollastre, pechuga, pechuga a la plancha, pollo a la plancha, pit de pollastre, chkn, chkn breast, chicken, grilled chicken breast',
@@ -65,6 +65,7 @@ export default {
   'intl-rice-cakes': 'tortitas de arroz con chocolate',
   'intl-doritos': 'cheetos',
   'intl-ice-cream-vanilla': 'magnum, cornetto, polo, ice lolly',
+  'intl-jelly': 'gelatinas, jellies',
   // Drinks
   'intl-tea-black': 'té negro, te con leche, tea with milk',
   'intl-coffee-americano': 'decaf, descafeinado, café americano, filter coffee',

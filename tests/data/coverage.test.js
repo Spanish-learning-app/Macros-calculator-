@@ -4,12 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FOODS } from '../../app/data/index.js';
 import { buildSearchIndex, searchFoods } from '../../app/core/search.js';
-import { JAVIER, YUSUF, ZAINAB } from '../../research/everyday/coverage.mjs';
+import { JAVIER, OMAR, YUSUF, ZAINAB } from '../../research/everyday/coverage.mjs';
 
 const index = buildSearchIndex(FOODS);
 const ids = new Set(FOODS.map((f) => f.id));
 
-for (const [who, list] of Object.entries({ JAVIER, YUSUF, ZAINAB })) {
+for (const [who, list] of Object.entries({ JAVIER, YUSUF, ZAINAB, OMAR })) {
   test(`coverage: every everyday search has a decision and finds its food (${who})`, () => {
     const bad = [];
     for (const [query, id, reason] of list) {

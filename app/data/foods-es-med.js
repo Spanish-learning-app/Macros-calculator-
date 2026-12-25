@@ -76,6 +76,7 @@ export default [
     addedFatPer100g: 4.3,
     servings: [
       { id: 'ration', label: '1 ración (¼ paella)', grams: 461.3, default: true },
+      { id: 'half', label: '1 small plate (half a ración)', grams: 230.7 },
       { id: 'katori-small', label: '1 small katori (155 ml)', labelUr: 'چھوٹی کٹوری', grams: 128.7 },
       { id: 'katori', label: '1 katori (medium, 200 ml)', labelUr: 'کٹوری', grams: 166 },
       { id: 'katori-large', label: '1 large katori (360 ml)', labelUr: 'بڑی کٹوری', grams: 298.8 },

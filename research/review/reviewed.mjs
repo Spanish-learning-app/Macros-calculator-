@@ -757,6 +757,16 @@ export const REVIEWS = {
   'pk-panjiri': '2026-12-24',
   'pk-chole-bhature': '2026-12-24',
   'pk-pav-bhaji': '2026-12-24',
+  // Sprint 4, Omar wave 4
+  'intl-jelly': '2026-12-25',
+  'intl-jelly-zero': '2026-12-25',
+  'intl-thai-curry-chicken': '2026-12-25',
+  'intl-pasta-alfredo': '2026-12-25',
+  'med-borek': '2026-12-25',
+  'med-kibbeh': '2026-12-25',
+  'med-fattoush': '2026-12-25',
+  'pk-rabri': '2026-12-25',
+  'pk-sohan-halwa': '2026-12-25',
 };
 
 export function stampReview(rec) {

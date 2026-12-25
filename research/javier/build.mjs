@@ -709,7 +709,7 @@ const esmed = [
     name: 'Paella de pollo (chicken paella, home-made)',
     aliases: ['paella', 'paella de pollo', 'chicken paella', 'paella valenciana', 'arroz con pollo', 'paella de pollastre'],
     group: 'rice-dish', state: 'cooked, as served (rice, chicken, green beans, garrofó, olive oil)',
-    servings: (res) => [sv('ration', '1 ración (¼ paella)', r1(res.cookedG / 4), true), ...katori(res.density.gPerMl, null)],
+    servings: (res) => [sv('ration', '1 ración (¼ paella)', r1(res.cookedG / 4), true), sv('half', '1 small plate (half a ración)', r1(res.cookedG / 8)), ...katori(res.density.gPerMl, null)],
     tags: ['spanish'], slots: ['lunch', 'dinner'],
     halal: check('Halal when you cook it with halal chicken. Restaurant chicken in Spain is rarely halal.'),
     sourceNotes: 'Ración = ¼ of a 400 g-rice paella (UCM: arroz 90–100 g raw per person).',

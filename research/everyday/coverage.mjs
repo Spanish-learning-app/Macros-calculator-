@@ -518,3 +518,20 @@ export const ZAINAB = [
   ['besan', 'pk-besan'],
   ['suji', 'pk-suji'],
 ];
+
+// Fourth wave (2026-12-25): what was still missing after version 6.
+export const OMAR = [
+  ['jelly', 'intl-jelly'],
+  ['gelatina', 'intl-jelly'],
+  ['gelatina 0%', 'intl-jelly-zero'],
+  ['thai curry', 'intl-thai-curry-chicken'],
+  ['green curry', 'intl-thai-curry-chicken'],
+  ['alfredo', 'intl-pasta-alfredo'],
+  ['white sauce pasta', 'intl-pasta-alfredo'],
+  ['borek', 'med-borek'],
+  ['kibbeh', 'med-kibbeh'],
+  ['fattoush', 'med-fattoush'],
+  ['rabri', 'pk-rabri'],
+  ['sohan halwa', 'pk-sohan-halwa'],
+  ['egs', 'intl-egg-boiled'],
+];
