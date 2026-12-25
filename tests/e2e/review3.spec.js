@@ -437,7 +437,7 @@ test.describe('Week view tells planned from eaten (Bilal R3 a)', () => {
       'a ticked meal',
     );
     await page.goto('/#/week');
-    expect((await states())[0]).toBe('part');
+    await expect(rows.first()).toHaveAttribute('data-state', 'part');
     await expect(ui.weekRows(page).first().getByTestId('week-planned')).toHaveText('Part planned');
     // The average is of the eaten meal only, and says what it leaves out (Mariam, Sprint 4).
     await expect(page.getByTestId('week-average')).toContainText('Average of 1 day');

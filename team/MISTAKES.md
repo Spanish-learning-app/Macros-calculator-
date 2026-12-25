@@ -199,6 +199,8 @@ The Manager (Omar) checks this file at every review meeting and before every rep
 - **Root cause:** the test measured wall-clock time.
 - **Fix:** it now measures process CPU time, takes the median of 7 trials, and has 3 warm-ups.
 - **Rule:** speed tests measure CPU time and use medians.
+- **Again 2026-12-25:** one Week test read the rows once, right after changing the page, and failed when the computer was busy (1 of 692). It now waits for the row;
+  40 runs in a row passed with 8 at once. The other tests that read right after a page change were checked: they wait.
 
 ### M-11 · 2026-10-15 · Yusuf, Omar · Meal prep was mostly desi and thin
 - **What happened:** of 40 preps, dinners were 7/10 curries with roti, and lunches had near-repeats (lentil or chickpea with tuna). There were no sandwiches, pastas, wraps or bowls. The Boss had to point it out.
