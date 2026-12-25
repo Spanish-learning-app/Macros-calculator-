@@ -42,3 +42,4 @@ reopened at the next review meeting.
 | 2026-12-25 | **The backup reminder is the first card of the Day,** and the page does not jump to the current meal while it shows. It comes once a month at most; "Not now" removes it. | Below the meals nobody saw it, and the jump hid it above them. The diary is only in the browser. | Nasreen asked, Omar |
 | 2026-12-25 | **The kinnow record is called "Mandarin (kinnow)".** "kinnow" still finds it. | In Barcelona people buy mandarinas. | Mariam asked, Omar |
 | 2026-12-25 | **Paella ración stays 461 g, 793 kcal;** half a ración is added. | ¼ of a paella with 400 g raw rice is 100 g a person, as in the UCM portion table (90 to 100 g). | Omar, Ayesha |
+| 2026-12-25 | **735 foods are enough: one last batch of about 20 named foods, then only what the Boss misses** (Meeting 007). | 287 of 300 diary lines written blind found the food or a fair stand-in. Accuracy now helps more than size. | Mariam, Bilal, Ayesha, Omar |

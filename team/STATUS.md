@@ -4,7 +4,7 @@
 event, so the Boss, the team and any new Claude Code session can see what was done, what is next and
 how to pick up. Mistakes and the rules they taught us are in `team/MISTAKES.md`.
 
-_Last updated: 2026-12-25 04:10 UTC by Omar._
+_Last updated: 2026-12-25 04:25 UTC by Omar._
 
 ## Links
 
@@ -29,6 +29,8 @@ The Boss, 2026-12-25: "Update anything pending." Done: every open item that coul
 
 **Open**
 
+0. **Waiting for the Boss:** Meeting 007 decided 735 foods are enough, plus one last batch of about 20 named foods and a few portions and
+   search words (`team/meetings/007-more-foods.md`). Not started.
 1. **Estimates that stay estimates** until a better source turns up: weights of kunafa, zinger roll and Kabuli pulao; the kibbeh piece (55 g),
    the Alfredo plate (300 g), börek baking loss. The app marks them.
 2. **Reloading the hosted page without internet does not work.** The page host decides that; the offline copy is the answer (B3).

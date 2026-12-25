@@ -1,242 +1,243 @@
 {
-  "project": "Daily meal & macro calculator",
-  "status": "delivered",
-  "phase": "Sprint 4",
-  "sprint": 4,
-  "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
-  "updatedAt": "2026-12-25T04:10:00Z",
-  "dashboard": {
-    "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
+ "project": "Daily meal & macro calculator",
+ "status": "delivered",
+ "phase": "Sprint 4",
+ "sprint": 4,
+ "sprintGoal": "Cross-test everything, add the everyday foods people search for, and fix what the test finds.",
+ "updatedAt": "2026-12-25T04:25:00Z",
+ "dashboard": {
+  "url": "https://claude.ai/artifact/PMwzk6CNUn4p8BX6d1Smaq"
+ },
+ "app": {
+  "url": "https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY",
+  "version": "v7",
+  "publishedAt": "2026-12-25T04:04:34Z",
+  "page": "tools/artifact-page.html",
+  "files": "npm run publish:files",
+  "commit": "c210283"
+ },
+ "meeting": {
+  "active": false
+ },
+ "members": {
+  "omar": {
+   "location": "office",
+   "status": "idle",
+   "task": "Version 7 published and checked"
   },
-  "app": {
-    "url": "https://claude.ai/artifact/GusJdyjFkPK4yftNRPzFrY",
-    "version": "v7",
-    "publishedAt": "2026-12-25T04:04:34Z",
-    "page": "tools/artifact-page.html",
-    "files": "npm run publish:files",
-    "commit": "c210283"
+  "lena": {
+   "location": "office",
+   "status": "idle",
+   "task": "Done: Review 3 app fixes"
   },
-  "meeting": {
-    "active": false
+  "ayesha": {
+   "location": "office",
+   "status": "idle",
+   "task": "Review E done: 9 foods, 7 corrected"
   },
-  "members": {
-    "omar": {
-      "location": "office",
-      "status": "idle",
-      "task": "Version 7 published and checked"
-    },
-    "lena": {
-      "location": "office",
-      "status": "idle",
-      "task": "Done: Review 3 app fixes"
-    },
-    "ayesha": {
-      "location": "office",
-      "status": "idle",
-      "task": "Review E done: 9 foods, 7 corrected"
-    },
-    "bilal": {
-      "location": "office",
-      "status": "idle",
-      "task": "Sprint 4 cross-test done: 6/10, faults fixed"
-    },
-    "hamza": {
-      "location": "office",
-      "status": "idle",
-      "task": "app/core per team/briefs/hamza-sprint1.md"
-    },
-    "priya": {
-      "location": "office",
-      "status": "idle",
-      "task": "Done: faster first load, plurals, a11y re-check"
-    },
-    "kenji": {
-      "location": "office",
-      "status": "idle",
-      "task": "Re-checked 40 findings on version 6"
-    },
-    "zainab": {
-      "location": "office",
-      "status": "idle",
-      "task": "Done: bhindi notes, cross-checks for haleem/kadhi/ras malai"
-    },
-    "javier": {
-      "location": "office",
-      "status": "idle",
-      "task": "Done: halal soy sauce, light mozzarella, salmon medallions"
-    },
-    "nasreen": {
-      "location": "office",
-      "status": "idle",
-      "task": "Sprint 4 test done: 7/10"
-    },
-    "yusuf": {
-      "location": "office",
-      "status": "idle",
-      "task": "Done: Review 3 data fixes"
-    },
-    "mariam": {
-      "location": "office",
-      "status": "working",
-      "task": "Sprint 4 cross-test"
-    }
+  "bilal": {
+   "location": "office",
+   "status": "idle",
+   "task": "Sprint 4 cross-test done: 6/10, faults fixed"
   },
-  "inFlight": [],
-  "checkIn": {
-    "triggerId": "trig_01YYGtucaaFW4EKznQzbesAG",
-    "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
-    "enabled": false
+  "hamza": {
+   "location": "office",
+   "status": "idle",
+   "task": "app/core per team/briefs/hamza-sprint1.md"
   },
-  "appName": "Katori",
-  "next": "Nothing running. Waiting for the Boss's feedback on version 7 (team/STATUS.md, Open).",
-  "meetingsHeld": [
-    "001-kickoff",
-    "002-boss-update",
-    "003-review-1",
-    "004-review-2",
-    "005-sprint-3-plan",
-    "006-review-3"
-  ],
-  "checkIns": [
-    {
-      "at": "2026-10-13T23:10:33Z",
-      "result": "Agents running; handled 1 new Boss note (meal prep for breakfast and dinner too)."
-    },
-    {
-      "at": "2026-10-14T04:10:13Z",
-      "result": "Resume protocol: committed partial work; restarted hamza, priya, kenji, zainab, yusuf, ayesha from journals; javier released held records; Boss note answered."
-    },
-    {
-      "at": "2026-10-14T16:10:37Z",
-      "result": "Night shift 1: inbox had nothing new; restarted lena, kenji (sonnet), yusuf with fresh agents from journals."
-    },
-    {
-      "at": "2026-10-14T19:22:00Z",
-      "result": "Three check-ins (17:10, 18:10, 19:09) were delivered late during the pause. Committed partial work; restarted lena and yusuf fresh; started priya (design study, Boss idea); kenji queued."
-    },
-    {
-      "at": "2026-10-15T00:10:01Z",
-      "result": "5 check-ins (20:09-00:10) delivered at reset. Inbox empty. Yusuf restarted fresh; Review 2 started with Bilal and Nasreen (sonnet). Mariam queued for when Yusuf lands (low-cook week)."
-    },
-    {
-      "at": "2026-10-16T01:44:00Z",
-      "result": "5 check-ins (21:09-01:10 UTC) delivered at reset. Boss message on methods gap answered: MISTAKES.md, STATUS.md, definition of done, orphan audit. Yusuf and Lena restarted fresh; Zainab and Kenji queued."
-    },
-    {
-      "at": "2026-10-16T07:00:18Z",
-      "result": "5 check-ins (02:09-06:10 UTC) delivered at reset. Inbox empty. Committed WIP; restarted Yusuf, Kenji (sonnet), Priya fresh with a hard stop at 07:50 UTC (off duty 10:00 Madrid)."
-    },
-    {
-      "at": "2026-10-16T07:12:18Z",
-      "result": "09:09 Madrid check-in: inbox empty; no new agents started. Lena, Kenji, Priya finish by 07:50 UTC hard stop; then commit and off duty until 18:00."
-    },
-    {
-      "at": "2026-10-16T16:11:19Z",
-      "result": "18:10 Madrid: night shift start. Inbox empty. Started Yusuf, Lena, Ayesha (fresh)."
-    },
-    {
-      "at": "2026-10-16T18:56:24Z",
-      "result": "2 check-ins (17:09, 18:09 UTC) delivered at reset. Inbox empty. Priya's halal guide UI and Kenji's wave-2 spec were already committed. Restarted Kenji, Priya, Ayesha fresh."
-    },
-    {
-      "at": "2026-10-17T00:10:45Z",
-      "result": "5 check-ins (20:09-00:09 UTC) delivered at reset. Inbox empty. Lena, Yusuf, Bilal had saved nothing; restarted fresh."
-    },
-    {
-      "at": "2026-10-17T05:10:44Z",
-      "result": "5 check-ins (01:09-05:10 UTC) read at reset. Boss ordered a HOLD (weekly usage 89%). Routine disabled, partial work committed, no agents started."
-    },
-    {
-      "at": "2026-12-24T02:10:24Z",
-      "result": "4 check-ins (23:09-02:09 UTC) delivered after the usage pause. Inbox: nothing new. Second reviewer, Mariam and Bilal continued from where they stopped. Push still refused (403)."
-    }
-  ],
-  "pauses": [
-    {
-      "from": "2026-10-13T23:15:00Z",
-      "to": "2026-10-14T04:10:00Z",
-      "reason": "Claude usage limit (reset 03:50 UTC)",
-      "resumedBy": "hourly check-in"
-    },
-    {
-      "from": "2026-10-14T04:20:00Z",
-      "to": "2026-10-14T09:10:00Z",
-      "reason": "Claude usage limit (reset 09:10 UTC); burned fast because 6 agents were resumed with very large transcripts",
-      "resumedBy": "hourly check-in"
-    },
-    {
-      "from": "2026-10-14T10:05:00Z",
-      "to": "2026-10-14T16:09:00Z",
-      "reason": "Usage limit (reset 14:10 UTC), then Boss's daytime off-duty rule until 18:00 Madrid",
-      "resumedBy": "night-shift check-in 16:10 UTC"
-    },
-    {
-      "from": "2026-10-14T17:00:00Z",
-      "to": "2026-10-14T19:22:00Z",
-      "reason": "Usage limit (reset 19:10 UTC)",
-      "resumedBy": "Boss message + check-in"
-    },
-    {
-      "from": "2026-10-14T20:10:00Z",
-      "to": "2026-10-15T00:10:00Z",
-      "reason": "Usage limit (reset 00:10 UTC)",
-      "resumedBy": "check-in 00:10"
-    },
-    {
-      "from": "2026-10-15T00:55:00Z",
-      "to": "2026-10-15T15:36:00Z",
-      "reason": "Claude WEEKLY usage limit (resets 2026-10-18 15:00 UTC). Check-in routine disabled; one-shot wake-up trig_01WDWgsZ9ekPqCLj21nLA2PJ at 18:09 Madrid re-enables it.",
-      "resumedBy": "Boss: free weekly-limit reset; asked to continue now"
-    },
-    {
-      "from": "2026-10-15T16:35:00Z",
-      "to": "2026-10-15T20:43:00Z",
-      "reason": "Session usage limit (reset 20:30 UTC)",
-      "resumedBy": "check-in backlog read at 20:43"
-    },
-    {
-      "from": "2026-10-15T21:10:00Z",
-      "to": "2026-10-16T01:44:00Z",
-      "reason": "Session usage limit",
-      "resumedBy": "check-in backlog read at 01:44"
-    },
-    {
-      "from": "2026-10-16T02:06:00Z",
-      "to": "2026-10-16T07:00:18Z",
-      "reason": "Session usage limit (reset 06:40 UTC)",
-      "resumedBy": "check-in backlog read at 06:59"
-    },
-    {
-      "from": "2026-10-16T16:40:00Z",
-      "to": "2026-10-16T18:56:24Z",
-      "reason": "Session usage limit (reset 18:50 UTC)",
-      "resumedBy": "Boss message + check-in backlog"
-    },
-    {
-      "from": "2026-10-16T19:30:00Z",
-      "to": "2026-10-17T00:10:45Z",
-      "reason": "Session usage limit (reset 23:50 UTC)",
-      "resumedBy": "check-in backlog read at 00:10"
-    },
-    {
-      "from": "2026-10-17T05:10:44Z",
-      "to": "2026-10-18T16:32:28Z",
-      "reason": "Hold by the Boss (weekly usage 89%) until the weekly reset",
-      "resumedBy": "Boss: 'limit is reset'"
-    }
-  ],
-  "workingHours": {
-    "tz": "Europe/Madrid",
-    "work": "18:00-10:00",
-    "offDuty": "10:00-18:00",
-    "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
-    "note": "Boss can prompt the session during the day to work anyway"
+  "priya": {
+   "location": "office",
+   "status": "idle",
+   "task": "Done: faster first load, plurals, a11y re-check"
   },
-  "queued": [],
-  "reports": [
-    "001-sprint-1",
-    "002-sprint-2",
-    "003-delivery",
-    "004-cross-test"
-  ]
+  "kenji": {
+   "location": "office",
+   "status": "idle",
+   "task": "Re-checked 40 findings on version 6"
+  },
+  "zainab": {
+   "location": "office",
+   "status": "idle",
+   "task": "Done: bhindi notes, cross-checks for haleem/kadhi/ras malai"
+  },
+  "javier": {
+   "location": "office",
+   "status": "idle",
+   "task": "Done: halal soy sauce, light mozzarella, salmon medallions"
+  },
+  "nasreen": {
+   "location": "office",
+   "status": "idle",
+   "task": "Sprint 4 test done: 7/10"
+  },
+  "yusuf": {
+   "location": "office",
+   "status": "idle",
+   "task": "Done: Review 3 data fixes"
+  },
+  "mariam": {
+   "location": "office",
+   "status": "working",
+   "task": "Sprint 4 cross-test"
+  }
+ },
+ "inFlight": [],
+ "checkIn": {
+  "triggerId": "trig_01YYGtucaaFW4EKznQzbesAG",
+  "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
+  "enabled": false
+ },
+ "appName": "Katori",
+ "next": "Waiting for the Boss's word on the last batch of about 20 foods (team/meetings/007-more-foods.md).",
+ "meetingsHeld": [
+  "001-kickoff",
+  "002-boss-update",
+  "003-review-1",
+  "004-review-2",
+  "005-sprint-3-plan",
+  "006-review-3",
+  "007-more-foods"
+ ],
+ "checkIns": [
+  {
+   "at": "2026-10-13T23:10:33Z",
+   "result": "Agents running; handled 1 new Boss note (meal prep for breakfast and dinner too)."
+  },
+  {
+   "at": "2026-10-14T04:10:13Z",
+   "result": "Resume protocol: committed partial work; restarted hamza, priya, kenji, zainab, yusuf, ayesha from journals; javier released held records; Boss note answered."
+  },
+  {
+   "at": "2026-10-14T16:10:37Z",
+   "result": "Night shift 1: inbox had nothing new; restarted lena, kenji (sonnet), yusuf with fresh agents from journals."
+  },
+  {
+   "at": "2026-10-14T19:22:00Z",
+   "result": "Three check-ins (17:10, 18:10, 19:09) were delivered late during the pause. Committed partial work; restarted lena and yusuf fresh; started priya (design study, Boss idea); kenji queued."
+  },
+  {
+   "at": "2026-10-15T00:10:01Z",
+   "result": "5 check-ins (20:09-00:10) delivered at reset. Inbox empty. Yusuf restarted fresh; Review 2 started with Bilal and Nasreen (sonnet). Mariam queued for when Yusuf lands (low-cook week)."
+  },
+  {
+   "at": "2026-10-16T01:44:00Z",
+   "result": "5 check-ins (21:09-01:10 UTC) delivered at reset. Boss message on methods gap answered: MISTAKES.md, STATUS.md, definition of done, orphan audit. Yusuf and Lena restarted fresh; Zainab and Kenji queued."
+  },
+  {
+   "at": "2026-10-16T07:00:18Z",
+   "result": "5 check-ins (02:09-06:10 UTC) delivered at reset. Inbox empty. Committed WIP; restarted Yusuf, Kenji (sonnet), Priya fresh with a hard stop at 07:50 UTC (off duty 10:00 Madrid)."
+  },
+  {
+   "at": "2026-10-16T07:12:18Z",
+   "result": "09:09 Madrid check-in: inbox empty; no new agents started. Lena, Kenji, Priya finish by 07:50 UTC hard stop; then commit and off duty until 18:00."
+  },
+  {
+   "at": "2026-10-16T16:11:19Z",
+   "result": "18:10 Madrid: night shift start. Inbox empty. Started Yusuf, Lena, Ayesha (fresh)."
+  },
+  {
+   "at": "2026-10-16T18:56:24Z",
+   "result": "2 check-ins (17:09, 18:09 UTC) delivered at reset. Inbox empty. Priya's halal guide UI and Kenji's wave-2 spec were already committed. Restarted Kenji, Priya, Ayesha fresh."
+  },
+  {
+   "at": "2026-10-17T00:10:45Z",
+   "result": "5 check-ins (20:09-00:09 UTC) delivered at reset. Inbox empty. Lena, Yusuf, Bilal had saved nothing; restarted fresh."
+  },
+  {
+   "at": "2026-10-17T05:10:44Z",
+   "result": "5 check-ins (01:09-05:10 UTC) read at reset. Boss ordered a HOLD (weekly usage 89%). Routine disabled, partial work committed, no agents started."
+  },
+  {
+   "at": "2026-12-24T02:10:24Z",
+   "result": "4 check-ins (23:09-02:09 UTC) delivered after the usage pause. Inbox: nothing new. Second reviewer, Mariam and Bilal continued from where they stopped. Push still refused (403)."
+  }
+ ],
+ "pauses": [
+  {
+   "from": "2026-10-13T23:15:00Z",
+   "to": "2026-10-14T04:10:00Z",
+   "reason": "Claude usage limit (reset 03:50 UTC)",
+   "resumedBy": "hourly check-in"
+  },
+  {
+   "from": "2026-10-14T04:20:00Z",
+   "to": "2026-10-14T09:10:00Z",
+   "reason": "Claude usage limit (reset 09:10 UTC); burned fast because 6 agents were resumed with very large transcripts",
+   "resumedBy": "hourly check-in"
+  },
+  {
+   "from": "2026-10-14T10:05:00Z",
+   "to": "2026-10-14T16:09:00Z",
+   "reason": "Usage limit (reset 14:10 UTC), then Boss's daytime off-duty rule until 18:00 Madrid",
+   "resumedBy": "night-shift check-in 16:10 UTC"
+  },
+  {
+   "from": "2026-10-14T17:00:00Z",
+   "to": "2026-10-14T19:22:00Z",
+   "reason": "Usage limit (reset 19:10 UTC)",
+   "resumedBy": "Boss message + check-in"
+  },
+  {
+   "from": "2026-10-14T20:10:00Z",
+   "to": "2026-10-15T00:10:00Z",
+   "reason": "Usage limit (reset 00:10 UTC)",
+   "resumedBy": "check-in 00:10"
+  },
+  {
+   "from": "2026-10-15T00:55:00Z",
+   "to": "2026-10-15T15:36:00Z",
+   "reason": "Claude WEEKLY usage limit (resets 2026-10-18 15:00 UTC). Check-in routine disabled; one-shot wake-up trig_01WDWgsZ9ekPqCLj21nLA2PJ at 18:09 Madrid re-enables it.",
+   "resumedBy": "Boss: free weekly-limit reset; asked to continue now"
+  },
+  {
+   "from": "2026-10-15T16:35:00Z",
+   "to": "2026-10-15T20:43:00Z",
+   "reason": "Session usage limit (reset 20:30 UTC)",
+   "resumedBy": "check-in backlog read at 20:43"
+  },
+  {
+   "from": "2026-10-15T21:10:00Z",
+   "to": "2026-10-16T01:44:00Z",
+   "reason": "Session usage limit",
+   "resumedBy": "check-in backlog read at 01:44"
+  },
+  {
+   "from": "2026-10-16T02:06:00Z",
+   "to": "2026-10-16T07:00:18Z",
+   "reason": "Session usage limit (reset 06:40 UTC)",
+   "resumedBy": "check-in backlog read at 06:59"
+  },
+  {
+   "from": "2026-10-16T16:40:00Z",
+   "to": "2026-10-16T18:56:24Z",
+   "reason": "Session usage limit (reset 18:50 UTC)",
+   "resumedBy": "Boss message + check-in backlog"
+  },
+  {
+   "from": "2026-10-16T19:30:00Z",
+   "to": "2026-10-17T00:10:45Z",
+   "reason": "Session usage limit (reset 23:50 UTC)",
+   "resumedBy": "check-in backlog read at 00:10"
+  },
+  {
+   "from": "2026-10-17T05:10:44Z",
+   "to": "2026-10-18T16:32:28Z",
+   "reason": "Hold by the Boss (weekly usage 89%) until the weekly reset",
+   "resumedBy": "Boss: 'limit is reset'"
+  }
+ ],
+ "workingHours": {
+  "tz": "Europe/Madrid",
+  "work": "18:00-10:00",
+  "offDuty": "10:00-18:00",
+  "cron": "CRON_TZ=Europe/Madrid 9 0-9,18-23 * * *",
+  "note": "Boss can prompt the session during the day to work anyway"
+ },
+ "queued": [],
+ "reports": [
+  "001-sprint-1",
+  "002-sprint-2",
+  "003-delivery",
+  "004-cross-test"
+ ]
 }
